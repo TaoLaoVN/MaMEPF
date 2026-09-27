@@ -1,9 +1,11 @@
-// Typed client for the OpenMEP FastAPI backend.
+// Typed client for MaMEPF calculations.
 //
-// In development, requests to /api are proxied to the backend by Vite (see
-// vite.config.ts). In production, set VITE_API_BASE to the backend origin
-// (e.g. https://api.example.com); it defaults to same-origin so a reverse
-// proxy that serves the SPA and forwards /api also works with no config.
+// The web dev server proxies /api to FastAPI. The offline Android build
+// (VITE_OFFLINE=1) runs the same routes inside the app.
+
+import { dispatchLocal } from "../engines/dispatch.ts";
+import { CalcError } from "../engines/errors.ts";
+import { OFFLINE } from "./offline.ts";
 
 const BASE = (import.meta.env.VITE_API_BASE ?? "").replace(/\/$/, "");
 
@@ -15,7 +17,23 @@ export class ApiError extends Error {
   }
 }
 
+function fromLocal<T>(value: unknown): T {
+  return value as T;
+}
+
+function localError(error: unknown): never {
+  if (error instanceof CalcError) throw new ApiError(error.message, error.status);
+  throw error;
+}
+
 async function post<T>(path: string, body: unknown): Promise<T> {
+  if (OFFLINE) {
+    try {
+      return fromLocal<T>(dispatchLocal("POST", path, body));
+    } catch (error) {
+      localError(error);
+    }
+  }
   let resp: Response;
   try {
     resp = await fetch(`${BASE}${path}`, {
@@ -24,25 +42,32 @@ async function post<T>(path: string, body: unknown): Promise<T> {
       body: JSON.stringify(body),
     });
   } catch {
-    throw new ApiError("Cannot reach the calculation engine. Is the API running?", 0);
+    throw new ApiError("Không kết nối được bộ máy tính toán. API đã chạy chưa?", 0);
   }
   const data = await resp.json().catch(() => ({}));
   if (!resp.ok) {
-    const detail = (data && (data.detail || data.message)) || `Request failed (${resp.status})`;
+    const detail = (data && (data.detail || data.message)) || `Yêu cầu thất bại (${resp.status})`;
     throw new ApiError(typeof detail === "string" ? detail : JSON.stringify(detail), resp.status);
   }
   return data as T;
 }
 
 async function get<T>(path: string): Promise<T> {
+  if (OFFLINE) {
+    try {
+      return fromLocal<T>(dispatchLocal("GET", path));
+    } catch (error) {
+      localError(error);
+    }
+  }
   const resp = await fetch(`${BASE}${path}`);
-  if (!resp.ok) throw new ApiError(`Request failed (${resp.status})`, resp.status);
+  if (!resp.ok) throw new ApiError(`Yêu cầu thất bại (${resp.status})`, resp.status);
   return (await resp.json()) as T;
 }
 
 async function del(path: string): Promise<void> {
   const resp = await fetch(`${BASE}${path}`, { method: "DELETE" });
-  if (!resp.ok) throw new ApiError(`Request failed (${resp.status})`, resp.status);
+  if (!resp.ok) throw new ApiError(`Yêu cầu thất bại (${resp.status})`, resp.status);
 }
 
 // POST that returns a binary file (CSV/Excel), triggering a browser download.
@@ -52,7 +77,7 @@ async function download(path: string, body: unknown, filename: string): Promise<
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  if (!resp.ok) throw new ApiError(`Export failed (${resp.status})`, resp.status);
+  if (!resp.ok) throw new ApiError(`Xuất tệp thất bại (${resp.status})`, resp.status);
   const blob = await resp.blob();
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");

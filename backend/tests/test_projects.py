@@ -2,7 +2,7 @@
 Tests for the persistent project workspace (SQLite-backed) and design basis.
 
 Each test runs against a temporary database file via the ``temp_db`` fixture,
-which points ``OPENMEP_DB_PATH`` at a fresh file so nothing touches the real store.
+which points ``MAMEPF_DB_PATH`` at a fresh file so nothing touches the real store.
 """
 
 import os
@@ -15,10 +15,10 @@ from backend.main import app
 
 @pytest.fixture()
 def client(tmp_path):
-    os.environ["OPENMEP_DB_PATH"] = str(tmp_path / "test_projects.db")
+    os.environ["MAMEPF_DB_PATH"] = str(tmp_path / "test_projects.db")
     with TestClient(app) as c:
         yield c
-    os.environ.pop("OPENMEP_DB_PATH", None)
+    os.environ.pop("MAMEPF_DB_PATH", None)
 
 
 def _create(client, name="Tower A"):
@@ -71,7 +71,7 @@ class TestProjectCrud:
         """A project written by one client is readable by a fresh app instance
         pointed at the same database file — i.e. it is truly persisted."""
         pid = _create(client, "Persisted").json()["id"]
-        # New TestClient, same OPENMEP_DB_PATH (set by the fixture)
+        # New TestClient, same MAMEPF_DB_PATH (set by the fixture)
         with TestClient(app) as c2:
             assert c2.get(f"/api/projects/{pid}").json()["name"] == "Persisted"
 

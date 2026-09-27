@@ -1,3 +1,4 @@
+import VietnamBasisNote from "../../components/VietnamBasisNote.tsx";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { useState } from "react";
 
@@ -7,12 +8,12 @@ import { api, ApiError } from "../../lib/api.ts";
 import { REGIONS } from "../../lib/regions.ts";
 
 const COLS: Column[] = [
-  { name: "circuit_reference", label: "Ref", type: "text" },
+  { name: "circuit_reference", label: "Mã", type: "text" },
   { name: "design_current_a", label: "Ib (A)", type: "number" },
   { name: "derated_rating_iz_a", label: "Iz (A)", type: "number" },
-  { name: "voltage_drop_pct", label: "VD (%)", type: "number", step: 0.1 },
-  { name: "cable_size_mm2", label: "Size (mm²)", type: "number" },
-  { name: "earth_size_mm2", label: "Earth (mm²)", type: "number" },
+  { name: "voltage_drop_pct", label: "Sụt áp (%)", type: "number", step: 0.1 },
+  { name: "cable_size_mm2", label: "Tiết diện (mm²)", type: "number" },
+  { name: "earth_size_mm2", label: "Dây tiếp đất (mm²)", type: "number" },
 ];
 const BLANK = { circuit_reference: "", design_current_a: 80, derated_rating_iz_a: 95, voltage_drop_pct: 2.5, cable_size_mm2: 25, earth_size_mm2: 16 };
 
@@ -20,7 +21,7 @@ interface Check { check: string; clause: string; actual: string; limit: string; 
 interface Circuit { circuit_reference: string; checks: Check[]; overall_passed: boolean }
 
 export default function Compliance() {
-  const [region, setRegion] = useState("gcc");
+  const [region, setRegion] = useState("vietnam");
   const [rows, setRows] = useState<Record<string, string | number>[]>([
     { circuit_reference: "C1", design_current_a: 80, derated_rating_iz_a: 95, voltage_drop_pct: 2.5, cable_size_mm2: 25, earth_size_mm2: 16 },
     { circuit_reference: "C2", design_current_a: 120, derated_rating_iz_a: 110, voltage_drop_pct: 5.4, cable_size_mm2: 35, earth_size_mm2: 16 },
@@ -35,11 +36,11 @@ export default function Compliance() {
     try {
       const data = await api.post<Record<string, unknown>>("/api/compliance/check", {
         region,
-        cable_checks: rows,
+        cable_checks: rows.map((row) => ({ ...row, region })),
       });
       setRes(data);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Something went wrong");
+      setError(e instanceof ApiError ? e.message : "Đã có lỗi xảy ra");
       setRes(null);
     } finally {
       setLoading(false);
@@ -51,19 +52,20 @@ export default function Compliance() {
   return (
     <div className="container-page py-12">
       <header className="mb-8">
-        <Badge tone="brand" className="mb-3">📄 Reports</Badge>
-        <h1 className="text-3xl font-bold tracking-tight">Compliance Checker</h1>
-        <p className="mt-2 max-w-2xl text-muted">Validate cable circuits against regional limits (Iz ≥ Ib, voltage drop, earth conductor) with the failing clause.</p>
+        <Badge tone="brand" className="mb-3">📄 Báo cáo</Badge>
+        <h1 className="text-3xl font-bold tracking-tight">Kiểm tra tuân thủ</h1>
+        <p className="mt-2 max-w-2xl text-muted">Kiểm tra mạch cáp đối chiếu giới hạn theo khu vực (Iz ≥ Ib, sụt áp, dây tiếp đất) kèm điều khoản vi phạm.</p>
       </header>
+      <VietnamBasisNote region={region} />
 
       <Card className="p-6">
-        <Field label="Region"><Select value={region} onChange={(e) => setRegion(e.target.value)}>{REGIONS.map((r) => <option key={r.code} value={r.code}>{r.short}</option>)}</Select></Field>
+        <Field label="Khu vực"><Select value={region} onChange={(e) => setRegion(e.target.value)}>{REGIONS.map((r) => <option key={r.code} value={r.code}>{r.shortVi}</option>)}</Select></Field>
         <div className="mt-6">
-          <div className="mb-2 text-sm font-medium">Cable circuits</div>
-          <RowEditor columns={COLS} rows={rows} onChange={setRows} addLabel="Add circuit" blank={BLANK} />
+          <div className="mb-2 text-sm font-medium">Mạch cáp</div>
+          <RowEditor columns={COLS} rows={rows} onChange={setRows} addLabel="Thêm mạch" blank={BLANK} />
         </div>
         <Button onClick={check} disabled={loading} size="lg" className="mt-6 w-full sm:w-auto">
-          {loading ? <><Spinner /> Checking…</> : "Run compliance check"}
+          {loading ? <><Spinner /> Đang kiểm tra…</> : "Chạy kiểm tra tuân thủ"}
         </Button>
       </Card>
 
@@ -76,24 +78,24 @@ export default function Compliance() {
           <Card className="p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="text-sm text-muted">Overall</div>
-                <div className="text-3xl font-extrabold">{Number(res.checks_passed)} / {Number(res.total_checks)} passed</div>
+                <div className="text-sm text-muted">Tổng thể</div>
+                <div className="text-3xl font-extrabold">{Number(res.checks_passed)} / {Number(res.total_checks)} đạt</div>
               </div>
               <Badge tone={res.overall_compliant ? "success" : "danger"} className="text-sm">
-                {res.overall_compliant ? <CheckCircle2 size={14} /> : <XCircle size={14} />} {res.overall_compliant ? "Compliant" : "Non-compliant"}
+                {res.overall_compliant ? <CheckCircle2 size={14} /> : <XCircle size={14} />} {res.overall_compliant ? "Tuân thủ" : "Không tuân thủ"}
               </Badge>
             </div>
           </Card>
           <div className="grid gap-4 sm:grid-cols-3">
-            <Stat label="Total checks" value={Number(res.total_checks)} />
-            <Stat label="Passed" value={<span className="text-success">{Number(res.checks_passed)}</span>} />
-            <Stat label="Failed" value={<span className={Number(res.checks_failed) ? "text-danger" : ""}>{Number(res.checks_failed)}</span>} />
+            <Stat label="Tổng số kiểm tra" value={Number(res.total_checks)} />
+            <Stat label="Đạt" value={<span className="text-success">{Number(res.checks_passed)}</span>} />
+            <Stat label="Không đạt" value={<span className={Number(res.checks_failed) ? "text-danger" : ""}>{Number(res.checks_failed)}</span>} />
           </div>
           {circuits.map((c, ci) => (
             <Card key={ci} className="overflow-hidden p-0">
               <div className="flex items-center justify-between border-b border-border px-4 py-3">
-                <span className="font-semibold">{c.circuit_reference || `Circuit ${ci + 1}`}</span>
-                <Badge tone={c.overall_passed ? "success" : "danger"}>{c.overall_passed ? "Pass" : "Fail"}</Badge>
+                <span className="font-semibold">{c.circuit_reference || `Mạch ${ci + 1}`}</span>
+                <Badge tone={c.overall_passed ? "success" : "danger"}>{c.overall_passed ? "Đạt" : "Không đạt"}</Badge>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
@@ -101,7 +103,7 @@ export default function Compliance() {
                     {c.checks.map((ck, k) => (
                       <tr key={k} className="border-t border-border">
                         <td className="px-4 py-2">{ck.check}<div className="text-xs text-muted">{ck.clause}</div></td>
-                        <td className="px-4 py-2 text-muted">{ck.actual} <span className="text-xs">vs {ck.limit}</span></td>
+                        <td className="px-4 py-2 text-muted">{ck.actual} <span className="text-xs">so với {ck.limit}</span></td>
                         <td className="px-4 py-2 text-right">
                           {ck.passed ? <CheckCircle2 size={16} className="ml-auto text-success" /> : <XCircle size={16} className="ml-auto text-danger" />}
                         </td>

@@ -8,7 +8,7 @@
 - [ ] New calculation module
 - [ ] New region / sub-authority support
 - [ ] Standards data update (new table, corrected values)
-- [ ] UI / Streamlit improvement
+- [ ] UI improvement
 - [ ] API change (new endpoint, modified response schema)
 - [ ] Documentation update
 - [ ] Refactor / code quality
@@ -25,7 +25,7 @@
 
 ## Testing Done
 
-- [ ] Manual test in Streamlit UI with real inputs
+- [ ] Manual test in the web UI with real inputs
 - [ ] `curl` test against API endpoint
 - [ ] All existing tests pass (`pytest backend/`)
 - [ ] Verified result against hand calculation or published example

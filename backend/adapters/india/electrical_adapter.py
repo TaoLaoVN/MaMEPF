@@ -115,28 +115,28 @@ class IndiaElectricalAdapter(BaseElectricalAdapter):
 
     def get_cable_types(self) -> dict:
         return {
-            "XLPE_FRLS_CU": "XLPE/FRLS/SWA Copper (3.5 core) — IS 7098 Part 1 [MANDATORY in buildings]",
-            "PVC_FRLS_CU": "PVC/FRLS/SWA Copper (3.5 core) — IS 1554 Part 1",
-            "XLPE_AL": "XLPE/FRLS/SWA Aluminium — IS 7098 Part 2",
+            "XLPE_FRLS_CU": "Cáp đồng XLPE/FRLS/SWA (3.5 ruột) — IS 7098 Part 1 [BẮT BUỘC trong công trình]",
+            "PVC_FRLS_CU": "Cáp đồng PVC/FRLS/SWA (3.5 ruột) — IS 1554 Part 1",
+            "XLPE_AL": "Cáp nhôm XLPE/FRLS/SWA — IS 7098 Part 2",
         }
 
     def get_installation_methods(self) -> dict:
         return {
-            "A": "Enclosed in conduit (embedded or surface)",
-            "B": "On perforated cable tray or ladder rack",
-            "C": "Clipped direct to wall/structure",
-            "D": "Buried in ground (direct) or in duct",
+            "A": "Trong ống bọc (âm tường hoặc nổi)",
+            "B": "Trên máng cáp lỗ hoặc kệ cáp",
+            "C": "Kẹp trực tiếp lên tường/kết cấu",
+            "D": "Chôn trực tiếp dưới đất hoặc trong ống ngầm",
         }
 
     def get_current_rating(self, cable_type: str, installation_method: str, conductor_size_mm2: float) -> float:
         method = installation_method.upper()
         ratings = _XLPE_RATINGS if "XLPE" in cable_type.upper() else _PVC_RATINGS
         if method not in ratings:
-            raise ValueError(f"Method '{method}' not available. Use: {list(ratings.keys())}")
+            raise ValueError(            f"Phương án lắp đặt '{method}' không khả dụng. Dùng: {list(ratings.keys())}")
         try:
             idx = SIZES.index(conductor_size_mm2)
         except ValueError:
-            raise ValueError(f"Size {conductor_size_mm2}mm² not standard. Use: {SIZES}")
+            raise ValueError(f"Cỡ {conductor_size_mm2}mm² không phải cỡ tiêu chuẩn. Dùng: {SIZES}")
         return float(ratings[method][idx])
 
     def get_ambient_temp_correction(self, cable_type: str, ambient_temp: float) -> float:
@@ -173,11 +173,11 @@ class IndiaElectricalAdapter(BaseElectricalAdapter):
         return float(all_ratings[-1])
 
     def format_compliance_statement(self, check_name: str, passed: bool, details: str) -> str:
-        status = "✅ COMPLIANT" if passed else "❌ NON-COMPLIANT"
+        status = "✅ TUÂN THỦ" if passed else "❌ KHÔNG TUÂN THỦ"
         return (
             f"{status} | {check_name}\n"
-            f"  Standard: {self.wiring_standard}\n"
-            f"  DISCOM: {self.discom} | State: {self.state.title()}\n"
-            f"  Details: {details}\n"
-            f"  Note: FRLS cable mandatory per NBC 2016 Part 4 Cl 4.12.1"
+            f"  Tiêu chuẩn: {self.wiring_standard}\n"
+            f"  DISCOM: {self.discom} | Bang: {self.state.title()}\n"
+            f"  Chi tiết: {details}\n"
+            f"  Ghi chú: Cáp FRLS là bắt buộc theo NBC 2016 Phần 4 Điều 4.12.1"
         )

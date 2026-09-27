@@ -16,8 +16,8 @@ from backend.engines.electrical.cable_sizing import CableSizingInput, calculate_
 from backend.models.project import BatchCircuit, DesignBasis
 
 SCHEDULE_COLUMNS = [
-    "Ref", "Description", "Load (kW)", "PF", "Phases", "Length (m)",
-    "Ib (A)", "Cable (mm²)", "Cable Type", "Method", "VD (%)", "Compliant", "Warnings",
+    "Mã", "Mô tả", "Tải (kW)", "PF", "Số pha", "Chiều dài (m)",
+    "Ib (A)", "Cáp (mm²)", "Loại cáp", "Phương pháp", "Sụt áp (%)", "Tuân thủ", "Cảnh báo",
 ]
 
 
@@ -72,7 +72,7 @@ def _row(r: dict[str, Any]) -> list[Any]:
         r["cable_type"],
         r["installation_method"],
         r["voltage_drop_pct"],
-        "Yes" if r["overall_compliant"] else "No",
+        "Có" if r["overall_compliant"] else "Không",
         " | ".join(w.lstrip("⚠️ ").strip() for w in r["warnings"]),
     ]
 

@@ -12,7 +12,7 @@ A clear and concise description of what the bug is.
 
 ## Is this a Calculation Error?
 
-- [ ] **Yes — incorrect result (potential safety impact)** — please also report via [SECURITY.md](../../SECURITY.md) private disclosure
+- [ ] **Yes — incorrect result (potential safety impact)** — report it privately before posting publicly
 - [ ] No — UI crash, display issue, or incorrect error message
 
 ## To Reproduce
@@ -29,15 +29,14 @@ What result did you expect? Include the standard clause or reference table if re
 
 ## Actual Behaviour
 
-What did OpenMEP calculate? Include the displayed result.
+What did MaMEPF calculate? Include the displayed result.
 
 ## Environment
 
-- OpenMEP version: [e.g. 0.1.0]
+- MaMEPF version: [e.g. 0.4.0]
 - Python version: [e.g. 3.11.4]
-- OS: [e.g. Ubuntu 22.04 / Windows 11]
-- Browser (for Streamlit UI): [e.g. Chrome 120]
-- Deployment method: [ ] Local  [ ] Docker  [ ] Streamlit Cloud  [ ] Colab
+- OS: [e.g. Windows 11]
+- Browser: [e.g. Chrome 120]
 
 ## Screenshots or Logs
 

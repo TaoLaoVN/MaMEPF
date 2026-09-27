@@ -1,5 +1,5 @@
 """
-OpenMEP UPS Sizing Engine
+MaMEPF UPS Sizing Engine
 ===========================
 Sizes an Uninterruptible Power Supply (UPS) from a critical load schedule.
 Outputs: kVA rating, autonomy verification, battery Ah, charger sizing.
@@ -29,7 +29,7 @@ BATTERY_TECH = {
         "depth_of_discharge": 0.80,
         "typical_temp_c": 25.0,
         "standard": "IEC 60896-21",
-        "description": "Valve Regulated Lead Acid — AGM (standard UPS)",
+        "description": "Ắc quy chì kiểm chỉnh van — AGM (UPS tiêu chuẩn)",
     },
     "VRLA_GEL": {
         "cell_voltage": 2.0,
@@ -38,7 +38,7 @@ BATTERY_TECH = {
         "depth_of_discharge": 0.80,
         "typical_temp_c": 25.0,
         "standard": "IEC 60896-21",
-        "description": "Valve Regulated Lead Acid — Gel",
+        "description": "Ắc quy chì kiểm chỉnh van — Gel",
     },
     "LI_ION": {
         "cell_voltage": 3.6,
@@ -47,34 +47,35 @@ BATTERY_TECH = {
         "depth_of_discharge": 0.90,
         "typical_temp_c": 25.0,
         "standard": "IEC 62133",
-        "description": "Lithium Ion — LFP or NMC",
+        "description": "Pin Lithium Ion — LFP hoặc NMC",
     },
 }
 
 # Regional standards and installation notes
 REGIONAL_UPS = {
+    "vietnam": {"standard": "Việt Nam — tham khảo IEC 62040-1 / IEC 62040-3", "note": "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.", "autonomy_min_min": 10},
     "gcc": {
         "standard": "IEC 62040-1 / IEC 62040-3 / BS 6290",
-        "note": "GCC: Data centres often require N+1 redundancy. DEWA: 50Hz. "
-                "Battery room ventilation per BS 6290.",
+        "note": "GCC: Trung tâm dữ liệu thường yêu cầu dự phòng N+1. DEWA: 50Hz. "
+                "Thông gió phòng ắc quy theo BS 6290.",
         "autonomy_min_min": 10,
     },
     "europe": {
         "standard": "IEC 62040-1 / IEC 62040-3 / EN 50171",
-        "note": "EU: EN 50171 for central battery systems. BS 6290 for lead-acid rooms. "
-                "CE marking required.",
+        "note": "EU: EN 50171 cho hệ thống ắc quy trung tâm. BS 6290 cho phòng ắc quy chì. "
+                "Yêu cầu dán nhãn CE.",
         "autonomy_min_min": 10,
     },
     "india": {
         "standard": "IS 1885 / IEC 62040-1 / IS 16282",
-        "note": "India: IS 16282 for UPS systems. NBC 2016 recommends min 30 min autonomy "
-                "for critical healthcare loads.",
+        "note": "India: IS 16282 cho hệ thống UPS. NBC 2016 khuyến nghị thời gian dự phòng tối thiểu 30 phút "
+                "cho các tải y tế quan trọng.",
         "autonomy_min_min": 30,
     },
     "australia": {
         "standard": "AS/NZS 62040.1 / AS 3011",
-        "note": "Australia: AS 3011 for secondary batteries. Min 10 min for office, "
-                "60 min recommended for data centres.",
+        "note": "Australia: AS 3011 cho ắc quy thứ cấp. Tối thiểu 10 phút cho văn phòng, "
+                "khuyến nghị 60 phút cho trung tâm dữ liệu.",
         "autonomy_min_min": 10,
     },
 }
@@ -91,7 +92,7 @@ class UPSLoad:
 
 @dataclass
 class UPSSizingInput:
-    region: str = "gcc"
+    region: str = "vietnam"
     sub_region: str = ""
 
     loads: List[UPSLoad] = field(default_factory=list)
@@ -236,9 +237,9 @@ def calculate_ups_sizing(inp: UPSSizingInput) -> UPSSizingResult:
         cells = int(math.ceil(inp.battery_voltage_dc / batt_tech["cell_voltage"]))
         result.num_cells_per_string = cells
         result.num_battery_strings = 1   # Can parallel for Ah
-        result.battery_room_note = f"{cells} × 2V cells in series ({inp.battery_voltage_dc:.0f}V string)"
+        result.battery_room_note = f"{cells} tế bào 2V đấu nối tiếp (chuỗi {inp.battery_voltage_dc:.0f}V)"
     else:
-        result.battery_room_note = "LiIon modules — consult manufacturer for string configuration"
+        result.battery_room_note = "Module LiIon — tham khảo nhà sản xuất để cấu hình chuỗi pin"
 
     # Achievable autonomy at full load
     if battery_power_w > 0:
@@ -262,36 +263,36 @@ def calculate_ups_sizing(inp: UPSSizingInput) -> UPSSizingResult:
 
 def _build_summary(inp: UPSSizingInput, r: UPSSizingResult) -> str:
     lines = [
-        "=== UPS SIZING CALCULATION ===",
-        f"Standard: {r.standard}",
-        f"Project: {inp.project_name}  |  Location: {inp.location}",
+        "=== TRANG TÍNH CỠ UPS ===",
+        f"Tiêu chuẩn: {r.standard}",
+        f"Dự án: {inp.project_name}  |  Vị trí: {inp.location}",
         "",
-        "--- LOAD ---",
-        f"Total Load: {r.total_load_kva:.2f} kVA / {r.total_load_kw:.2f} kW",
-        f"Weighted PF: {r.weighted_pf:.3f}",
-        f"Design kVA (with {inp.future_expansion_pct:.0f}% expansion): {r.design_kva:.2f} kVA",
+        "--- TẢI ---",
+        f"Tổng tải: {r.total_load_kva:.2f} kVA / {r.total_load_kw:.2f} kW",
+        f"Hệ số công suất có trọng số: {r.weighted_pf:.3f}",
+        f"kVA thiết kế (dự phòng {inp.future_expansion_pct:.0f}%): {r.design_kva:.2f} kVA",
         "",
-        "--- UPS SELECTION ---",
-        f"Redundancy: {r.redundancy}",
-        f"Selected: {r.num_ups_units} × {r.selected_kva:.0f} kVA UPS",
-        f"Unit Rating: {r.selected_kva:.0f} kVA / {r.selected_kw:.0f} kW @ {inp.power_factor_ups} PF",
-        f"Loading: {r.loading_pct:.1f}%",
+        "--- CHỌN UPS ---",
+        f"Dự phòng: {r.redundancy}",
+        f"Đã chọn: {r.num_ups_units} × UPS {r.selected_kva:.0f} kVA",
+        f"Định mức từng bộ: {r.selected_kva:.0f} kVA / {r.selected_kw:.0f} kW @ {inp.power_factor_ups} PF",
+        f"Tỷ lệ tải: {r.loading_pct:.1f}%",
         "",
-        "--- BATTERY ---",
-        f"Technology: {r.battery_technology}",
-        f"Battery Voltage: {r.battery_voltage_dc:.0f} V DC",
-        f"Capacity Required: {r.battery_capacity_ah:.0f} Ah",
-        f"String Config: {r.battery_room_note}",
-        f"Required Autonomy: {r.required_autonomy_min} min",
-        f"Achievable Autonomy: {r.achievable_autonomy_min:.1f} min  ({'OK' if r.autonomy_ok else 'INSUFFICIENT'})",
+        "--- ẮC QUY / PIN ---",
+        f"Công nghệ: {r.battery_technology}",
+        f"Điện áp pin: {r.battery_voltage_dc:.0f} V DC",
+        f"Dung lượng cần thiết: {r.battery_capacity_ah:.0f} Ah",
+        f"Cấu hình chuỗi: {r.battery_room_note}",
+        f"Thời gian dự phòng yêu cầu: {r.required_autonomy_min} phút",
+        f"Thời gian dự phòng đạt được: {r.achievable_autonomy_min:.1f} phút  ({'ĐẠT' if r.autonomy_ok else 'KHÔNG ĐỦ'})",
         "",
-        "--- CHARGER ---",
-        f"Charger Current: {r.charger_current_a:.1f} A (C10 rate)",
-        f"Recharge Time: {r.recharge_time_h:.1f} hours (0→100%)",
+        "--- BỘ SẠC ---",
+        f"Dòng bộ sạc: {r.charger_current_a:.1f} A (tỷ lệ C10)",
+        f"Thời gian sạc lại: {r.recharge_time_h:.1f} giờ (0→100%)",
         "",
-        "--- COMPLIANCE ---",
-        f"Regional Min Autonomy: {r.regional_min_autonomy_min} min",
-        f"Compliant: {'YES' if r.compliant else 'NO'}",
+        "--- TUÂN THỦ ---",
+        f"Thời gian dự phòng tối thiểu theo khu vực: {r.regional_min_autonomy_min} phút",
+        f"Tuân thủ: {'CÓ' if r.compliant else 'KHÔNG'}",
         r.note,
     ]
     return "\n".join(lines)

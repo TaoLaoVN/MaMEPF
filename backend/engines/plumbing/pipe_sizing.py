@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 @dataclass
 class PlumbingInput:
-    region: str = "gcc"
+    region: str = "vietnam"
     system: str = "DHWS"           # 'CWDS', 'DHWS', 'drainage', 'fire'
     flow_units: float = 20.0       # Total fixture units (DU - Discharge Units)
     pipe_material: str = "copper"  # 'copper', 'pvc', 'ppr', 'gi', 'hdpe'
@@ -60,6 +60,7 @@ DN_TO_ID_MM = {15: 14, 20: 19, 25: 23, 32: 30, 40: 37, 50: 50, 65: 62, 80: 77, 1
 
 PLUMBING_STANDARDS = {
     "gcc": "BS EN 806 / DEWA Plumbing Regulations",
+    "vietnam": "Việt Nam — tham khảo BS EN 806 / BS 6700",
     "europe": "BS EN 806 / BS 6700",
     "india": "IS 1172:2011 / NBC 2016 Part 9",
     "australia": "AS/NZS 3500.1:2021",
@@ -100,11 +101,11 @@ def calculate_pipe_sizing(inp: PlumbingInput) -> PipeSizingResult:
     res.pressure_drop_kpa_m = round(dp / 1000, 4)
 
     res.summary = (
-        f"Plumbing Pipe Sizing [{inp.region.upper()}]\n"
-        f"  Standard: {res.standard}\n"
-        f"  Fixture Units: {inp.flow_units} DU → Flow: {Q_l_s:.3f} L/s\n"
-        f"  Pipe: DN{selected_dn} {inp.pipe_material.upper()}\n"
-        f"  Velocity: {v_selected:.2f} m/s (max {inp.max_velocity_m_s} m/s)\n"
-        f"  Friction Loss: {res.pressure_drop_kpa_m:.4f} kPa/m"
+        f"TÍNH CỠ ỐNG NƯỚC [{inp.region.upper()}]\n"
+        f"  Tiêu chuẩn: {res.standard}\n"
+        f"  Đơn vị thiết bị: {inp.flow_units} DU → Lưu lượng: {Q_l_s:.3f} L/s\n"
+        f"  Ống: DN{selected_dn} {inp.pipe_material.upper()}\n"
+        f"  Vận tốc: {v_selected:.2f} m/s (tối đa {inp.max_velocity_m_s} m/s)\n"
+        f"  Tổn thất ma sát: {res.pressure_drop_kpa_m:.4f} kPa/m"
     )
     return res

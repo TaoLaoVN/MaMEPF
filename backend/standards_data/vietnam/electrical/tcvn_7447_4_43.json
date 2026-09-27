@@ -1,0 +1,30 @@
+{
+  "version": "2026.09.27.1",
+  "standard": "TCVN 7447-4-43:2010",
+  "document_title": "Bảo vệ chống quá dòng",
+  "equivalent": "IEC 60364-4-43:2008",
+  "source_url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+  "document_sha256": "20079593cc9cef721f38fba734daa8124cd16d478e54f6286bf8530007da4753",
+  "checked_at": "2026-09-27",
+  "verification": "Đã đọc 434.5.2 (công thức t = (k·S/I)², giới hạn 5 s) và Bảng 43A (trang in 17 / PDF 16). Chưa thẩm tra độc lập toàn bộ thiết kế.",
+  "fault_k_values": {
+    "reference": "Bảng 43A — giá trị k dùng cho các dây dẫn, cột tiết diện ≤ 300 mm²",
+    "pdf_page": 16,
+    "printed_page": 17,
+    "values": {
+      "PVC_CU": 115,
+      "PVC_AL": 76,
+      "XLPE_CU": 143,
+      "XLPE_AL": 94
+    },
+    "validity": "0,1 s ≤ t ≤ 5 s; dưới 0,1 s phải so sánh k²S² với năng lượng cho qua I²t do nhà chế tạo thiết bị bảo vệ công bố; trên 5 s ngoài phạm vi công thức.",
+    "initial_final_temps": {
+      "PVC": {"initial_c": 70, "final_c": 160},
+      "XLPE": {"initial_c": 90, "final_c": 250}
+    }
+  },
+  "notes": [
+    "Chú thích 1 Bảng 43A: các giá trị k khác đang được xem xét đối với dây dẫn nhỏ (đặc biệt < 10 mm²), mối nối và dây trần.",
+    "434.5.2: đối với thiết bị giới hạn dòng (thời gian < 0,1 s), k²S² phải lớn hơn giá trị điện năng cho qua (I²t) do nhà chế tạo đưa ra."
+  ]
+}

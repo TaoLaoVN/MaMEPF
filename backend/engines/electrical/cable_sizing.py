@@ -1,5 +1,5 @@
 """
-OpenMEP Cable Sizing Engine
+MaMEPF Cable Sizing Engine
 ============================
 Implements cable current carrying capacity selection and verification
 per the applicable regional standard, using the Standards Adapter pattern.
@@ -200,8 +200,8 @@ def calculate_cable_sizing(inp: CableSizingInput) -> CableSizingResult:
                 selected_iz = it * ca * cg
                 break
         result.warnings.append(
-            f"⚠️ Design current {ib_per_run:.1f}A exceeds maximum cable rating. "
-            f"Consider multiple parallel runs or a higher-rated cable system."
+            f"⚠️ Dòng thiết kế {ib_per_run:.1f}A vượt định mức tối đa của cáp. "
+            f"Cân nhắc chạy song song nhiều lộ hoặc dùng hệ thống cáp có định mức cao hơn."
         )
 
     vd_limit = adapter.get_voltage_drop_limit(inp.circuit_type)
@@ -224,8 +224,8 @@ def calculate_cable_sizing(inp: CableSizingInput) -> CableSizingResult:
             vd_pct_new = _vd_pct(size)
             if vd_pct_new <= vd_limit:
                 result.warnings.append(
-                    f"⚠️ Cable upsized to {size}mm² to meet the {vd_limit}% voltage-drop limit "
-                    f"({selected_size}mm² gave {vd_pct:.2f}%, {size}mm² gives {vd_pct_new:.2f}%)."
+                    f"⚠️ Cáp được nâng lên {size}mm² để đạt giới hạn sụt áp {vd_limit}% "
+                    f"({selected_size}mm² cho {vd_pct:.2f}%, {size}mm² cho {vd_pct_new:.2f}%)."
                 )
                 selected_size = size
                 selected_it = it_new
@@ -234,8 +234,8 @@ def calculate_cable_sizing(inp: CableSizingInput) -> CableSizingResult:
                 break
         else:
             result.warnings.append(
-                f"⚠️ Voltage drop {vd_pct:.2f}% exceeds the {vd_limit}% limit even with the largest cable. "
-                f"Consider increasing the number of parallel runs."
+                f"⚠️ Sụt áp {vd_pct:.2f}% vượt giới hạn {vd_limit}% kể cả với cáp lớn nhất. "
+                f"Cân nhắc tăng số lộ chạy song song."
             )
 
     result.cable_type = inp.cable_type
@@ -291,7 +291,7 @@ def calculate_cable_sizing(inp: CableSizingInput) -> CableSizingResult:
     # ── Compliance statements ─────────────────────────────────────────────────
     result.compliance_statements.append(
         adapter.format_compliance_statement(
-            "Current Carrying Capacity",
+            "Khả năng dẫn dòng điện",
             result.current_check_pass,
             f"Iz = {result.derated_rating_iz_a}A ≥ Ib = {result.design_current_ib_a}A "
             f"(Ca={ca:.3f} × Cg={cg:.3f} × It={selected_it:.1f}A)"
@@ -299,7 +299,7 @@ def calculate_cable_sizing(inp: CableSizingInput) -> CableSizingResult:
     )
     result.compliance_statements.append(
         adapter.format_compliance_statement(
-            "Voltage Drop",
+            "Sụt áp",
             result.voltage_drop_pass,
             f"VD = {result.voltage_drop_pct}% {'≤' if vd_pass else '>'} {vd_limit}% "
             f"({result.voltage_drop_mv:.0f}mV over {inp.cable_length_m}m)"
@@ -315,49 +315,49 @@ def calculate_cable_sizing(inp: CableSizingInput) -> CableSizingResult:
 def _build_summary(inp: CableSizingInput, res: CableSizingResult, adapter: BaseElectricalAdapter) -> str:
     lines = [
         "═══════════════════════════════════════════════════════════",
-        "  CABLE SIZING CALCULATION SHEET",
-        f"  Standard: {res.standard}",
-        f"  Authority: {res.authority}",
+        "  TRANG TÍNH CHỌN TIẾT DIỆN CÁP",
+        f"  Tiêu chuẩn: {res.standard}",
+        f"  Cơ quan quản lý: {res.authority}",
     ]
     if res.project_name:
-        lines.append(f"  Project: {res.project_name}")
+        lines.append(f"  Dự án: {res.project_name}")
     if res.circuit_from or res.circuit_to:
-        lines.append(f"  Circuit: {res.circuit_from} → {res.circuit_to}")
+        lines.append(f"  Lộ dây: {res.circuit_from} → {res.circuit_to}")
     lines += [
         "───────────────────────────────────────────────────────────",
-        f"  Load: {res.load_kw} kW  |  PF: {res.power_factor}  |  "
-        f"Voltage: {res.supply_voltage_v}V {'3-Phase' if res.phases == 3 else '1-Phase'}",
-        f"  Design Current (Ib): {res.design_current_ib_a} A",
+        f"  Tải: {res.load_kw} kW  |  PF: {res.power_factor}  |  "
+        f"Điện áp: {res.supply_voltage_v}V {'3 pha' if res.phases == 3 else '1 pha'}",
+        f"  Dòng thiết kế (Ib): {res.design_current_ib_a} A",
         "───────────────────────────────────────────────────────────",
-        f"  Cable: {res.selected_size_mm2}mm² — {res.cable_type_description}",
-        f"  Install Method: {res.installation_method_description}",
-        f"  Ambient Temp: {res.ambient_temp_c}°C  |  Ca = {res.ca_factor}",
-        f"  Grouped Circuits: {res.num_grouped}  |  Cg = {res.cg_factor}",
-        f"  Tabulated Rating (It): {res.tabulated_rating_it_a} A",
-        f"  Derated Rating (Iz): {res.derated_rating_iz_a} A  "
+        f"  Cáp: {res.selected_size_mm2}mm² — {res.cable_type_description}",
+        f"  Cách lắp đặt: {res.installation_method_description}",
+        f"  Nhiệt độ môi trường: {res.ambient_temp_c}°C  |  Ca = {res.ca_factor}",
+        f"  Số lộ dây gom cụm: {res.num_grouped}  |  Cg = {res.cg_factor}",
+        f"  Định mức bảng (It): {res.tabulated_rating_it_a} A",
+        f"  Định mức đã hiệu chỉnh (Iz): {res.derated_rating_iz_a} A  "
         f"{'✅' if res.current_check_pass else '❌'} {'≥' if res.current_check_pass else '<'} Ib",
         "───────────────────────────────────────────────────────────",
-        f"  Cable Length: {res.cable_length_m} m",
-        f"  Voltage Drop: {res.voltage_drop_pct}% ({res.voltage_drop_mv:.0f} mV)  "
+        f"  Chiều dài cáp: {res.cable_length_m} m",
+        f"  Sụt áp: {res.voltage_drop_pct}% ({res.voltage_drop_mv:.0f} mV)  "
         f"{'✅' if res.voltage_drop_pass else '❌'} "
-        f"{'≤' if res.voltage_drop_pass else '>'} {res.voltage_drop_limit_pct}% limit",
+        f"{'≤' if res.voltage_drop_pass else '>'} giới hạn {res.voltage_drop_limit_pct}%",
         "───────────────────────────────────────────────────────────",
-        f"  Protection Device: {res.protection_device_a:.0f}A  ({res.protection_standard})",
-        f"  Earth Conductor: {res.earth_conductor_mm2}mm²  ({res.earthing_standard})",
+        f"  Thiết bị bảo vệ: {res.protection_device_a:.0f}A  ({res.protection_standard})",
+        f"  Dây tiếp địa: {res.earth_conductor_mm2}mm²  ({res.earthing_standard})",
     ]
     if res.fault_level_ka:
         lines.append(
-            f"  Fault Level: {res.fault_level_ka}kA  |  Min CPC: {res.min_cpc_adiabatic_mm2}mm²  "
+            f"  Mức sự cố: {res.fault_level_ka}kA  |  CPC tối thiểu: {res.min_cpc_adiabatic_mm2}mm²  "
             f"{'✅' if res.fault_protection_pass else '❌'}"
         )
     lines += [
         "═══════════════════════════════════════════════════════════",
-        f"  OVERALL: {'✅ COMPLIANT' if res.overall_compliant else '❌ NON-COMPLIANT'} "
-        f"with {res.standard}",
+        f"  TỔNG THỂ: {'✅ TUÂN THỦ' if res.overall_compliant else '❌ KHÔNG TUÂN THỦ'} "
+        f"theo {res.standard}",
         "═══════════════════════════════════════════════════════════",
     ]
     if res.warnings:
-        lines.append("\n  WARNINGS:")
+        lines.append("\n  CẢNH BÁO:")
         for w in res.warnings:
             lines.append(f"  {w}")
 

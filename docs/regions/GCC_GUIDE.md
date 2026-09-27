@@ -1,12 +1,12 @@
 # GCC Region Guide
 
-**OpenMEP v0.1.0 | GCC / UAE / Saudi Arabia / Qatar / Kuwait**
+**MaMEPF v0.1.0 | GCC / UAE / Saudi Arabia / Qatar / Kuwait**
 
 ---
 
 ## Overview
 
-The GCC region covers the six Gulf Cooperation Council states: UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, and Oman. OpenMEP implements the design standards mandated by each country's utility and Authority Having Jurisdiction (AHJ).
+The GCC region covers the six Gulf Cooperation Council states: UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, and Oman. MaMEPF implements the design standards mandated by each country's utility and Authority Having Jurisdiction (AHJ).
 
 ---
 
@@ -146,7 +146,7 @@ CHECKED: [Name]                   AUTHORITY: [DEWA/ADDC/SEC/KAHRAMAA]
 
 ### BOQ Schema
 
-GCC BOQ follows the **FIDIC Conditions of Contract** (Red Book or Yellow Book). OpenMEP generates:
+GCC BOQ follows the **FIDIC Conditions of Contract** (Red Book or Yellow Book). MaMEPF generates:
 - Item reference in FIDIC format
 - Description of works
 - Unit, Quantity, Rate (AED), Amount (AED), Amount (USD)

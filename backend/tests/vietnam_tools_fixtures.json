@@ -1,0 +1,832 @@
+[
+  {
+    "endpoint": "/api/electrical/voltage-drop",
+    "payload": {
+      "region": "vietnam",
+      "conductor_size_mm2": 16,
+      "design_current_a": 80,
+      "cable_length_m": 100,
+      "phases": 3,
+      "cable_type": "XLPE_CU",
+      "circuit_type": "power"
+    },
+    "offline": {
+      "status": "success",
+      "conductor_size_mm2": 16,
+      "cable_length_m": 100,
+      "design_current_a": 80,
+      "supply_voltage_v": 380,
+      "vd_mv_am": 2.8,
+      "vd_total_mv": 22400,
+      "vd_total_v": 22.4,
+      "vd_percent": 5.89,
+      "vd_limit_percent": 5,
+      "receiving_end_voltage_v": 357.6,
+      "compliant": false,
+      "recommended_size_mm2": 25,
+      "recommended_vd_pct": 3.68,
+      "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu"
+    }
+  },
+  {
+    "endpoint": "/api/electrical/maximum-demand",
+    "payload": {
+      "region": "vietnam",
+      "supply_voltage_lv": 380,
+      "diversity_factor": 1,
+      "future_expansion_pct": 20,
+      "loads": [
+        {
+          "description": "Chiếu sáng",
+          "quantity": 1,
+          "unit_kw": 12,
+          "power_factor": 0.95,
+          "demand_factor": 0.9
+        },
+        {
+          "description": "Động lực / ổ cắm",
+          "quantity": 3,
+          "unit_kw": 20,
+          "power_factor": 0.85,
+          "demand_factor": 0.7
+        },
+        {
+          "description": "HVAC",
+          "quantity": 2,
+          "unit_kw": 30,
+          "power_factor": 0.85,
+          "demand_factor": 0.85
+        }
+      ]
+    },
+    "offline": {
+      "status": "success",
+      "total_connected_kw": 132,
+      "total_connected_kva": 155.29,
+      "total_demand_kw": 124.56,
+      "total_demand_kva": 144.59,
+      "overall_power_factor": 0.861,
+      "total_demand_current_a": 219.7,
+      "main_protection_a": 315,
+      "transformer_kva_min": 160,
+      "transformer_kva_recommended": 200,
+      "breakdown_by_type": {
+        "power": 103.8
+      },
+      "calculation_summary": "═══════════════════════════════════════════════════════════\n  TÍNH NHU CẦU ĐIỆN TỐI ĐA\n  Khu vực: VIETNAM  |  Nguồn: 380V 3 pha\n───────────────────────────────────────────────────────────\n  Tổng tải kết nối: 132 kW\n  Hệ số đồng thời:      1\n  Dự phòng mở rộng:     20%\n  Nhu cầu thiết kế:     124.56 kW / 144.59 kVA\n  PF tổng thể:          0.861\n  Dòng nhu cầu tối đa: 219.7 A\n───────────────────────────────────────────────────────────\n  Phân bổ tải theo loại:\n    Power          : 103.80 kW\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ chính: 315 A\n  Cỡ máy biến áp tối thiểu:  160 kVA\n  Máy biến áp đề xuất: 200 kVA\n═══════════════════════════════════════════════════════════"
+    }
+  },
+  {
+    "endpoint": "/api/electrical/short-circuit",
+    "payload": {
+      "region": "vietnam",
+      "transformer_kva": 1000,
+      "transformer_impedance_pct": 5.5,
+      "lv_voltage": 380,
+      "cable_size_mm2": 150,
+      "cable_length_m": 100,
+      "cable_type": "XLPE_CU"
+    },
+    "offline": {
+      "status": "success",
+      "transformer_kva": 1000,
+      "isc_tx_3ph_ka": 27.62,
+      "isc_tx_1ph_ka": 24.03,
+      "isc_end_3ph_ka": 14.51,
+      "isc_end_1ph_ka": 8.15,
+      "ief_min_ka": 5.567,
+      "max_fault_duration_s": 0.476,
+      "min_cpc_adiabatic_mm2": 64.2,
+      "summary": "═══════════════════════════════════════════════════════════\n  PHÂN TÍCH NGẮN MẠCH  (Phương pháp trở kháng IEC 60909)\n───────────────────────────────────────────────────────────\n  Máy biến áp: 1000 kVA, Z = 5.5%\n  Điện áp hạ áp:  380 V\n  Cáp: 150mm² × 100m  (ρ = 0.0193 Ω·mm²/m)\n───────────────────────────────────────────────────────────\n  TẠI CỔNG HẠ ÁP:\n    Isc (3 pha): 27.62 kA\n    Isc (1 pha): 24.03 kA\n  TẠI CUỐI CÁP:\n    Isc (3 pha): 14.51 kA\n    Isc (1 pha): 8.15 kA\n    Dòng sự cố tiếp đất tối thiểu: 5.567 kA\n───────────────────────────────────────────────────────────\n  Kiểm tra nhiệt CPC: Thời gian ngắn mạch tối đa = 0.476 s\n  CPC nhỏ nhất (đẳng nhiệt, t=0.4s): 64.2 mm²\n═══════════════════════════════════════════════════════════"
+    }
+  },
+  {
+    "endpoint": "/api/electrical/lighting",
+    "payload": {
+      "region": "vietnam",
+      "room_type": "office",
+      "length_m": 10,
+      "width_m": 8,
+      "height_m": 3,
+      "target_lux": 500,
+      "luminaire_lumens": 4000,
+      "luminaire_watts": 40
+    },
+    "offline": {
+      "status": "success",
+      "room_name": "Office",
+      "room_area_m2": 80,
+      "room_index_k": 2.07,
+      "uf_coefficient": 0.647,
+      "llf": 0.804,
+      "target_lux_em": 500,
+      "num_luminaires": 20,
+      "luminaires_per_row": 5,
+      "num_rows": 4,
+      "achieved_lux": 520,
+      "uniformity_achieved": 0.64,
+      "total_watts": 800,
+      "lux_per_watt": 0.65,
+      "lpd_w_per_m2": 10,
+      "lpd_limit_w_per_m2": 9,
+      "lpd_compliant": false,
+      "standard_reference": "Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+      "recommendations": [
+        "LPD 10.00 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+      ],
+      "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 9 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+    }
+  },
+  {
+    "endpoint": "/api/electrical/pf-correction",
+    "payload": {
+      "region": "vietnam",
+      "active_power_kw": 500,
+      "existing_pf": 0.8,
+      "target_pf": 0.95,
+      "phases": 3
+    },
+    "offline": {
+      "status": "success",
+      "region": "vietnam",
+      "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+      "active_power_kw": 500,
+      "existing_pf": 0.8,
+      "target_pf": 0.95,
+      "supply_voltage_v": 380,
+      "existing_reactive_kvar": 375,
+      "existing_apparent_kva": 625,
+      "existing_current_a": 949.59,
+      "required_correction_kvar": 210.66,
+      "standard_bank_kvar": 250,
+      "capacitor_current_a": 379.84,
+      "corrected_pf": 0.9701,
+      "corrected_apparent_kva": 515.39,
+      "corrected_current_a": 783.05,
+      "current_reduction_a": 166.54,
+      "current_reduction_pct": 17.5,
+      "apfc_steps": 25,
+      "apfc_step_kvar": 10,
+      "apfc_panel_kvar": 250,
+      "utility_min_pf": 0.9,
+      "compliant": true,
+      "tariff_note": "Việt Nam: ngưỡng PF 0,90 là giả thiết tính sơ bộ; xác nhận theo hợp đồng điện.",
+      "loss_reduction_kw": 1.1,
+      "annual_saving_kwh": 6577,
+      "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\nCông suất tác dụng (P): 500.0 kW\nPF hiện tại: 0.800 | PF mục tiêu: 0.950\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 375.0 kVAr\nCông suất biểu kiến (S1): 625.0 kVA\nDòng điện (I1): 949.6 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 210.7 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 250.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 25 × 10 kVAr mỗi bậc = tổng 250 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 0.9701\nS sau bù: 515.4 kVA\nDòng sau bù: 783.0 A\nMức giảm dòng: 166.5 A (17.5%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nViệt Nam: ngưỡng PF 0,90 là giả thiết tính sơ bộ; xác nhận theo hợp đồng điện.\n\nGiảm tổn thất: ~1.10 kW  |  Tiết kiệm hàng năm: ~6577 kWh"
+    }
+  },
+  {
+    "endpoint": "/api/electrical/generator-sizing",
+    "payload": {
+      "region": "vietnam",
+      "site_altitude_m": 0,
+      "ambient_temp_c": 45,
+      "rated_pf": 0.8,
+      "future_expansion_pct": 20,
+      "loads": [
+        {
+          "description": "Động lực chung",
+          "kw": 120,
+          "power_factor": 0.85,
+          "load_type": "general",
+          "starting_method": "VFD"
+        },
+        {
+          "description": "Động cơ chiller",
+          "kw": 90,
+          "power_factor": 0.85,
+          "load_type": "motor",
+          "starting_method": "STAR_DELTA"
+        }
+      ]
+    },
+    "offline": {
+      "status": "success",
+      "region": "vietnam",
+      "standard": "Việt Nam — tham khảo ISO 8528 / IEC 60034",
+      "supply_system": "standby",
+      "total_demand_kw": 210,
+      "total_demand_kva": 247.06,
+      "weighted_pf": 0.85,
+      "site_altitude_m": 0,
+      "site_ambient_c": 45,
+      "altitude_derating_pct": 0,
+      "temp_derating_pct": 4,
+      "total_derating_pct": 4,
+      "derated_demand_kva": 273.44,
+      "required_kva_running": 273.44,
+      "required_kva_starting": 405.88,
+      "design_kva": 487.06,
+      "standard_kva": 500,
+      "standard_kw": 400,
+      "largest_motor_kw": 90,
+      "largest_motor_start_kva": 264.71,
+      "motor_start_method": "STAR_DELTA",
+      "step_load_voltage_dip_pct": 6.4,
+      "step_load_ok": true,
+      "fuel_consumption_l_hr": 63,
+      "tank_capacity_24h_l": 1663,
+      "subtransient_fault_ka": 6.01,
+      "note": "Hệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng.",
+      "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: Việt Nam — tham khảo ISO 8528 / IEC 60034\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 0 m so với mực nước biển\nNhiệt độ hiện trường: 45°C\nGiảm định mức theo độ cao: 0.0%\nGiảm định mức theo nhiệt độ: 4.0%\nTổng giảm định mức: 4.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 210.0 kW\nTổng nhu cầu (kVA): 247.1 kVA\nPF bình quân: 0.850\nkVA chạy sau giảm định mức: 273.4 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 90.0 kW (STAR_DELTA)\nkVA khởi động: 264.7 kVA\nDọt áp khi mang tải bậc thang: 6.4% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 487.1 kVA\nMáy phát được chọn: 500 kVA / 400 kW @ PF 0.8\nDòng ngắn mạch quá độ: 6.01 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 63.0 L/h\nDung tích bình nhiên liệu 24 giờ: 1663 L (gồm dự trữ 10%)\n\nHệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng."
+    }
+  },
+  {
+    "endpoint": "/api/electrical/ups-sizing",
+    "payload": {
+      "region": "vietnam",
+      "required_autonomy_min": 15,
+      "battery_technology": "VRLA_AGM",
+      "battery_voltage_dc": 240,
+      "redundancy": "N",
+      "loads": [
+        {
+          "description": "Tủ máy chủ",
+          "kva": 40,
+          "power_factor": 0.9,
+          "quantity": 1
+        },
+        {
+          "description": "Mạng / viễn thông",
+          "kva": 15,
+          "power_factor": 0.9,
+          "quantity": 1
+        }
+      ]
+    },
+    "offline": {
+      "status": "success",
+      "region": "vietnam",
+      "standard": "Việt Nam — tham khảo IEC 62040-1 / IEC 62040-3",
+      "total_load_kva": 55,
+      "total_load_kw": 49.5,
+      "weighted_pf": 0.9,
+      "design_kva": 66,
+      "selected_kva": 80,
+      "selected_kw": 72,
+      "num_ups_units": 1,
+      "redundancy": "N",
+      "loading_pct": 68.8,
+      "battery_technology": "Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)",
+      "battery_voltage_dc": 240,
+      "battery_capacity_ah": 81,
+      "num_battery_strings": 1,
+      "num_cells_per_string": 120,
+      "battery_room_note": "120 × bình 2V mắc nối tiếp (chuỗi 240V)",
+      "charger_current_a": 8.06,
+      "recharge_time_h": 10,
+      "required_autonomy_min": 15,
+      "achievable_autonomy_min": 17.3,
+      "autonomy_ok": true,
+      "regional_min_autonomy_min": 10,
+      "compliant": true,
+      "note": "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.",
+      "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: Việt Nam — tham khảo IEC 62040-1 / IEC 62040-3\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 55.00 kVA / 49.50 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 66.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 80 kVA UPS\nĐịnh mức đơn vị: 80 kVA / 72 kW @ PF 0.9\nMức tải: 68.8%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 81 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.3 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 8.1 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nThời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải."
+    }
+  },
+  {
+    "endpoint": "/api/electrical/panel-schedule",
+    "payload": {
+      "region": "vietnam",
+      "panel_name": "DB-01",
+      "supply_voltage_lv": 380,
+      "incoming_cable_size_mm2": 150,
+      "circuits": [
+        {
+          "circuit_no": "1",
+          "description": "Chiếu sáng L1",
+          "load_kw": 3,
+          "phases": 1,
+          "cable_length_m": 25
+        },
+        {
+          "circuit_no": "2",
+          "description": "Ổ cắm L1",
+          "load_kw": 5,
+          "phases": 1,
+          "cable_length_m": 30
+        },
+        {
+          "circuit_no": "3",
+          "description": "AHU",
+          "load_kw": 15,
+          "phases": 3,
+          "cable_length_m": 40
+        }
+      ]
+    },
+    "offline": {
+      "status": "success",
+      "region": "vietnam",
+      "standard": "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+      "panel_name": "DB-01",
+      "panel_reference": "DB-01",
+      "num_circuits": 3,
+      "num_ways": 3,
+      "total_connected_kw": 23,
+      "total_demand_kw": 23,
+      "total_demand_kva": 27.06,
+      "overall_pf": 0.85,
+      "incomer_current_a": 41.11,
+      "incomer_protection_a": 50,
+      "phase_a_kw": 8,
+      "phase_b_kw": 10,
+      "phase_c_kw": 5,
+      "phase_imbalance_pct": 34.8,
+      "phase_balanced": false,
+      "spare_pct": 20,
+      "compliant": true,
+      "circuits": [
+        {
+          "circuit_no": "1",
+          "description": "Chiếu sáng L1",
+          "load_kw": 3,
+          "demand_kw": 3,
+          "demand_kva": 3.529,
+          "current_a": 16.09,
+          "protection_a": 20,
+          "cable_size_mm2": 2.5,
+          "vd_percent": 3.81,
+          "phases": 1,
+          "space_reserved": false,
+          "compliant": true,
+          "notes": ""
+        },
+        {
+          "circuit_no": "2",
+          "description": "Ổ cắm L1",
+          "load_kw": 5,
+          "demand_kw": 5,
+          "demand_kva": 5.882,
+          "current_a": 26.81,
+          "protection_a": 32,
+          "cable_size_mm2": 4,
+          "vd_percent": 4.66,
+          "phases": 1,
+          "space_reserved": false,
+          "compliant": true,
+          "notes": ""
+        },
+        {
+          "circuit_no": "3",
+          "description": "AHU",
+          "load_kw": 15,
+          "demand_kw": 15,
+          "demand_kva": 17.647,
+          "current_a": 26.81,
+          "protection_a": 32,
+          "cable_size_mm2": 4,
+          "vd_percent": 3.1,
+          "phases": 3,
+          "space_reserved": false,
+          "compliant": true,
+          "notes": ""
+        }
+      ],
+      "summary": "=== BẢNG LỊCH TỦ PHÂN ĐIỆN: DB-01 ===\nTiêu chuẩn: Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN\nDự án:   |  Kỹ sư:   |  Số hiệu: \n\n--- ĐƯỜNG CẤP NGUỒN ---\nCấp từ: MLVDB\nTổng nhu cầu: 23.0 kW / 27.1 kVA\nPF tổng thể: 0.850\nDòng đường cấp nguồn: 41.1 A\nBảo vệ đường cấp nguồn: 50 A\n\n--- CÂN BẰNG PHA ---\nPha A: 8.0 kW\nPha B: 10.0 kW\nPha C: 5.0 kW\nMất cân bằng: 34.8%  (CẦN TÁI CÂN BẰNG PHA)\n\nMạch: 3 đang hoạt động + 0 dự phòng = 3 ngáng\nTuân thủ: ĐẠT"
+    }
+  },
+  {
+    "endpoint": "/api/mechanical/duct-sizing",
+    "payload": {
+      "region": "vietnam",
+      "airflow_l_s": 500,
+      "duct_type": "rectangular",
+      "max_velocity_m_s": 8,
+      "friction_rate_pa_m": 0.8
+    },
+    "offline": {
+      "status": "success",
+      "segment_id": "S1",
+      "airflow_l_s": 500,
+      "duct_type": "rectangular",
+      "velocity_m_s": 4,
+      "diameter_mm": null,
+      "width_mm": 500,
+      "height_mm": 250,
+      "hydraulic_diameter_mm": 333.3,
+      "pressure_drop_pa_m": 0.576,
+      "duct_area_m2": 0.125,
+      "summary": "Đoạn S1: 500.0 L/s | 500.0×250.0mm | v = 4.0 m/s | ΔP = 0.576 Pa/m"
+    }
+  },
+  {
+    "endpoint": "/api/mechanical/heating-load",
+    "payload": {
+      "region": "vietnam",
+      "floor_area_m2": 100,
+      "wall_area_m2": 80,
+      "wall_u_value": 0.3,
+      "roof_area_m2": 100,
+      "roof_u_value": 0.2,
+      "window_area_m2": 20,
+      "window_u_value": 1.4,
+      "infiltration_ach": 0.5,
+      "outdoor_design_temp_c": -5,
+      "indoor_design_temp_c": 21
+    },
+    "offline": {
+      "status": "success",
+      "zone_name": "Zone 1",
+      "zone_type": "office",
+      "region": "vietnam",
+      "standard": "Việt Nam — tham khảo EN 12831:2017 / CIBSE Guide A",
+      "outdoor_design_temp_c": -5,
+      "indoor_design_temp_c": 21,
+      "delta_t_k": 26,
+      "fabric_heat_loss_w": 1872,
+      "infiltration_heat_loss_w": 1287,
+      "total_heat_loss_w": 3633,
+      "total_heat_loss_kw": 3.63,
+      "heat_load_w_per_m2": 36.3,
+      "safety_factor": 1.15,
+      "summary": "Tải sưởi: 3.63 kW (36 W/m²) | Kết cấu: 1872 W | Thông gió tự nhiên: 1287 W | ΔT = 26.0 K | Việt Nam — tham khảo EN 12831:2017 / CIBSE Guide A"
+    }
+  },
+  {
+    "endpoint": "/api/mechanical/ventilation",
+    "payload": {
+      "region": "vietnam",
+      "floor_area_m2": 200,
+      "height_m": 3,
+      "occupancy": 20,
+      "fresh_air_method": "occupancy",
+      "fresh_air_l_s_person": 10,
+      "cooling_load_kw": 10
+    },
+    "offline": {
+      "status": "success",
+      "zone_name": "Zone 1",
+      "region": "vietnam",
+      "standard": "Việt Nam — tham khảo CIBSE Guide B2 / BS EN 15251 / BS EN 16798",
+      "fresh_air_method": "occupancy",
+      "method_description": "20 người × 10.0 L/s·người",
+      "fresh_air_l_s": 200,
+      "fresh_air_m3_h": 720,
+      "ach_achieved": 1.2,
+      "supply_air_delta_t_k": 4,
+      "supply_air_from_cooling_m3_h": 7463,
+      "total_supply_air_m3_h": 7463,
+      "fresh_air_l_s_person": 10,
+      "fresh_air_l_s_m2": 1,
+      "summary": "Không khí tươi: 720 m³/h (200 L/s) theo số người | ACH: 1.2 | Gió cấp: 7463 m³/h | Việt Nam — tham khảo CIBSE Guide B2 / BS EN 15251 / BS EN 16798"
+    }
+  },
+  {
+    "endpoint": "/api/plumbing/pipe-sizing",
+    "payload": {
+      "region": "vietnam",
+      "flow_units": 40,
+      "system": "CWDS",
+      "pipe_material": "copper",
+      "max_velocity_m_s": 2
+    },
+    "offline": {
+      "status": "success",
+      "standard": "Việt Nam — tham khảo BS EN 806 / BS 6700",
+      "flow_rate_l_s": 4.313,
+      "pipe_nominal_dn": 65,
+      "pipe_diameter_mm": 62,
+      "pipe_material": "copper",
+      "velocity_m_s": 1.43,
+      "pressure_drop_kpa_m": 0.3515,
+      "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 806 / BS 6700\n  Đơn vị phụ tải: 40.0 DU → Lưu lượng: 4.313 L/s\n  Ống: DN65 COPPER\n  Vận tốc: 1.43 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 0.3515 kPa/m"
+    }
+  },
+  {
+    "endpoint": "/api/plumbing/drainage-sizing",
+    "payload": {
+      "region": "vietnam",
+      "system_type": "sanitary",
+      "discharge_units": 50,
+      "roof_area_m2": 0,
+      "rainfall_intensity_mm_hr": 100,
+      "gradient_percent": 1
+    },
+    "offline": {
+      "status": "success",
+      "region": "vietnam",
+      "standard": "Việt Nam — tham khảo BS EN 12056-2:2000 / EN 12056-3",
+      "system_type": "sanitary",
+      "discharge_units": 50,
+      "design_flow_l_s": 4.95,
+      "gradient_percent": 1,
+      "pipe_material": "uPVC",
+      "selected_dn": 100,
+      "pipe_capacity_l_s": 6.1,
+      "pipe_velocity_m_s": 0.78,
+      "self_cleaning_velocity": true,
+      "min_velocity_m_s": 0.75,
+      "compliant": true,
+      "summary": "DN100 uPVC dốc 1.0% | Lưu lượng: 4.95 L/s | Công suất: 6.10 L/s | Vận tốc: 0.78 m/s ✓ Tự rửa | Việt Nam — tham khảo BS EN 12056-2:2000 / EN 12056-3"
+    }
+  },
+  {
+    "endpoint": "/api/plumbing/pump-sizing",
+    "payload": {
+      "region": "vietnam",
+      "system_type": "cold_water",
+      "flow_rate_l_s": 5,
+      "static_head_m": 20,
+      "pipe_friction_loss_m": 10,
+      "pump_efficiency": 0.75
+    },
+    "offline": {
+      "status": "success",
+      "region": "vietnam",
+      "standard": "Việt Nam — tham khảo CIBSE Guide C / BS EN 806-3 / BREEAM",
+      "system_type": "cold_water",
+      "flow_rate_l_s": 5,
+      "flow_rate_m3_h": 18,
+      "static_head_m": 20,
+      "pipe_friction_loss_m": 10,
+      "total_dynamic_head_m": 30.5,
+      "hydraulic_power_kw": 1.5,
+      "shaft_power_kw": 1.99,
+      "motor_power_kw": 2.49,
+      "selected_motor_kw": 3,
+      "pump_efficiency": 0.75,
+      "motor_efficiency": 0.92,
+      "duty_standby": true,
+      "num_pumps": 2,
+      "summary": "Cột áp toàn phần: 30.5 m | Lưu lượng: 5.00 L/s | Động cơ chọn: 3.0 kW | Chính+dự phòng: Có | Việt Nam — tham khảo CIBSE Guide C / BS EN 806-3 / BREEAM"
+    }
+  },
+  {
+    "endpoint": "/api/plumbing/hot-water-system",
+    "payload": {
+      "region": "vietnam",
+      "system_type": "domestic",
+      "num_occupants": 50,
+      "hot_water_l_person_day": 60,
+      "inlet_water_temp_c": 15,
+      "storage_temp_c": 60,
+      "recovery_time_hr": 4
+    },
+    "offline": {
+      "status": "success",
+      "region": "vietnam",
+      "standard": "Việt Nam — tham khảo CIBSE Guide W / BS EN 806-2 / L8 Legionella",
+      "system_type": "domestic",
+      "num_occupants": 50,
+      "daily_demand_l": 3000,
+      "peak_hourly_demand_l": 375,
+      "delta_t_k": 45,
+      "energy_required_kwh_day": 164.8,
+      "storage_volume_l": 1800,
+      "selected_tank_l": 2000,
+      "heater_output_kw": 39.2,
+      "storage_temp_c": 60,
+      "delivery_temp_c": 55,
+      "legionella_pasteurisation": true,
+      "legionella_risk": "LOW",
+      "summary": "Nhu cầu ngày: 3000 L | Bể chứa: 2000 L | Máy gia nhiệt: 39.2 kW | Năng lượng: 164.8 kWh/ngày | Legionella: Kiểm soát được | Việt Nam — tham khảo CIBSE Guide W / BS EN 806-2 / L8 Legionella"
+    }
+  },
+  {
+    "endpoint": "/api/plumbing/rainwater-harvesting",
+    "payload": {
+      "region": "vietnam",
+      "roof_area_m2": 1000,
+      "annual_rainfall_mm": 120,
+      "runoff_coefficient": 0.85,
+      "num_occupants": 200,
+      "non_potable_l_person_day": 40,
+      "storage_days": 7
+    },
+    "offline": {
+      "status": "success",
+      "region": "vietnam",
+      "sub_region": "",
+      "standard": "Việt Nam — tham khảo BS 8515:2009+A1:2013 / BS EN 16941-1:2018 / CIRIA C626",
+      "roof_area_m2": 1000,
+      "annual_rainfall_mm": 120,
+      "runoff_coefficient": 0.85,
+      "filter_efficiency_pct": 90,
+      "annual_harvestable_m3": 91.8,
+      "monthly_harvestable_m3": 7.6,
+      "daily_non_potable_demand_l": 8000,
+      "annual_non_potable_demand_m3": 2920,
+      "demand_offset_pct": 3.1,
+      "storage_volume_required_m3": 56,
+      "selected_tank_m3": 75,
+      "first_flush_volume_l": 2000,
+      "peak_flow_l_s": 0.417,
+      "compliance_checks": [
+        {
+          "check": "Diện tích hứng nước đạt",
+          "required": "≥200 m²",
+          "actual": "1000 m²",
+          "status": "PASS"
+        },
+        {
+          "check": "Số ngày chứa",
+          "required": "≥21 ngày",
+          "actual": "7 ngày",
+          "status": "INFO"
+        },
+        {
+          "check": "Bộ xả nước đầu",
+          "required": "2 mm/m² mái",
+          "actual": "2000 L",
+          "status": "PASS"
+        },
+        {
+          "check": "Lọc nước",
+          "required": "Yêu cầu",
+          "actual": "Có lắp đặt",
+          "status": "PASS"
+        },
+        {
+          "check": "Mức bù nhu cầu năm",
+          "required": "≥30%",
+          "actual": "3.1%",
+          "status": "REVIEW"
+        }
+      ],
+      "summary": "Lượng thu năm: 91.8 m³ | Nhu cầu: 2920.0 m³/năm | Mức bù: 3% | Bể: 75 m³ | Tiêu chuẩn: Việt Nam — tham khảo BS 8515:2009+A1:2013 / BS EN 16941-1:2018 / CIRIA C626"
+    }
+  },
+  {
+    "endpoint": "/api/plumbing/plumbing-tank-sizing",
+    "payload": {
+      "region": "vietnam",
+      "tank_type": "cold_water",
+      "num_occupants": 500,
+      "daily_demand_l_person": 200,
+      "storage_hours": 24,
+      "fire_reserve_l": 0,
+      "tank_material": "GRP"
+    },
+    "offline": {
+      "status": "success",
+      "region": "vietnam",
+      "sub_region": "",
+      "standard": "Việt Nam — tham khảo BS EN 806-2:2005 / BS 6700 / WRAS / BS EN 12845",
+      "tank_type": "cold_water",
+      "num_occupants": 500,
+      "total_daily_demand_l": 100000,
+      "cold_storage_l": 100000,
+      "fire_reserve_l": 0,
+      "total_volume_required_l": 100000,
+      "gross_tank_volume_l": 111111,
+      "selected_tank_l": 150000,
+      "selected_tank_m3": 150,
+      "peak_flow_l_min": 166.7,
+      "inlet_flow_l_s": 2.315,
+      "overflow_pipe_dn_mm": 100,
+      "tank_material": "GRP",
+      "compliance_checks": [
+        {
+          "check": "Đủ chứa nước lạnh",
+          "required": "≥150 L/người/ngày",
+          "actual": "200 L/người",
+          "status": "PASS"
+        },
+        {
+          "check": "Thời gian chứa",
+          "required": "≥24 giờ (GCC/Ấn Độ) / ≥12 giờ (Châu Âu/Úc)",
+          "actual": "24 giờ",
+          "status": "PASS"
+        },
+        {
+          "check": "Tách khoang trữ nước PCCC",
+          "required": "Khu vực riêng hoặc bể riêng",
+          "actual": "Không yêu cầu",
+          "status": "PASS"
+        },
+        {
+          "check": "Ống tràn",
+          "required": "DN≥50 / xả trọng lực tự do",
+          "actual": "DN100",
+          "status": "PASS"
+        },
+        {
+          "check": "Vật liệu bể",
+          "required": "Chất lượng thực phẩm / đạt WRAS",
+          "actual": "GRP",
+          "status": "PASS"
+        }
+      ],
+      "summary": "Nhu cầu ngày: 100000 L | Chứa nước lạnh: 100000 L | Trữ PCCC: 0 L | Bể: 150,000 L (150.0 m³) | Tiêu chuẩn: Việt Nam — tham khảo BS EN 806-2:2005 / BS 6700 / WRAS / BS EN 12845"
+    }
+  },
+  {
+    "endpoint": "/api/fire/sprinkler",
+    "payload": {
+      "region": "vietnam",
+      "occupancy_hazard": "OH1",
+      "area_protected_m2": 2500,
+      "ceiling_height_m": 4,
+      "hose_allowance_l_min": 500
+    },
+    "offline": {
+      "status": "success",
+      "hazard_class": "OH1",
+      "design_standard": "Việt Nam — tham khảo BS EN 12845:2015 / BS 9251",
+      "num_sprinklers_design_area": 24,
+      "design_flow_l_min": 1080,
+      "hose_allowance_l_min": 500,
+      "total_system_flow_l_min": 1580,
+      "residual_pressure_bar": 0.5,
+      "pump_flow_l_min": 1580,
+      "pump_head_m": 43.2,
+      "pump_power_kw": 17.17,
+      "tank_capacity_m3": 104.3,
+      "supply_duration_min": 60,
+      "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp OH1\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 12845:2015 / BS 9251\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 216 m²  |  24 đầu phun\n  Cường độ thiết kế: 5.0 mm/phút\n  Lưu lượng thiết kế: 1080.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 1580.0 L/phút\n  Áp suất dư (đầu xa): 0.32 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 1580 L/phút @ 43.2 m TDH\n  Công suất bơm: 17.17 kW (η = 65%)\n  Bể chứa: 104.3 m³ (60 phút cấp nước)\n═══════════════════════════════════════════════════════════"
+    }
+  },
+  {
+    "endpoint": "/api/fire/fire-pump",
+    "payload": {
+      "region": "vietnam",
+      "system_type": "wet_riser",
+      "sprinkler_demand_l_min": 2000,
+      "hose_reel_demand_l_min": 600,
+      "static_pressure_required_bar": 6.5,
+      "pump_efficiency": 0.72
+    },
+    "offline": {
+      "status": "success",
+      "region": "vietnam",
+      "standard": "Việt Nam — tham khảo BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global",
+      "system_type": "wet_riser",
+      "total_flow_l_min": 2600,
+      "total_flow_m3_h": 156,
+      "total_dynamic_head_bar": 10,
+      "total_dynamic_head_m": 102,
+      "hydraulic_power_kw": 43.36,
+      "duty_pump_kw": 66.91,
+      "selected_motor_kw": 75,
+      "jockey_pump_flow_l_min": 130,
+      "jockey_pump_kw": 5.35,
+      "jockey_motor_kw": 5.5,
+      "duty_standby_jockey": true,
+      "pump_set_description": "1 bơm chính + 1 bơm dự phòng 75 kW + 1 bơm tăng áp 5.5 kW",
+      "summary": "Lưu lượng: 2600 L/phút | Cột áp toàn phần: 102.0 m (10.0 bar) | Động cơ: 75 kW | Bơm tăng áp: 5.5 kW | Việt Nam — tham khảo BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global"
+    }
+  },
+  {
+    "endpoint": "/api/fire/fire-tank",
+    "payload": {
+      "region": "vietnam",
+      "system_type": "sprinkler",
+      "total_flow_l_min": 2000,
+      "supply_duration_min": 60,
+      "number_of_compartments": 2,
+      "refill_time_hr": 4
+    },
+    "offline": {
+      "status": "success",
+      "region": "vietnam",
+      "standard": "Việt Nam — tham khảo BS EN 12845:2015+A1 / FM Global DS 10-2",
+      "system_type": "sprinkler",
+      "design_flow_l_min": 2000,
+      "supply_duration_min": 60,
+      "base_volume_l": 120000,
+      "hose_allowance_l": 3000,
+      "additional_allowance_pct": 10,
+      "total_volume_required_l": 135300,
+      "total_volume_required_m3": 135.3,
+      "number_of_compartments": 2,
+      "volume_per_compartment_m3": 67.7,
+      "selected_tank_per_compartment_m3": 75,
+      "total_tank_capacity_m3": 150,
+      "refill_time_hr": 4,
+      "inlet_flow_l_min": 625,
+      "summary": "Thể tích yêu cầu: 135.3 m³ | 2 × 75 m³ bể | Thời gian cấp: 60.0 phút với 2000 L/phút | Bơm đầy lại: 4.0 giờ | Việt Nam — tham khảo BS EN 12845:2015+A1 / FM Global DS 10-2"
+    }
+  },
+  {
+    "endpoint": "/api/fire/standpipe",
+    "payload": {
+      "region": "vietnam",
+      "system_class": "III",
+      "building_height_m": 30,
+      "num_floors": 10,
+      "num_operating_standpipes": 2,
+      "flow_per_standpipe_l_min": 950
+    },
+    "offline": {
+      "status": "success",
+      "region": "vietnam",
+      "standard": "Việt Nam — tham khảo BS 5306-1:2016 / BS EN 671 / PD 7974-1",
+      "system_class": "III",
+      "building_height_m": 30,
+      "num_floors": 10,
+      "total_flow_l_min": 1900,
+      "total_flow_m3_h": 114,
+      "num_operating_standpipes": 2,
+      "num_hose_stations": 2,
+      "elevation_head_bar": 2.94,
+      "friction_loss_bar": 0.05,
+      "total_pressure_required_bar": 9.49,
+      "riser_main_diameter_mm": 127,
+      "selected_dn": 150,
+      "pipe_material": "steel_galvanised",
+      "summary": "Ống đứng DN150 steel_galvanised | Lưu lượng: 1900 L/phút | Áp suất hệ thống: 9.5 bar | 2 trạm vòi | Hạng III | Việt Nam — tham khảo BS 5306-1:2016 / BS EN 671 / PD 7974-1"
+    }
+  }
+]

@@ -1,4 +1,4 @@
-"""
+﻿"""
 Project Workspace Routes (persistent).
 
 Stores projects, their design basis, and saved calculation results in SQLite so
@@ -48,7 +48,7 @@ async def get_project(project_id: str) -> Any:
     db.init_db()
     project = db.get_project(project_id)
     if project is None:
-        raise HTTPException(status_code=404, detail=f"Project '{project_id}' not found")
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy dự án '{project_id}'")
     return project
 
 
@@ -60,7 +60,7 @@ async def update_project(project_id: str, req: ProjectUpdate) -> Any:
         fields["design_basis"] = req.design_basis.model_dump()
     updated = db.update_project(project_id, fields)
     if updated is None:
-        raise HTTPException(status_code=404, detail=f"Project '{project_id}' not found")
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy dự án '{project_id}'")
     return updated
 
 
@@ -68,7 +68,7 @@ async def update_project(project_id: str, req: ProjectUpdate) -> Any:
 async def delete_project(project_id: str) -> Any:
     db.init_db()
     if not db.delete_project(project_id):
-        raise HTTPException(status_code=404, detail=f"Project '{project_id}' not found")
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy dự án '{project_id}'")
     return {"status": "deleted", "project_id": project_id}
 
 
@@ -84,7 +84,7 @@ async def add_result(project_id: str, req: SavedResultCreate) -> Any:
         payload=req.payload,
     )
     if saved is None:
-        raise HTTPException(status_code=404, detail=f"Project '{project_id}' not found")
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy dự án '{project_id}'")
     return saved
 
 
@@ -94,5 +94,5 @@ async def list_results(project_id: str) -> Any:
     db.init_db()
     results = db.list_results(project_id)
     if results is None:
-        raise HTTPException(status_code=404, detail=f"Project '{project_id}' not found")
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy dự án '{project_id}'")
     return {"project_id": project_id, "count": len(results), "results": results}

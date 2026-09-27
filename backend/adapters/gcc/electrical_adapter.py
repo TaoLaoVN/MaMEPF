@@ -140,22 +140,22 @@ class GCCElectricalAdapter(BaseElectricalAdapter):
 
     def get_cable_types(self) -> dict:
         return {
-            "XLPE_CU": "XLPE/SWA/PVC Copper — BS 5467 (preferred for GCC, armoured)",
-            "PVC_CU": "PVC/SWA/PVC Copper — BS 6346",
-            "XLPE_AL": "XLPE/SWA/PVC Aluminium — BS 5467 (HV feeders only)",
+            "XLPE_CU": "Cáp đồng XLPE/SWA/PVC — BS 5467 (ưu tiên cho GCC, có giáp)",
+            "PVC_CU": "Cáp đồng PVC/SWA/PVC — BS 6346",
+            "XLPE_AL": "Cáp nhôm XLPE/SWA/PVC — BS 5467 (chỉ dùng cho đường trục trung thế)",
         }
 
     def get_installation_methods(self) -> dict:
         return {
-            "A1": "Enclosed in conduit in thermally insulating wall",
-            "A2": "Enclosed in conduit in masonry",
-            "B1": "Enclosed in conduit on wall or ceiling (surface conduit)",
-            "B2": "Enclosed in trunking on wall",
-            "C": "Clipped direct (on cable ladder/tray clipped)",
-            "D1": "In duct in ground (underground in pipe/conduit)",
-            "D2": "Direct burial in ground",
-            "E": "On perforated cable tray (horizontal, single layer)",
-            "F": "On cable tray (vertical)",
+            "A1": "Trong ống bên trong tường cách nhiệt",
+            "A2": "Trong ống bên trong tường gạch/xây",
+            "B1": "Trong ống trên tường hoặc trần (ống nổi)",
+            "B2": "Trong máng cáp gắn trên tường",
+            "C": "Kẹp trực tiếp lên bề mặt (trên kệ cáp/máng cáp)",
+            "D1": "Trong ống ngầm (chôn trong đường ống/ống bọc)",
+            "D2": "Chôn trực tiếp dưới đất",
+            "E": "Trên máng cáp lỗ (nằm ngang, một lớp)",
+            "F": "Trên máng cáp (thẳng đứng)",
         }
 
     def get_current_rating(self, cable_type: str, installation_method: str, conductor_size_mm2: float) -> float:
@@ -184,7 +184,7 @@ class GCCElectricalAdapter(BaseElectricalAdapter):
         # Fallback to hardcoded tables (identical data source, ensures reliability)
         ratings = XLPE_CU_RATINGS if "XLPE" in cable_type.upper() else PVC_CU_RATINGS
         if method not in ratings:
-            raise ValueError(f"Unknown installation method '{method}'. Choose from: {list(ratings.keys())}")
+            raise ValueError(            f"Khu vực lắp đặt không hợp lệ '{method}'. Chọn từ: {list(ratings.keys())}")
         try:
             idx = SIZES.index(conductor_size_mm2)
         except ValueError:
@@ -310,10 +310,10 @@ class GCCElectricalAdapter(BaseElectricalAdapter):
         return float(all_ratings[-1])
 
     def format_compliance_statement(self, check_name: str, passed: bool, details: str) -> str:
-        status = "✅ COMPLIANT" if passed else "❌ NON-COMPLIANT"
+        status = "✅ TUÂN THỦ" if passed else "❌ KHÔNG TUÂN THỦ"
         return (
             f"{status} | {check_name}\n"
-            f"  Standard: {self.wiring_standard}\n"
-            f"  Authority: {self.authority_name}\n"
-            f"  Details: {details}"
+            f"  Tiêu chuẩn: {self.wiring_standard}\n"
+            f"  Cơ quan quản lý: {self.authority_name}\n"
+            f"  Chi tiết: {details}"
         )

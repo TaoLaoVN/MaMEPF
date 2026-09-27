@@ -11,7 +11,7 @@ GCC_SUB_REGIONS = {
     "uae_dubai": {"name": "UAE - Dubai", "authority": "DEWA"},
     "uae_abudhabi": {"name": "UAE - Abu Dhabi", "authority": "ADDC"},
     "uae_sharjah": {"name": "UAE - Sharjah", "authority": "SEWA"},
-    "saudi": {"name": "Saudi Arabia", "authority": "SEC/SBC"},
+    "saudi": {"name": "Ả Rập Xê Út", "authority": "SEC/SBC"},
     "qatar": {"name": "Qatar", "authority": "KAHRAMAA"},
     "kuwait": {"name": "Kuwait", "authority": "MEW"},
     "bahrain": {"name": "Bahrain", "authority": "Electricity Authority"},
@@ -19,9 +19,9 @@ GCC_SUB_REGIONS = {
 }
 
 EUROPE_SUB_REGIONS = {
-    "uk": {"name": "United Kingdom", "authority": "UKPN/National Grid"},
-    "germany": {"name": "Germany", "authority": "Various DNO"},
-    "france": {"name": "France", "authority": "Enedis"},
+    "uk": {"name": "Vương quốc Anh", "authority": "UKPN/National Grid"},
+    "germany": {"name": "Đức", "authority": "Various DNO"},
+    "france": {"name": "Pháp", "authority": "Enedis"},
     "ireland": {"name": "Ireland", "authority": "ESB Networks"},
 }
 
@@ -40,14 +40,14 @@ AUSTRALIA_STATES = {
     "nsw": {"name": "New South Wales", "distributor": "Ausgrid/Endeavour"},
     "vic": {"name": "Victoria", "distributor": "CitiPower/Powercor"},
     "qld": {"name": "Queensland", "distributor": "Energex/Ergon"},
-    "sa": {"name": "South Australia", "distributor": "SA Power Networks"},
-    "wa": {"name": "Western Australia", "distributor": "Western Power"},
+    "sa": {"name": "Nam Úc", "distributor": "SA Power Networks"},
+    "wa": {"name": "Tây Úc", "distributor": "Western Power"},
     "tas": {"name": "Tasmania", "distributor": "TasNetworks"},
 }
 
 
 class Settings(BaseSettings):
-    app_name: str = "OpenMEP API"
+    app_name: str = "MaMEPF API"
     version: str = "0.4.0"
     debug: bool = False
     api_prefix: str = "/api"
@@ -55,7 +55,7 @@ class Settings(BaseSettings):
     # Optional API key authentication.
     # Set API_KEY in your .env to require X-API-Key header on all API requests.
     # Leave unset (default None) for development or private-network deployments.
-    # See SECURITY.md and backend/api/auth.py for details.
+    # See backend/api/auth.py for details.
     api_key: str | None = None
 
     class Config:

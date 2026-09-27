@@ -1,8 +1,6 @@
-"""
-OpenMEP FastAPI Application
-============================
-Open-source MEP Engineering Calculation Suite
-Supports: GCC, Europe/UK, India, Australia
+﻿"""
+MaMEPF FastAPI application.
+Supports: GCC, Europe/UK, India, Australia, Vietnam.
 
 Run: uvicorn backend.main:app --reload --port 8000
 """
@@ -29,6 +27,7 @@ from backend.api.routes import (
     plumbing,
     projects,
     reports,
+    vietnam,
 )
 
 # ---------------------------------------------------------------------------
@@ -37,11 +36,11 @@ from backend.api.routes import (
 limiter = Limiter(key_func=get_remote_address, default_limits=["60/minute"])
 
 app = FastAPI(
-    title="OpenMEP API",
+    title="MaMEPF API",
     description="""
-## OpenMEP — Open-Source MEP Engineering Calculation Suite
+## MaMEPF
 
-A comprehensive multi-regional engineering calculation platform supporting:
+A multi-regional engineering calculation platform supporting:
 
 ### Supported Regions
 | Region | Standard | Authority |
@@ -73,9 +72,7 @@ Configure allowed origins via the `ALLOWED_ORIGINS` environment variable.
 """,
     version="0.4.0",
     contact={
-        "name": "OpenMEP Engineering Suite",
-        "url": "https://github.com/kakarot-oncloud/openmep-suite",
-        "email": "info@openmep.engineering",
+        "name": "MaMEPF",
     },
     license_info={
         "name": "MIT License",
@@ -97,7 +94,7 @@ app.add_middleware(SlowAPIMiddleware)
 # CORS — configure via ALLOWED_ORIGINS env var (comma-separated).
 # Default: localhost only. In production set ALLOWED_ORIGINS to your domain.
 # ---------------------------------------------------------------------------
-_raw_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:8501,http://localhost:8000")
+_raw_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:8000")
 allowed_origins = [o.strip() for o in _raw_origins.split(",") if o.strip()]
 
 app.add_middleware(
@@ -112,6 +109,7 @@ app.add_middleware(
 # Routers
 # ---------------------------------------------------------------------------
 app.include_router(electrical.router, prefix="/api")
+app.include_router(vietnam.router, prefix="/api")
 app.include_router(mechanical.router, prefix="/api")
 app.include_router(plumbing.router, prefix="/api")
 app.include_router(fire.router, prefix="/api")
@@ -124,23 +122,23 @@ app.include_router(exports.router, prefix="/api")
 
 @app.get("/", tags=["Status"])
 async def root():
-    """OpenMEP API status — always public, no authentication required."""
+    """MaMEPF API status — always public, no authentication required."""
     return {
-        "name": "OpenMEP API",
+        "name": "MaMEPF API",
         "version": "0.4.0",
         "status": "operational",
         "regions": ["gcc", "europe", "india", "australia"],
         "disciplines": ["electrical", "mechanical", "plumbing", "fire"],
         "docs": "/docs",
         "redoc": "/redoc",
-        "message": "Open-Source MEP Engineering Calculation Suite — Multi-Regional Standards",
+        "message": "MEP calculation suite",
     }
 
 
 @app.get("/health", tags=["Status"])
 async def health():
     """Health check — always public, no authentication required."""
-    return {"status": "healthy", "service": "openmep-api"}
+    return {"status": "healthy", "service": "mamepf-api"}
 
 
 _logger = logging.getLogger(__name__)
@@ -153,5 +151,5 @@ async def global_exception_handler(request, exc):
     if settings.debug:
         content = {"status": "error", "message": str(exc), "type": type(exc).__name__}
     else:
-        content = {"status": "error", "message": "An internal error occurred. Please try again."}
+        content = {"status": "error", "message": "Đã có lỗi nội bộ. Vui lòng thử lại."}
     return JSONResponse(status_code=500, content=content)

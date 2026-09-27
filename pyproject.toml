@@ -1,9 +1,9 @@
 [project]
-name = "openmep"
+name = "mamepf"
 version = "0.4.0"
-description = "Open-source MEP engineering calculation suite — cable sizing, cooling loads, pipe sizing, fire protection, and more. Supports GCC (BS 7671 / IEC 60364), Europe/UK, India (IS 732 / IS 3961), and Australia (AS/NZS 3008) with full multi-regional compliance checking."
+description = "MaMEPF — MEP calculations for electrical, HVAC, plumbing and fire protection, including Vietnam cable sizing."
 authors = [
-    { name = "Luquman A", email = "kakarot-oncloud@users.noreply.github.com" },
+    { name = "MaMEPF" },
 ]
 license = { text = "MIT" }
 requires-python = ">=3.11"
@@ -12,16 +12,12 @@ dependencies = [
     "httpx>=0.26.0",
     "numpy>=1.26.0",
     "openpyxl>=3.1.0",
-    "pandas>=2.0.0",
-    "plotly>=5.18.0",
     "pydantic>=2.5.0",
     "pydantic-settings>=2.2.0",
     "python-dotenv>=1.0.0",
     "python-multipart>=0.0.9",
-    "reportlab>=4.1.0",
     "requests>=2.31.0",
     "slowapi>=0.1.9",
-    "streamlit>=1.30.0",
     "uvicorn[standard]>=0.27.0",
 ]
 
@@ -46,8 +42,3 @@ target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
 ignore = ["E501"]
-
-[tool.ruff.lint.per-file-ignores]
-# Streamlit presentation pages favour compact conditional rendering
-# (`if cond: st.metric(...)`) and short loop variables in the UI layer.
-"streamlit_app/pages/*" = ["E701", "E741"]

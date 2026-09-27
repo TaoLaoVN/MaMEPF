@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MaMEPF</string>
+    <string name="title_activity_main">MaMEPF</string>
+    <string name="package_name">com.mamepf.app</string>
+    <string name="custom_url_scheme">com.mamepf.app</string>
+</resources>

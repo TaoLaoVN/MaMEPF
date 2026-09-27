@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 
 
 class RegionEnum(str, Enum):
+    vietnam = "vietnam"
     gcc = "gcc"
     europe = "europe"
     india = "india"
@@ -25,7 +26,7 @@ class PhasesEnum(int, Enum):
 
 # ─── Cable Sizing ───────────────────────────────────────────────────────────
 class CableSizingRequest(BaseModel):
-    region: RegionEnum = RegionEnum.gcc
+    region: RegionEnum = RegionEnum.vietnam
     sub_region: str = Field(default="", description="e.g. 'dewa', 'uk', 'maharashtra', 'nsw'")
 
     load_kw: float = Field(gt=0, le=10000, description="Load in kW")
@@ -113,7 +114,7 @@ class CableSizingResponse(BaseModel):
 
 # ─── Voltage Drop ────────────────────────────────────────────────────────────
 class VoltageDropRequest(BaseModel):
-    region: RegionEnum
+    region: RegionEnum = RegionEnum.vietnam
     sub_region: str = ""
     cable_type: str = "XLPE_CU"
     conductor_size_mm2: float = Field(gt=0)
@@ -135,7 +136,7 @@ class LoadItemModel(BaseModel):
 
 
 class MaxDemandRequest(BaseModel):
-    region: RegionEnum = RegionEnum.gcc
+    region: RegionEnum = RegionEnum.vietnam
     supply_voltage_lv: float = Field(default=400.0, gt=0)
     diversity_factor: float = Field(default=1.0, ge=0.1, le=1.0)
     future_expansion_pct: float = Field(default=20.0, ge=0, le=100)
@@ -144,7 +145,7 @@ class MaxDemandRequest(BaseModel):
 
 # ─── Short Circuit ─────────────────────────────────────────────────────────
 class ShortCircuitRequest(BaseModel):
-    region: RegionEnum = RegionEnum.gcc
+    region: RegionEnum = RegionEnum.vietnam
     transformer_kva: float = Field(gt=0)
     transformer_impedance_pct: float = Field(default=5.5, ge=1, le=20)
     lv_voltage: float = Field(default=400.0, gt=0)
@@ -156,7 +157,7 @@ class ShortCircuitRequest(BaseModel):
 
 # ─── Lighting ───────────────────────────────────────────────────────────────
 class LightingRequest(BaseModel):
-    region: RegionEnum = RegionEnum.gcc
+    region: RegionEnum = RegionEnum.vietnam
     room_name: str = "Office"
     room_type: str = "office"
     length_m: float = Field(gt=0)

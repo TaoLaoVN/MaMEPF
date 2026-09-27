@@ -1,5 +1,5 @@
-"""
-OpenMEP Bill of Quantities (BOQ) Route
+﻿"""
+MaMEPF Bill of Quantities (BOQ) Route
 =========================================
 Generates a priced MEP bill of quantities from calculation results.
 Supports regional measurement schemas:
@@ -26,7 +26,7 @@ REGIONAL_BOQ_SCHEMA = {
         "usd_fx": 3.67,
         "measurement_standard": "CESMM4 / POMI",
         "standard_authority": "DEWA / Civil Defence / Municipality",
-        "notes": "All quantities in metric units. Rates exclude VAT (5%).",
+        "notes": "Toàn bộ khối lượng theo đơn vị mét. Đơn giá chưa gồm VAT (5%).",
     },
     "europe": {
         "schema": "NRM2 / SMM7",
@@ -34,7 +34,7 @@ REGIONAL_BOQ_SCHEMA = {
         "usd_fx": 0.79,
         "measurement_standard": "RICS NRM2 (2012)",
         "standard_authority": "RICS / BS 8541",
-        "notes": "Quantities measured net in accordance with NRM2. Rates exclude UK VAT (20%).",
+        "notes": "Khối lượng đo thuần theo NRM2. Đơn giá chưa gồm VAT của Anh (20%).",
     },
     "india": {
         "schema": "CPWD DSR",
@@ -42,7 +42,7 @@ REGIONAL_BOQ_SCHEMA = {
         "usd_fx": 83.5,
         "measurement_standard": "CPWD DSR 2023 / IS 1200",
         "standard_authority": "CPWD / PWD / BIS",
-        "notes": "Rates based on CPWD Delhi Schedule of Rates. Add 18% GST.",
+        "notes": "Đơn giá dựa trên CPWD Delhi Schedule of Rates. Cộng thêm 18% GST.",
     },
     "australia": {
         "schema": "AIQS / AISC",
@@ -50,7 +50,17 @@ REGIONAL_BOQ_SCHEMA = {
         "usd_fx": 1.53,
         "measurement_standard": "AIQS Cost Management Manual",
         "standard_authority": "AIQS / Standards Australia",
-        "notes": "Rates ex-GST. Include 10% GST in final tender sum. NCC BCA compliance required.",
+        "notes": "Đơn giá chưa gồm GST. Cộng 10% GST vào tổng giá trị thầu. Yêu cầu tuân thủ NCC BCA.",
+    },
+    # VN: khối lượng MEP lập theo mẫu dự toán trong TT 11/2021/TT-BXD (hướng dẫn xác định chi phí đầu tư xây dựng),
+    # đơn giá theo định mức chi phí xây dựng (TT 06/2021/TT-BXD) và bảng giá nhân công/vật liệu địa phương.
+    "vietnam": {
+        "schema": "TT 11/2021/TT-BXD",
+        "currency": "VND",
+        "usd_fx": 24500.0,
+        "measurement_standard": "TCVN 4088 / TT 11/2021/TT-BXD (bảng khối lượng)",
+        "standard_authority": "Bộ Xây dựng / Cục Quản lý hoạt động xây dựng",
+        "notes": "Đơn giá theo định mức - đơn giá kế hoạch của địa phương. Chưa gồm thuế GTGT (8%/10%). Giá trị USD quy đổi tham khảo.",
     },
 }
 
@@ -134,6 +144,7 @@ REGIONAL_MULTIPLIERS = {
     "europe": 1.40,
     "india": 0.65,
     "australia": 1.50,
+    "vietnam": 0.55,
 }
 
 
@@ -207,8 +218,8 @@ async def generate_boq(req: MepBoQRequest) -> Any:
                 f"— {cab.phases}C × {cab.cable_size_mm2}mm² {cab.cable_type}"
             )
             item = {
-                "discipline": "Electrical",
-                "category": "Cables",
+                "discipline": "Điện",
+                "category": "Cáp",
                 "description": desc,
                 "quantity": round(qty_m, 1),
                 "unit": "m",
@@ -219,8 +230,8 @@ async def generate_boq(req: MepBoQRequest) -> Any:
             line_items.append(item)
 
         if req.cables:
-            sub = {"discipline": "Electrical", "category": "Cables",
-                   "description": f"Subtotal — Cables ({schema['schema']})",
+            sub = {"discipline": "Điện", "category": "Cáp",
+                   "description": f"Tạm tính — Cáp ({schema['schema']})",
                    "quantity": None, "unit": None, "unit_rate_usd": None,
                    "amount_usd": round(cable_total, 2)}
             sub.update(_fmt_currency(cable_total, schema))
@@ -243,8 +254,8 @@ async def generate_boq(req: MepBoQRequest) -> Any:
                 f"— {dim_str} {duct.material.replace('_', ' ').title()}"
             )
             item = {
-                "discipline": "Mechanical",
-                "category": "Ductwork",
+                "discipline": "Cơ khí",
+                "category": "Ống gió",
                 "description": desc,
                 "quantity": round(area, 2),
                 "unit": "m²",
@@ -255,8 +266,8 @@ async def generate_boq(req: MepBoQRequest) -> Any:
             line_items.append(item)
 
         if req.ducts:
-            sub = {"discipline": "Mechanical", "category": "Ductwork",
-                   "description": f"Subtotal — Ductwork ({schema['schema']})",
+            sub = {"discipline": "Cơ khí", "category": "Ống gió",
+                   "description": f"Tạm tính — Ống gió ({schema['schema']})",
                    "quantity": None, "unit": None, "unit_rate_usd": None,
                    "amount_usd": round(duct_total, 2)}
             sub.update(_fmt_currency(duct_total, schema))
@@ -276,10 +287,10 @@ async def generate_boq(req: MepBoQRequest) -> Any:
                 f"— DN{pipe.nominal_dn} {pipe.material.upper()} {pipe.system}"
             )
             if pipe.insulation:
-                desc += " (insulated)"
+                desc += " (có cách nhiệt)"
             item = {
-                "discipline": "Plumbing",
-                "category": "Pipework",
+                "discipline": "Nước",
+                "category": "Ống nước",
                 "description": desc,
                 "quantity": round(qty_m, 1),
                 "unit": "m",
@@ -290,8 +301,8 @@ async def generate_boq(req: MepBoQRequest) -> Any:
             line_items.append(item)
 
         if req.pipes:
-            sub = {"discipline": "Plumbing", "category": "Pipework",
-                   "description": f"Subtotal — Pipework ({schema['schema']})",
+            sub = {"discipline": "Nước", "category": "Ống nước",
+                   "description": f"Tạm tính — Ống nước ({schema['schema']})",
                    "quantity": None, "unit": None, "unit_rate_usd": None,
                    "amount_usd": round(pipe_total, 2)}
             sub.update(_fmt_currency(pipe_total, schema))
@@ -301,8 +312,8 @@ async def generate_boq(req: MepBoQRequest) -> Any:
         # 10% contingency
         contingency = grand_total * 0.10
         cont_item = {
-            "discipline": "General", "category": "Contingency",
-            "description": "Contingency (10%)",
+            "discipline": "Chung", "category": "Hao hụt dự phòng",
+            "description": "Hao hụt dự phòng (10%)",
             "quantity": None, "unit": None, "unit_rate_usd": None,
             "amount_usd": round(contingency, 2),
         }
@@ -331,7 +342,7 @@ async def generate_boq(req: MepBoQRequest) -> Any:
             "grand_total_usd": round(grand_total, 2),
             f"grand_total_{schema['currency'].lower()}": round(grand_total * schema["usd_fx"], 2),
             "schema_notes": schema["notes"],
-            "note": "Unit rates are indicative only. Obtain competitive tenders for budget estimates.",
+            "note": "Đơn giá chỉ mang tính tham khảo. Hãy xin báo giá cạnh tranh cho ước tính ngân sách.",
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -348,5 +359,5 @@ async def get_rates() -> Any:
         "regional_boq_schemas": {r: s["schema"] for r, s in REGIONAL_BOQ_SCHEMA.items()},
         "measurement_standards": {r: s["measurement_standard"] for r, s in REGIONAL_BOQ_SCHEMA.items()},
         "currency": "USD (base)",
-        "note": "Indicative rates only. Prices vary with market conditions and procurement.",
+        "note": "Chỉ là đơn giá tham khảo. Giá thay đổi theo thị trường và điều kiện mua sắm.",
     }

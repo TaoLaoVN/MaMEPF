@@ -43,7 +43,7 @@ async def pipe_sizing(req: PipeSizingRequest) -> Any:
 
 
 class DrainageSizingRequest(BaseModel):
-    region: str = "gcc"
+    region: str = "vietnam"
     system_type: str = "sanitary"  # sanitary | rainwater | combined
     discharge_units: float = 50.0   # BS EN 12056 discharge units
     roof_area_m2: float = 0.0       # for rainwater
@@ -58,6 +58,7 @@ async def drainage_sizing(req: DrainageSizingRequest) -> Any:
     try:
         standards = {
             "gcc": "BS EN 12056 / UAE Civil Defence Regs",
+            "vietnam": "Việt Nam — tham khảo BS EN 12056-2:2000 / EN 12056-3",
             "europe": "BS EN 12056-2:2000 / EN 12056-3",
             "india": "IS 1742:1983 / NBC 2016 Part 9",
             "australia": "AS/NZS 3500.2:2021 / NCC",
@@ -113,9 +114,9 @@ async def drainage_sizing(req: DrainageSizingRequest) -> Any:
             "min_velocity_m_s": min_velocity,
             "compliant": self_cleaning and capacity_l_s >= flow_l_s,
             "summary": (
-                f"DN{selected_dn} {req.pipe_material} at {req.gradient_percent}% gradient | "
-                f"Flow: {flow_l_s:.2f} L/s | Capacity: {capacity_l_s:.2f} L/s | "
-                f"Velocity: {velocity_m_s:.2f} m/s {'✓ Self-cleaning' if self_cleaning else '⚠ Check gradient'} | "
+                f"DN{selected_dn} {req.pipe_material} dốc {req.gradient_percent}% | "
+                f"Lưu lượng: {flow_l_s:.2f} L/s | Công suất: {capacity_l_s:.2f} L/s | "
+                f"Vận tốc: {velocity_m_s:.2f} m/s {'✓ Tự rửa' if self_cleaning else '⚠ Kiểm tra độ dốc'} | "
                 f"{standards.get(req.region, 'BS EN 12056')}"
             ),
         }
@@ -124,7 +125,7 @@ async def drainage_sizing(req: DrainageSizingRequest) -> Any:
 
 
 class PumpSizingRequest(BaseModel):
-    region: str = "gcc"
+    region: str = "vietnam"
     system_type: str = "cold_water"  # cold_water | hot_water | chilled_water | condenser_water
     flow_rate_l_s: float = 2.0
     static_head_m: float = 20.0
@@ -141,6 +142,7 @@ async def pump_sizing(req: PumpSizingRequest) -> Any:
     try:
         standards = {
             "gcc": "CIBSE Guide C / ASHRAE Applications / BS EN 806",
+            "vietnam": "Việt Nam — tham khảo CIBSE Guide C / BS EN 806-3 / BREEAM",
             "europe": "CIBSE Guide C / BS EN 806-3 / BREEAM",
             "india": "IS 1011 / NBC 2016 / BIS Standards",
             "australia": "AS 2941:2013 / AS/NZS 3500 / AIRAH DA",
@@ -175,8 +177,8 @@ async def pump_sizing(req: PumpSizingRequest) -> Any:
             "duty_standby": req.duty_standby,
             "num_pumps": 2 if req.duty_standby else 1,
             "summary": (
-                f"TDH: {tdh_m:.1f} m | Flow: {req.flow_rate_l_s:.2f} L/s | "
-                f"Motor: {selected_motor_kw} kW selected | Duty+Standby: {'Yes' if req.duty_standby else 'No'} | "
+f"Cột áp toàn phần: {tdh_m:.1f} m | Lưu lượng: {req.flow_rate_l_s:.2f} L/s | "
+f"Động cơ chọn: {selected_motor_kw} kW | Chính+dự phòng: {'Có' if req.duty_standby else 'Không'} | "
                 f"{standards.get(req.region, 'CIBSE Guide C')}"
             ),
         }
@@ -185,7 +187,7 @@ async def pump_sizing(req: PumpSizingRequest) -> Any:
 
 
 class HotWaterSystemRequest(BaseModel):
-    region: str = "gcc"
+    region: str = "vietnam"
     system_type: str = "domestic"  # domestic | solar_assisted | heat_pump | centralized
     num_occupants: int = 50
     hot_water_l_person_day: float = 60.0
@@ -202,6 +204,7 @@ async def hot_water_system(req: HotWaterSystemRequest) -> Any:
     try:
         standards = {
             "gcc": "CIBSE TM13 / Dubai Municipality / BS 6700",
+            "vietnam": "Việt Nam — tham khảo CIBSE Guide W / BS EN 806-2 / L8 Legionella",
             "europe": "CIBSE Guide W / BS EN 806-2 / L8 Legionella",
             "india": "IS 2065:1983 / NBC 2016 Part 9 / BEE Star Rating",
             "australia": "AS/NZS 3500.4:2021 / NCC Volume One / WELS",
@@ -237,9 +240,9 @@ async def hot_water_system(req: HotWaterSystemRequest) -> Any:
             "legionella_pasteurisation": req.legionella_pasteurisation,
             "legionella_risk": "LOW" if req.storage_temp_c >= 60 and req.legionella_pasteurisation else "HIGH",
             "summary": (
-                f"Daily demand: {daily_demand_l:.0f} L | Storage: {selected_tank_l} L tank | "
-                f"Heater: {heater_kw:.1f} kW | Energy: {energy_with_standby:.1f} kWh/day | "
-                f"Legionella: {'Controlled' if req.storage_temp_c >= 60 else 'CHECK!'} | "
+                f"Nhu cầu ngày: {daily_demand_l:.0f} L | Bể chứa: {selected_tank_l} L | "
+                f"Máy gia nhiệt: {heater_kw:.1f} kW | Năng lượng: {energy_with_standby:.1f} kWh/ngày | "
+                f"Legionella: {'Kiểm soát được' if req.storage_temp_c >= 60 else 'KIỂM TRA!'} | "
                 f"{standards.get(req.region, 'CIBSE Guide W')}"
             ),
         }
@@ -249,7 +252,7 @@ async def hot_water_system(req: HotWaterSystemRequest) -> Any:
 # ── Rainwater Harvesting ───────────────────────────────────────────────────────
 
 class RainwaterHarvestingRequest(BaseModel):
-    region: str = "gcc"
+    region: str = "vietnam"
     sub_region: str = ""
     roof_area_m2: float = 1000.0
     annual_rainfall_mm: float = 120.0
@@ -260,7 +263,7 @@ class RainwaterHarvestingRequest(BaseModel):
     storage_days: int = 7
 
 class PlumbingTankSizingRequest(BaseModel):
-    region: str = "gcc"
+    region: str = "vietnam"
     sub_region: str = ""
     tank_type: str = "cold_water"
     num_occupants: int = 500
@@ -278,12 +281,14 @@ async def rainwater_harvesting(req: RainwaterHarvestingRequest) -> Any:
     try:
         standards = {
             "gcc": "BS 8515:2009+A1:2013 / Dubai Green Building Regulations / Estidama Pearl",
+            "vietnam": "Việt Nam — tham khảo BS 8515:2009+A1:2013 / BS EN 16941-1:2018 / CIRIA C626",
             "europe": "BS 8515:2009+A1:2013 / BS EN 16941-1:2018 / CIRIA C626",
             "india": "NBC 2016 Part 9 / IS 15797 / CGWB Rainwater Harvesting Manual",
             "australia": "AS/NZS 3500.1 / NCC Volume One / BASIX / AS 4020",
         }
         rainfall_requirements = {
             "gcc": {"min_catchment_m2": 500, "min_storage_days": 5, "wq_filter": True},
+            "vietnam": {"min_catchment_m2": 200, "min_storage_days": 21, "wq_filter": True},
             "europe": {"min_catchment_m2": 200, "min_storage_days": 21, "wq_filter": True},
             "india": {"min_catchment_m2": 100, "min_storage_days": 14, "wq_filter": True},
             "australia": {"min_catchment_m2": 150, "min_storage_days": 30, "wq_filter": True},
@@ -322,11 +327,11 @@ async def rainwater_harvesting(req: RainwaterHarvestingRequest) -> Any:
         selected_tank_m3 = next((t for t in std_tanks_m3 if t >= storage_volume_m3), std_tanks_m3[-1])
 
         compliance_checks = [
-            {"check": "Catchment area adequate", "required": f"≥{reqs['min_catchment_m2']} m²", "actual": f"{req.roof_area_m2:.0f} m²", "status": "PASS" if catchment_adequate else "FAIL"},
-            {"check": "Storage days", "required": f"≥{reqs['min_storage_days']} days", "actual": f"{req.storage_days} days", "status": "PASS" if req.storage_days >= reqs["min_storage_days"] else "INFO"},
-            {"check": "First-flush diverter", "required": "2 mm/m² roof", "actual": f"{first_flush_l:.0f} L", "status": "PASS"},
-            {"check": "WQ filtration", "required": "Required", "actual": "Included", "status": "PASS"},
-            {"check": "Annual demand offset", "required": "≥30%", "actual": f"{demand_offset_pct:.1f}%", "status": "PASS" if demand_offset_pct >= 30 else "REVIEW"},
+            {"check": "Diện tích hứng nước đạt", "required": f"≥{reqs['min_catchment_m2']} m²", "actual": f"{req.roof_area_m2:.0f} m²", "status": "PASS" if catchment_adequate else "FAIL"},
+            {"check": "Số ngày chứa", "required": f"≥{reqs['min_storage_days']} ngày", "actual": f"{req.storage_days} ngày", "status": "PASS" if req.storage_days >= reqs["min_storage_days"] else "INFO"},
+            {"check": "Bộ xả nước đầu", "required": "2 mm/m² mái", "actual": f"{first_flush_l:.0f} L", "status": "PASS"},
+            {"check": "Lọc nước", "required": "Yêu cầu", "actual": "Có lắp đặt", "status": "PASS"},
+            {"check": "Mức bù nhu cầu năm", "required": "≥30%", "actual": f"{demand_offset_pct:.1f}%", "status": "PASS" if demand_offset_pct >= 30 else "REVIEW"},
         ]
 
         return {
@@ -349,9 +354,9 @@ async def rainwater_harvesting(req: RainwaterHarvestingRequest) -> Any:
             "peak_flow_l_s": round(peak_flow_l_s, 3),
             "compliance_checks": compliance_checks,
             "summary": (
-                f"Annual harvest: {annual_harvestable_m3:.1f} m³ | Demand: {annual_non_potable_m3:.1f} m³/yr | "
-                f"Offset: {demand_offset_pct:.0f}% | Tank: {selected_tank_m3} m³ | "
-                f"Standard: {std}"
+                f"Lượng thu năm: {annual_harvestable_m3:.1f} m³ | Nhu cầu: {annual_non_potable_m3:.1f} m³/năm | "
+                f"Mức bù: {demand_offset_pct:.0f}% | Bể: {selected_tank_m3} m³ | "
+                f"Tiêu chuẩn: {std}"
             ),
         }
     except Exception as e:
@@ -364,12 +369,13 @@ async def plumbing_tank_sizing(req: PlumbingTankSizingRequest) -> Any:
     try:
         standards = {
             "gcc": "BS EN 806-2 / Dubai Municipality Guidelines / NFPA 22 / CIBSE Guide G",
+            "vietnam": "Việt Nam — tham khảo BS EN 806-2:2005 / BS 6700 / WRAS / BS EN 12845",
             "europe": "BS EN 806-2:2005 / BS 6700 / WRAS / BS EN 12845",
             "india": "IS 1172:1993 / NBC 2016 Part 9 / IS 9668 / CPWD Plumbing Manual",
             "australia": "AS/NZS 3500.1:2018 / NCC Volume One / AS 2118.1",
         }
         per_capita_l = {
-            "gcc": 250, "europe": 150, "india": 135, "australia": 180,
+            "vietnam": 150, "gcc": 250, "europe": 150, "india": 135, "australia": 180,
         }
         req_region = req.region.lower()
         std = standards.get(req_region, standards["gcc"])
@@ -408,11 +414,11 @@ async def plumbing_tank_sizing(req: PlumbingTankSizingRequest) -> Any:
         # Compliance checks
         storage_hrs_check = req.storage_hours >= (24.0 if req_region in ("gcc", "india") else 12.0)
         checks = [
-            {"check": "Cold water storage adequacy", "required": f"≥{default_pc} L/person/day", "actual": f"{req.daily_demand_l_person:.0f} L/person", "status": "PASS" if req.daily_demand_l_person >= default_pc else "REVIEW"},
-            {"check": "Storage duration", "required": "≥24 h (GCC/India) / ≥12 h (Eur/Aus)", "actual": f"{req.storage_hours:.0f} h", "status": "PASS" if storage_hrs_check else "REVIEW"},
-            {"check": "Fire reserve separation", "required": "Dedicated zone or separate tank", "actual": "Included" if fire_reserve_l > 0 else "Not required", "status": "PASS"},
-            {"check": "Overflow pipe", "required": "DN≥50 / unrestricted gravity discharge", "actual": f"DN{overflow_dn}", "status": "PASS"},
-            {"check": "Tank material", "required": "Food-grade / WRAS approved", "actual": req.tank_material, "status": "PASS" if req.tank_material in ("GRP", "MDPE", "Stainless Steel", "Concrete") else "REVIEW"},
+            {"check": "Đủ chứa nước lạnh", "required": f"≥{default_pc} L/người/ngày", "actual": f"{req.daily_demand_l_person:.0f} L/người", "status": "PASS" if req.daily_demand_l_person >= default_pc else "REVIEW"},
+            {"check": "Thời gian chứa", "required": "≥24 giờ (GCC/Ấn Độ) / ≥12 giờ (Châu Âu/Úc)", "actual": f"{req.storage_hours:.0f} giờ", "status": "PASS" if storage_hrs_check else "REVIEW"},
+            {"check": "Tách khoang trữ nước PCCC", "required": "Khu vực riêng hoặc bể riêng", "actual": "Có trữ" if fire_reserve_l > 0 else "Không yêu cầu", "status": "PASS"},
+            {"check": "Ống tràn", "required": "DN≥50 / xả trọng lực tự do", "actual": f"DN{overflow_dn}", "status": "PASS"},
+            {"check": "Vật liệu bể", "required": "Chất lượng thực phẩm / đạt WRAS", "actual": req.tank_material, "status": "PASS" if req.tank_material in ("GRP", "MDPE", "Stainless Steel", "Concrete") else "REVIEW"},
         ]
 
         return {
@@ -435,9 +441,9 @@ async def plumbing_tank_sizing(req: PlumbingTankSizingRequest) -> Any:
             "tank_material": req.tank_material,
             "compliance_checks": checks,
             "summary": (
-                f"Daily demand: {total_daily_demand_l:.0f} L | Cold storage: {cold_storage_l:.0f} L | "
-                f"Fire reserve: {fire_reserve_l:.0f} L | Tank: {selected_tank_l:,} L ({selected_tank_l/1000:.1f} m³) | "
-                f"Standard: {std}"
+                f"Nhu cầu ngày: {total_daily_demand_l:.0f} L | Chứa nước lạnh: {cold_storage_l:.0f} L | "
+                f"Trữ PCCC: {fire_reserve_l:.0f} L | Bể: {selected_tank_l:,} L ({selected_tank_l/1000:.1f} m³) | "
+                f"Tiêu chuẩn: {std}"
             ),
         }
     except Exception as e:

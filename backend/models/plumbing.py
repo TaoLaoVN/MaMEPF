@@ -6,7 +6,7 @@ from .electrical import RegionEnum
 
 
 class PipeSizingRequest(BaseModel):
-    region: RegionEnum = RegionEnum.gcc
+    region: RegionEnum = RegionEnum.vietnam
     system: str = Field(default="CWDS", description="CWDS / DHWS / drainage")
     flow_units: float = Field(gt=0, description="Fixture/Discharge units (DU)")
     pipe_material: str = Field(default="copper", description="copper/pvc/ppr/gi/hdpe")
@@ -24,7 +24,7 @@ class PipeSizingRequest(BaseModel):
 
 
 class DrainageSizingRequest(BaseModel):
-    region: RegionEnum = RegionEnum.gcc
+    region: RegionEnum = RegionEnum.vietnam
     discharge_units: float = Field(gt=0)
     pipe_material: str = "pvc"
     gradient: float = Field(default=0.01, gt=0, le=0.25)

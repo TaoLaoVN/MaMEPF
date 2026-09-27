@@ -8,7 +8,7 @@ from .electrical import RegionEnum
 
 
 class CoolingLoadRequest(BaseModel):
-    region: RegionEnum = RegionEnum.gcc
+    region: RegionEnum = RegionEnum.vietnam
     zone_name: str = "Zone 1"
     zone_type: str = "office"
     floor_area_m2: float = Field(gt=0)
@@ -51,6 +51,7 @@ class CoolingLoadRequest(BaseModel):
 
 
 class DuctSegmentRequest(BaseModel):
+    region: RegionEnum = RegionEnum.vietnam
     segment_id: str = "S1"
     airflow_l_s: float = Field(gt=0)
     duct_type: str = "rectangular"
@@ -59,7 +60,7 @@ class DuctSegmentRequest(BaseModel):
 
 
 class MultiZoneCoolingRequest(BaseModel):
-    region: RegionEnum = RegionEnum.gcc
+    region: RegionEnum = RegionEnum.vietnam
     zones: List[CoolingLoadRequest]
     chiller_cop: float = Field(default=3.0, gt=0)
     diversity_factor: float = Field(default=0.85, ge=0.1, le=1.0)

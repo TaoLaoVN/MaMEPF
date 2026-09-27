@@ -1,7 +1,7 @@
 """
-OpenMEP Standards Adapter Base Module
+MaMEPF Standards Adapter Base Module
 --------------------------------------
-This is the core architectural pattern for OpenMEP.
+This is the core architectural pattern for MaMEPF.
 Every regional adapter inherits from BaseAdapter and implements
 the same interface — allowing calculation engines to swap
 standards tables and limits without changing the calculation logic.

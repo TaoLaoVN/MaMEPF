@@ -8,6 +8,9 @@ from backend.adapters.base_adapter import BaseElectricalAdapter
 def get_electrical_adapter(region: str, sub_region: str = "") -> BaseElectricalAdapter:
     """Return the correct electrical adapter for a region."""
     r = region.lower().strip()
+    if r == "vietnam":
+        from backend.adapters.vietnam.reference_adapter import VietnamReferenceAdapter
+        return VietnamReferenceAdapter()
     if r == "gcc":
         from backend.adapters.gcc.electrical_adapter import GCCElectricalAdapter
         return GCCElectricalAdapter(sub_authority=sub_region or "general")
@@ -22,5 +25,5 @@ def get_electrical_adapter(region: str, sub_region: str = "") -> BaseElectricalA
         return AustraliaElectricalAdapter(state=sub_region or "nsw")
     else:
         raise ValueError(
-            f"Unknown region '{region}'. Supported: 'gcc', 'europe', 'india', 'australia'"
+            f"Khu vực không hợp lệ '{region}'. Khu vực hỗ trợ: 'vietnam', 'gcc', 'europe', 'india', 'australia'"
         )

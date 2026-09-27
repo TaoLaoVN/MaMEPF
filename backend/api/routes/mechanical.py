@@ -90,6 +90,8 @@ async def duct_sizing(req: DuctSegmentRequest) -> Any:
         result = size_duct(seg)
         return {
             "status": "success",
+            "region": req.region.value,
+            "standard": "Việt Nam — tham khảo ASHRAE / CIBSE" if req.region.value == "vietnam" else "ASHRAE / CIBSE",
             "segment_id": result.segment_id,
             "airflow_l_s": result.airflow_l_s,
             "duct_type": req.duct_type,
@@ -168,7 +170,7 @@ async def multi_zone_cooling(req: MultiZoneCoolingRequest) -> Any:
 
 
 class HeatingLoadRequest(BaseModel):
-    region: str = "europe"
+    region: str = "vietnam"
     zone_name: str = "Zone 1"
     zone_type: str = "office"
     floor_area_m2: float = 100.0
@@ -203,6 +205,7 @@ async def heating_load(req: HeatingLoadRequest) -> Any:
         total_kw = total_w / 1000.0
         standards = {
             "gcc": "ASHRAE 90.1 / ADM Guidelines",
+            "vietnam": "Việt Nam — tham khảo EN 12831:2017 / CIBSE Guide A",
             "europe": "EN 12831:2017 / CIBSE Guide A",
             "india": "NBC 2016 Part 8 / IS SP7",
             "australia": "NCC 2022 Section J / AS/NZS 4600",
@@ -223,8 +226,8 @@ async def heating_load(req: HeatingLoadRequest) -> Any:
             "heat_load_w_per_m2": round(total_w / max(req.floor_area_m2, 1), 1),
             "safety_factor": req.safety_factor,
             "summary": (
-                f"Heating load: {total_kw:.2f} kW ({total_w/max(req.floor_area_m2,1):.0f} W/m²) | "
-                f"Fabric: {fabric_w:.0f} W | Infiltration: {infiltration_w:.0f} W | "
+                f"Tải sưởi: {total_kw:.2f} kW ({total_w/max(req.floor_area_m2,1):.0f} W/m²) | "
+                f"Kết cấu: {fabric_w:.0f} W | Thông gió tự nhiên: {infiltration_w:.0f} W | "
                 f"ΔT = {dt:.1f} K | {standards.get(req.region, 'EN 12831')}"
             ),
         }
@@ -235,7 +238,7 @@ async def heating_load(req: HeatingLoadRequest) -> Any:
 # ─── Ventilation / Fresh Air ──────────────────────────────────────────────────
 
 class VentilationRequest(BaseModel):
-    region: str = "europe"
+    region: str = "vietnam"
     zone_name: str = "Zone 1"
     zone_type: str = "office"
     floor_area_m2: float = 200.0
@@ -256,7 +259,7 @@ async def ventilation(req: VentilationRequest) -> Any:
         volume_m3 = req.floor_area_m2 * req.height_m
         if req.fresh_air_method == "occupancy":
             fresh_air_l_s = req.occupancy * req.fresh_air_l_s_person
-            method_desc = f"{req.occupancy} persons × {req.fresh_air_l_s_person} L/s·person"
+            method_desc = f"{req.occupancy} người × {req.fresh_air_l_s_person} L/s·người"
         elif req.fresh_air_method == "ach":
             fresh_air_l_s = req.fresh_air_ach * volume_m3 / 3.6
             method_desc = f"{req.fresh_air_ach} ACH × {volume_m3:.0f} m³"
@@ -274,6 +277,7 @@ async def ventilation(req: VentilationRequest) -> Any:
 
         standards = {
             "gcc": "ASHRAE 62.1 / DEWA / ADDC Guidelines",
+            "vietnam": "Việt Nam — tham khảo CIBSE Guide B2 / BS EN 15251 / BS EN 16798",
             "europe": "CIBSE Guide B2 / BS EN 15251 / BS EN 16798",
             "india": "NBC 2016 / IS 3103 / ECBC 2017",
             "australia": "AS 1668.2 / NCC 2022 / AIRAH DA19",
@@ -294,8 +298,9 @@ async def ventilation(req: VentilationRequest) -> Any:
             "fresh_air_l_s_person": round(fresh_air_l_s / max(req.occupancy, 1), 1),
             "fresh_air_l_s_m2": round(fresh_air_l_s / max(req.floor_area_m2, 1), 2),
             "summary": (
-                f"Fresh air: {fresh_air_m3_h:.0f} m³/h ({fresh_air_l_s:.0f} L/s) via {req.fresh_air_method} method | "
-                f"ACH: {ach_achieved:.1f} | Supply: {total_supply_m3_h:.0f} m³/h | "
+                f"Không khí tươi: {fresh_air_m3_h:.0f} m³/h ({fresh_air_l_s:.0f} L/s) "
+                + {"occupancy": "theo số người", "ach": "theo số lần trao đổi gió", "area": "theo diện tích"}[req.fresh_air_method]
+                + f" | ACH: {ach_achieved:.1f} | Gió cấp: {total_supply_m3_h:.0f} m³/h | "
                 f"{standards.get(req.region, 'ASHRAE 62.1')}"
             ),
         }

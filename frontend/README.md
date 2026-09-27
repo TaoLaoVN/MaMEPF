@@ -1,8 +1,7 @@
-# OpenMEP Web
+# MaMEPF Web
 
-Modern React + TypeScript front-end for the OpenMEP calculation API — a
-responsive, light/dark, production-grade website that replaces the Streamlit UI
-over time. Built with Vite, React 18, Tailwind CSS and React Router.
+Giao diện React + TypeScript cho API tính toán MaMEPF. Có chế độ sáng/tối.
+Dựng bằng Vite, React 18, Tailwind CSS và React Router.
 
 ## Stack
 
@@ -38,18 +37,13 @@ npm run lint         # eslint (zero warnings enforced)
 - **Dev:** the Vite proxy forwards `/api` to `VITE_API_BASE` (default `http://localhost:8000`).
 - **Production:** set `VITE_API_BASE` at build time to your backend origin, **or**
   leave it empty and put a reverse proxy in front that serves the static `dist/`
-  and forwards `/api` to the backend (this repo's Docker image does exactly that).
+  and forwards `/api` to the backend.
 
 ## Deploy
 
 The app is a static SPA — the `dist/` folder deploys to any static host
-(Nginx, Netlify, Vercel, S3, a VPS). See `Dockerfile` for a self-contained
-Nginx image that builds the app and proxies `/api` to the backend service.
-
-```bash
-docker build -t openmep-web ./frontend
-docker run -p 8080:80 -e API_UPSTREAM=http://api:8000 openmep-web
-```
+(Nginx, Netlify, Vercel, S3, a VPS). Leave `VITE_API_BASE` empty and put a
+reverse proxy in front that serves `dist/` and forwards `/api` to the backend.
 
 ## Scope
 

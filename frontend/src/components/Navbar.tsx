@@ -1,35 +1,49 @@
-import { Github, Menu, X } from "lucide-react";
+import { Droplets, Flame, House, Menu, Wind, X, Zap } from "lucide-react";
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
-import { Button } from "./ui.tsx";
+import { MODULES } from "../data/modules.ts";
+import { OFFLINE } from "../lib/offline.ts";
 import ThemeToggle from "./ThemeToggle.tsx";
 
 const LINKS = [
-  { to: "/", label: "Home" },
-  { to: "/modules", label: "Modules" },
-  { to: "/tools/cable-schedule", label: "Batch" },
-  { to: "/tools/projects", label: "Projects" },
+  { to: "/calc/vietnam-electrical", label: "Điện Việt Nam" },
+  { to: "/", label: "Trang chủ" },
+  { to: "/modules", label: "Công cụ" },
+  { to: "/tools/cable-schedule", label: "Tính theo lô", onlineOnly: true },
+  { to: "/tools/projects", label: "Dự án", onlineOnly: true },
 ];
 
-const REPO = "https://github.com/kakarot-oncloud/openmep-suite";
+const ANDROID_TABS = [
+  { id: "home", to: "/", label: "Trang chủ", icon: House },
+  { id: "Electrical", to: "/modules?discipline=Electrical", label: "Điện", icon: Zap },
+  { id: "Plumbing", to: "/modules?discipline=Plumbing", label: "Nước", icon: Droplets },
+  { id: "Mechanical", to: "/modules?discipline=Mechanical", label: "HVAC", icon: Wind },
+  { id: "Fire", to: "/modules?discipline=Fire", label: "PCCC", icon: Flame },
+] as const;
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
+  const links = LINKS.filter((l) => !(OFFLINE && l.onlineOnly));
+  const activeTab = loc.pathname === "/"
+    ? "home"
+    : loc.pathname === "/modules"
+      ? new URLSearchParams(loc.search).get("discipline")
+      : MODULES.find((module) => module.path === loc.pathname)?.discipline ?? "Electrical";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-bg/80 backdrop-blur-xl">
-      <nav className="container-page flex h-16 items-center justify-between gap-4">
+    <header className={`app-header sticky top-0 z-40 border-b border-border/70 bg-bg/80 backdrop-blur-xl ${OFFLINE ? "android-app-header" : ""}`}>
+      <nav className={OFFLINE ? "container-page flex h-14 items-center justify-between gap-4 md:h-16" : "container-page flex h-16 items-center justify-between gap-4"}>
         <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-brand-fg font-black">M</span>
+          <span className={`grid place-items-center rounded-xl bg-brand text-brand-fg font-black ${OFFLINE ? "h-8 w-8 md:h-9 md:w-9" : "h-9 w-9"}`}>M</span>
           <span className="text-lg font-extrabold tracking-tight">
-            Open<span className="text-brand">MEP</span>
+            Ma<span className="text-brand">MEPF</span>
           </span>
         </Link>
 
         <div className="hidden items-center gap-1 md:flex">
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
@@ -45,30 +59,23 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <a
-            href={REPO}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub repository"
-            className="hidden h-10 w-10 place-items-center rounded-xl border border-border bg-surface text-fg transition hover:bg-surface-2 sm:grid"
-          >
-            <Github size={18} />
-          </a>
           <ThemeToggle />
-          <button
-            className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-surface md:hidden"
-            aria-label="Toggle menu"
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          {!OFFLINE && (
+            <button
+              className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-surface md:hidden"
+              aria-label="Mở hoặc đóng menu"
+              onClick={() => setOpen((o) => !o)}
+            >
+              {open ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          )}
         </div>
       </nav>
 
       {open && (
         <div className="border-t border-border bg-surface md:hidden">
           <div className="container-page flex flex-col py-2">
-            {LINKS.map((l) => (
+            {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
@@ -80,13 +87,23 @@ export default function Navbar() {
                 {l.label}
               </Link>
             ))}
-            <a href={REPO} target="_blank" rel="noreferrer" className="px-3 py-3">
-              <Button variant="outline" size="sm" className="w-full">
-                <Github size={16} /> GitHub
-              </Button>
-            </a>
           </div>
         </div>
+      )}
+
+      {OFFLINE && (
+        <nav className="android-bottom-nav md:hidden" aria-label="Điều hướng chính">
+          {ANDROID_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <Link key={tab.id} to={tab.to} aria-current={isActive ? "page" : undefined}>
+                <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
+                <span>{tab.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
       )}
     </header>
   );

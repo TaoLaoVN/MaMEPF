@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="vi" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1220" />
     <meta
       name="description"
-      content="OpenMEP — open-source, standards-cited MEP engineering calculations for GCC, Europe, India, and Australia. Cable sizing, cooling loads, pipe sizing, fire protection and more."
+      content="MaMEPF — tính toán MEP có dẫn chiếu tiêu chuẩn: điện, HVAC, nước, PCCC và điện Việt Nam."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,12 +15,12 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <title>OpenMEP — MEP Engineering Calculations</title>
+    <title>MaMEPF</title>
     <script>
       // Apply the saved (or system) theme before first paint to avoid a flash.
       (function () {
         try {
-          var t = localStorage.getItem("openmep-theme");
+          var t = localStorage.getItem("mamepf-theme");
           var dark = t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
           document.documentElement.classList.toggle("dark", dark);
         } catch (e) {}

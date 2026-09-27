@@ -14,7 +14,7 @@ import numpy as np
 @dataclass
 class LightingInput:
     """Input for interior lighting calculation."""
-    region: str = "gcc"
+    region: str = "vietnam"
     room_name: str = "Office"
     room_type: str = "office"          # 'office', 'classroom', 'corridor', 'warehouse', etc.
 
@@ -101,6 +101,7 @@ ILLUMINANCE_TARGETS = {
 
 # LPD limits (W/m²) by region and space type — ASHRAE 90.1 / EN 15193 / ECBC 2017 / NCC J6
 LPD_LIMITS = {
+    "vietnam": {"office": 9, "classroom": 9, "corridor": 6, "warehouse": 7, "default": 10},
     "gcc": {"office": 10.7, "classroom": 10.7, "corridor": 7.6, "warehouse": 8.0, "default": 11.0},
     "europe": {"office": 9.0, "classroom": 9.0, "corridor": 6.0, "warehouse": 7.0, "default": 10.0},
     "india": {"office": 10.7, "classroom": 10.7, "corridor": 7.6, "warehouse": 8.0, "default": 11.0},
@@ -114,6 +115,7 @@ UF_DIRECT_INDIRECT = [0.33, 0.40, 0.46, 0.52, 0.57, 0.64, 0.69, 0.73, 0.79, 0.82
 
 LIGHTING_STANDARDS = {
     "gcc": "EN 12464-1:2021 / DEWA Circular / CIBSE LG Series",
+    "vietnam": "Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
     "europe": "EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
     "india": "NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646",
     "australia": "AS/NZS 1680 Interior Lighting / NCC Section J6",
@@ -197,41 +199,41 @@ def calculate_lighting(inp: LightingInput) -> LightingResult:
     # Recommendations
     if achieved_lux < target_lux:
         res.recommendations.append(
-            f"Achieved lux {achieved_lux:.0f} < Target {target_lux:.0f} lux. "
-            f"Consider higher lumen output luminaires or reduce spacing."
+            f"Lux đạt được {achieved_lux:.0f} thấp hơn mục tiêu {target_lux:.0f} lux. "
+            f"Cân nhắc đèn có thông lượng cao hơn hoặc giảm khoảng cách bố trí."
         )
     if not res.lpd_compliant:
         res.recommendations.append(
-            f"LPD {lpd:.2f} W/m² exceeds limit {lpd_limit} W/m². "
-            f"Switch to more efficient luminaires (higher lm/W)."
+            f"LPD {lpd:.2f} W/m² vượt giới hạn {lpd_limit} W/m². "
+            f"Chuyển sang đèn hiệu suất cao hơn (lm/W cao hơn)."
         )
 
     # Summary
     lines = [
         "═══════════════════════════════════════════════════════════",
-        f"  LIGHTING CALCULATION — {inp.room_name}",
-        f"  Standard: {res.standard_reference}",
+        f"  TRANG TÍNH CHIẾU SÁNG — {inp.room_name}",
+        f"  Tiêu chuẩn: {res.standard_reference}",
         "───────────────────────────────────────────────────────────",
-        f"  Room: {inp.length_m}m × {inp.width_m}m × {inp.height_m}m H",
-        f"  Area: {area:.1f} m²   |   Work Plane Height: {inp.work_plane_height_m}m",
-        f"  Room Index (K):  {res.room_index_k}",
-        f"  Utilisation Factor (UF): {res.uf_coefficient}",
-        f"  Light Loss Factor (LLF): {res.llf}",
-        f"  Reflectances: ρc={inp.ceiling_reflectance} / ρw={inp.wall_reflectance} / ρf={inp.floor_reflectance}",
+        f"  Phòng: {inp.length_m}m × {inp.width_m}m × {inp.height_m}m Cao",
+        f"  Diện tích: {area:.1f} m²   |   Cao độ mặt tính toán: {inp.work_plane_height_m}m",
+        f"  Chỉ số phòng (K):  {res.room_index_k}",
+        f"  Hệ số sử dụng (UF): {res.uf_coefficient}",
+        f"  Hệ số tổn thất ánh sáng (LLF): {res.llf}",
+        f"  Hệ số phản xạ: ρc={inp.ceiling_reflectance} / ρw={inp.wall_reflectance} / ρf={inp.floor_reflectance}",
         "───────────────────────────────────────────────────────────",
-        f"  Luminaire: {inp.luminaire_type}  ({inp.luminaire_watts}W / {inp.luminaire_lumens} lm)",
-        f"  Target Illuminance (Em): {target_lux} lux",
-        f"  Number of Luminaires: {n_actual}  ({rows} rows × {cols}/row)",
-        f"  Achieved Illuminance: {achieved_lux:.0f} lux  {'✅' if achieved_lux >= target_lux else '❌'}",
-        f"  Uniformity (U0): {res.uniformity_achieved}  {'✅' if res.uniformity_achieved >= inp.uniformity_required else '⚠️'}",
+        f"  Đèn: {inp.luminaire_type}  ({inp.luminaire_watts}W / {inp.luminaire_lumens} lm)",
+        f"  Độ rọi mục tiêu (Em): {target_lux} lux",
+        f"  Số lượng đèn: {n_actual}  ({rows} hàng × {cols}/hàng)",
+        f"  Độ rọ đạt được: {achieved_lux:.0f} lux  {'✅' if achieved_lux >= target_lux else '❌'}",
+        f"  Độ đồng đều (U0): {res.uniformity_achieved}  {'✅' if res.uniformity_achieved >= inp.uniformity_required else '⚠️'}",
         "───────────────────────────────────────────────────────────",
-        f"  Total Power: {total_w:.1f} W",
-        f"  Luminous Efficacy (system): {res.lux_per_watt:.1f} lux/W",
-        f"  LPD: {lpd:.2f} W/m²  {'✅' if res.lpd_compliant else '❌'} (limit {lpd_limit} W/m²)",
+        f"  Tổng công suất: {total_w:.1f} W",
+        f"  Hiệu suất chiếu sáng (hệ thống): {res.lux_per_watt:.1f} lux/W",
+        f"  LPD: {lpd:.2f} W/m²  {'✅' if res.lpd_compliant else '❌'} (giới hạn {lpd_limit} W/m²)",
         "═══════════════════════════════════════════════════════════",
     ]
     if res.recommendations:
-        lines.append("\n  RECOMMENDATIONS:")
+        lines.append("\n  KHUYẾN NGHỊ:")
         for r in res.recommendations:
             lines.append(f"  • {r}")
 

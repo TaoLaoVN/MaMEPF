@@ -61,8 +61,8 @@ def size_duct(seg: DuctSegment) -> DuctSizeResult:
         D = math.sqrt(4 * Q / (math.pi * v))
         pressure_drop = f * rho * v**2 / (2 * D)
         res.note = (
-            f"Velocity-limited to {seg.max_velocity_m_s} m/s; duct enlarged, so "
-            f"actual friction rate {pressure_drop:.3f} Pa/m differs from target "
+            f"Giới hạn vận tốc ở {seg.max_velocity_m_s} m/s; ống gió được nâng cỡ, nên "
+            f"ma sát thực tế {pressure_drop:.3f} Pa/m khác mục tiêu "
             f"{friction_rate} Pa/m."
         )
     else:
@@ -103,7 +103,7 @@ def size_duct(seg: DuctSegment) -> DuctSizeResult:
         else f"{res.width_mm}×{res.height_mm}mm"
     )
     res.summary = (
-        f"Segment {seg.segment_id}: {seg.airflow_l_s} L/s | {dim_str} | "
+        f"Đoạn ống gió {seg.segment_id}: {seg.airflow_l_s} L/s | {dim_str} | "
         f"v = {res.velocity_m_s} m/s | ΔP = {res.pressure_drop_pa_m} Pa/m"
         + (f" | ⚠ {res.note}" if res.velocity_limited else "")
     )

@@ -1,0 +1,49 @@
+{
+  "version": "2026.09.27.1",
+  "standard": "TCVN 7447-4-41:2010",
+  "document_title": "Bảo vệ an toàn — Bảo vệ chống điện giật",
+  "equivalent": "IEC 60364-4-41:2005",
+  "source_url": "https://thiendang.net/download/15572",
+  "document_sha256": "1214efbc8224bb52d88f2ce3d897f06cf953a8d16038b0464b2649572ef45ae2",
+  "checked_at": "2026-09-27",
+  "verification": "Đã đọc 411.3.2.2–411.3.2.4 và Bảng 41.1 (trang in 8 / PDF 7), 411.4.4 (TN: Zs×Ia≤U0), 411.5.3 (TT với RCD: RA×IΔn≤50 V), 415.1 (bảo vệ bổ sung RCD ≤30 mA cho ổ cắm ≤20 A dùng chung). Bản scan lưu trữ của bên thứ ba (dấu watermarks Webdien.com); chưa thẩm tra độc lập toàn bộ thiết kế.",
+  "disconnection_times": {
+    "reference": "Bảng 41.1 — thời gian ngắt lớn nhất, mạch cuối không lớn hơn 32 A (411.3.2.2); mạch phân phối TN 5 s (411.3.2.3), TT 1 s (411.3.2.4)",
+    "pdf_page": 7,
+    "printed_page": 8,
+    "final_circuit_max_a": 32,
+    "ac_by_u0": {
+      "TN": [
+        {"u0_min_v": 50, "u0_max_v": 120, "seconds": 0.8},
+        {"u0_min_v": 120, "u0_max_v": 230, "seconds": 0.4},
+        {"u0_min_v": 230, "u0_max_v": 400, "seconds": 0.2},
+        {"u0_min_v": 400, "u0_max_v": null, "seconds": 0.1}
+      ],
+      "TT": [
+        {"u0_min_v": 50, "u0_max_v": 120, "seconds": 0.3},
+        {"u0_min_v": 120, "u0_max_v": 230, "seconds": 0.2},
+        {"u0_min_v": 230, "u0_max_v": 400, "seconds": 0.07},
+        {"u0_min_v": 400, "u0_max_v": null, "seconds": 0.04}
+      ]
+    },
+    "distribution_seconds": {"TN": 5, "TT": 1},
+    "u0_definition": "Uo là điện áp pha–đất xoay chiều danh nghĩa"
+  },
+  "tn_condition": {
+    "clause": "411.4.4",
+    "formula": "Zs × Ia ≤ U0",
+    "pdf_page": 9,
+    "detail": "Ia là dòng gây tác động ngắt tự động trong thời gian quy định; khi dùng RCD, Ia là dòng dư tác động."
+  },
+  "tt_condition": {
+    "clause": "411.5.3",
+    "formula": "RA × IΔn ≤ 50 V",
+    "pdf_page": 10,
+    "detail": "Khi bảo vệ sự cố bằng RCD; RA là tổng điện trở điện cực đất và dây dẫn bảo vệ của các bộ phận dẫn để trần."
+  },
+  "additional_protection": {
+    "clause": "415.1 (411.3.3)",
+    "pdf_page": 8,
+    "detail": "Ổ cắm dòng danh định ≤ 20 A dùng cho mục đích chung bởi người bình thường và thiết bị di động dùng ngoài trời: cần RCD ≤ 30 mA; có thể loại trừ khi có giám sát của người có kỹ năng hoặc ổ cắm chuyên dùng."
+  }
+}

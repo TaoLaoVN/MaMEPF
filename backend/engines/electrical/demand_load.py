@@ -41,7 +41,7 @@ TRANSFORMER_SIZES = [50, 100, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250
 
 def calculate_maximum_demand(
     loads: list[LoadItem],
-    region: str = "gcc",
+    region: str = "vietnam",
     supply_voltage_lv: float = 400.0,
     diversity_factor: float = 1.0,
     future_expansion_pct: float = 20.0,
@@ -117,25 +117,25 @@ def calculate_maximum_demand(
 
     summary = [
         "═══════════════════════════════════════════════════════════",
-        "  MAXIMUM DEMAND CALCULATION",
-        f"  Region: {region.upper()}  |  Supply: {supply_voltage_lv}V 3-phase",
+        "  TÍNH TẢI THIẾT KẾ (MAXIMUM DEMAND)",
+        f"  Khu vực: {region.upper()}  |  Nguồn: {supply_voltage_lv}V 3 pha",
         "───────────────────────────────────────────────────────────",
-        f"  Total Connected Load: {result.total_connected_kw} kW",
-        f"  Diversity Factor:     {diversity_factor}",
-        f"  Future Expansion:     {future_expansion_pct}%",
-        f"  Design Demand:        {result.total_demand_kw} kW / {result.total_demand_kva} kVA",
-        f"  Overall PF:           {result.overall_power_factor}",
-        f"  Maximum Demand Current: {result.total_demand_current_a} A",
+        f"  Tổng tải kết nối: {result.total_connected_kw} kW",
+        f"  Hệ số đồng thời:      {diversity_factor}",
+        f"  Dự phòng mở rộng:     {future_expansion_pct}%",
+        f"  Tải thiết kế:         {result.total_demand_kw} kW / {result.total_demand_kva} kVA",
+        f"  Hệ số công suất chung: {result.overall_power_factor}",
+        f"  Dòng tải thiết kế: {result.total_demand_current_a} A",
         "───────────────────────────────────────────────────────────",
-        "  Load Breakdown by Type:",
+        "  Phân tích tải theo loại:",
     ]
     for ltype, kw in result.breakdown_by_type.items():
         summary.append(f"    {ltype.capitalize():15s}: {kw:.2f} kW")
     summary += [
         "───────────────────────────────────────────────────────────",
-        f"  Main Protection Device: {result.main_protection_a:.0f} A",
-        f"  Min Transformer Size:  {result.transformer_kva_min} kVA",
-        f"  Recommended Transformer: {result.transformer_kva_recommended} kVA",
+        f"  Thiết bị bảo vệ chính: {result.main_protection_a:.0f} A",
+        f"  Máy biến áp tối thiểu: {result.transformer_kva_min} kVA",
+        f"  Máy biến áp khuyến nghị: {result.transformer_kva_recommended} kVA",
         "═══════════════════════════════════════════════════════════",
     ]
     result.calculation_summary = "\n".join(summary)

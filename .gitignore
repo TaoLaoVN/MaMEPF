@@ -44,7 +44,7 @@ node_modules/
 .expo/
 .expo-shared/
 
-# ── Workspace internals (not part of the OpenMEP project) ─────────────────────
+# ── Workspace internals (not part of the MaMEPF project) ──────────────────────
 .agents/
 .cache/
 .local/
@@ -91,3 +91,6 @@ scripts/src/
 scripts/node_modules/
 *.db-wal
 *.db-shm
+
+# Local research, runtime and browser verification
+/work/

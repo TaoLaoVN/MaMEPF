@@ -1,6 +1,6 @@
 # Australia Region Guide
 
-**OpenMEP v0.1.0 | Australia / New Zealand**
+**MaMEPF v0.1.0 | Australia / New Zealand**
 
 ---
 
@@ -49,7 +49,7 @@ Australia uses a national standards framework published by Standards Australia (
 
 **AS/NZS 3008 Installation Method Mapping:**
 
-OpenMEP maps universal installation methods to AS/NZS 3008 Table column references:
+MaMEPF maps universal installation methods to AS/NZS 3008 Table column references:
 
 | Generic Method | AS/NZS 3008 Column | Description |
 |---------------|-------------------|-------------|
@@ -176,7 +176,7 @@ CHECKED: [Name]                   AUTHORITY: [DNSP Reference]
 
 ### BOQ Schema
 
-Australia BOQ follows **AIQS Cost Management Manual** (Australian Institute of Quantity Surveyors). OpenMEP generates:
+Australia BOQ follows **AIQS Cost Management Manual** (Australian Institute of Quantity Surveyors). MaMEPF generates:
 - AIQS work section reference
 - Description of works
 - Unit, Quantity, Rate (AUD), Amount (AUD), Amount (USD)

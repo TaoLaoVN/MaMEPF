@@ -115,30 +115,30 @@ class AustraliaElectricalAdapter(BaseElectricalAdapter):
 
     def get_cable_types(self) -> dict:
         return {
-            "X90_CU": "X-90 XLPE Copper Multicore — AS/NZS 5000.1 (preferred for LV distribution)",
-            "V75_CU": "V-75 PVC Copper Multicore — AS/NZS 5000.1",
-            "X90_AL": "X-90 XLPE Aluminium — AS/NZS 5000.1",
+            "X90_CU": "Cáp đồng đa ruột X-90 XLPE — AS/NZS 5000.1 (ưu tiên cho phân phối hạ thế)",
+            "V75_CU": "Cáp đồng đa ruột V-75 PVC — AS/NZS 5000.1",
+            "X90_AL": "Cáp nhôm X-90 XLPE — AS/NZS 5000.1",
         }
 
     def get_installation_methods(self) -> dict:
         return {
-            "col_6": "In conduit in wall/ceiling (Table 1, Col 6)",
-            "col_9": "Direct buried in ground (Table 3, Col 9)",
-            "col_13": "Buried in conduit (Table 3, Col 13)",
-            "col_22": "Clipped to flat surface, horizontal (Table 7, Col 22)",
-            "col_23": "On perforated tray, single layer (Table 7, Col 23)",
-            "col_24": "In free air, cables touching (Table 7, Col 24)",
+            "col_6": "Trong ống trên tường/trần (Bảng 1, Cột 6)",
+            "col_9": "Chôn trực tiếp dưới đất (Bảng 3, Cột 9)",
+            "col_13": "Chôn trong ống bọc (Bảng 3, Cột 13)",
+            "col_22": "Kẹp lên bề mặt phẳng, nằm ngang (Bảng 7, Cột 22)",
+            "col_23": "Trên máng cáp lỗ, một lớp (Bảng 7, Cột 23)",
+            "col_24": "Trong không khí tự do, cáp sát nhau (Bảng 7, Cột 24)",
         }
 
     def get_current_rating(self, cable_type: str, installation_method: str, conductor_size_mm2: float) -> float:
         method = installation_method.lower()
         ratings = X90_RATINGS if "X90" in cable_type.upper() or "XLPE" in cable_type.upper() else V75_RATINGS
         if method not in ratings:
-            raise ValueError(f"Method '{method}' not found. Options: {list(ratings.keys())}")
+            raise ValueError(            f"Phương án lắp đặt '{method}' không tìm thấy. Các lựa chọn: {list(ratings.keys())}")
         try:
             idx = SIZES.index(conductor_size_mm2)
         except ValueError:
-            raise ValueError(f"Size {conductor_size_mm2}mm² not standard.")
+            raise ValueError(f"Cỡ {conductor_size_mm2}mm² không phải cỡ tiêu chuẩn.")
         return float(ratings[method][idx])
 
     def get_ambient_temp_correction(self, cable_type: str, ambient_temp: float, ground: bool = False) -> float:
@@ -180,11 +180,11 @@ class AustraliaElectricalAdapter(BaseElectricalAdapter):
 
     def format_compliance_statement(self, check_name: str, passed: bool, details: str) -> str:
         state_names = {"nsw": "NSW", "vic": "VIC", "qld": "QLD", "sa": "SA", "wa": "WA", "tas": "TAS"}
-        status = "✅ COMPLIANT" if passed else "❌ NON-COMPLIANT"
+        status = "✅ TUÂN THỦ" if passed else "❌ KHÔNG TUÂN THỦ"
         return (
             f"{status} | {check_name}\n"
-            f"  Standard: {self.wiring_standard}\n"
-            f"  Cable Selection: {self.cable_sizing_standard}\n"
-            f"  State: {state_names.get(self.state, self.state.upper())}\n"
-            f"  Details: {details}"
+            f"  Tiêu chuẩn: {self.wiring_standard}\n"
+            f"  Chọn cáp: {self.cable_sizing_standard}\n"
+            f"  Bang: {state_names.get(self.state, self.state.upper())}\n"
+            f"  Chi tiết: {details}"
         )

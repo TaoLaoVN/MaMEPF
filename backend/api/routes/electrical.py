@@ -1,4 +1,4 @@
-"""
+﻿"""
 FastAPI Electrical Engineering Calculation Routes
 """
 
@@ -45,7 +45,7 @@ async def cable_schedule_batch(req: CableScheduleBatchRequest) -> Any:
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Batch sizing error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Lỗi tính cỡ theo lô: {str(e)}")
 
 
 # ─── Australia method/cable type normalization ─────────────────────────────────
@@ -75,7 +75,7 @@ def _normalise_australia(region: str, installation_method: str, cable_type: str)
 # ─── Pydantic request models for new engines ──────────────────────────────────
 
 class PFCorrectionRequest(BaseModel):
-    region: str = "gcc"
+    region: str = "vietnam"
     sub_region: str = ""
     active_power_kw: float = Field(gt=0)
     existing_pf: float = Field(default=0.80, ge=0.1, le=1.0)
@@ -98,7 +98,7 @@ class GeneratorLoadItem(BaseModel):
 
 
 class GeneratorSizingRequest(BaseModel):
-    region: str = "gcc"
+    region: str = "vietnam"
     sub_region: str = ""
     loads: List[GeneratorLoadItem]
     site_altitude_m: float = 0.0
@@ -127,9 +127,9 @@ class PanelCircuitItem(BaseModel):
 
 
 class PanelScheduleRequest(BaseModel):
-    region: str = "gcc"
+    region: str = "vietnam"
     sub_region: str = ""
-    panel_name: str = "Distribution Board DB-01"
+    panel_name: str = "Tủ phân phối DB-01"
     panel_reference: str = "DB-01"
     location: str = ""
     fed_from: str = "MLVDB"
@@ -152,7 +152,7 @@ class UPSLoadItem(BaseModel):
 
 
 class UPSSizingRequest(BaseModel):
-    region: str = "gcc"
+    region: str = "vietnam"
     sub_region: str = ""
     loads: List[UPSLoadItem]
     required_autonomy_min: int = Field(default=15, ge=1)
@@ -251,7 +251,7 @@ async def cable_sizing(req: CableSizingRequest) -> Any:
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Calculation error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Lỗi tính toán: {str(e)}")
 
 
 @router.post("/voltage-drop", summary="Voltage Drop Analysis")
@@ -419,8 +419,9 @@ async def list_standards() -> Any:
     """Return all supported regional standards and installation methods."""
     return {
         "regions": {
+            "vietnam": {"standard": "Việt Nam — tính sơ bộ theo BS 7671 / IEC", "voltage_lv": 380, "voltage_phase": 220},
             "gcc": {
-                "name": "GCC (Gulf Cooperation Council)",
+                "name": "GCC (Hội đồng Hợp tác Vùng Vịnh)",
                 "electrical_standard": "BS 7671:2018+A2:2022 / IEC 60364",
                 "authorities": ["DEWA", "ADDC", "KAHRAMAA", "SEC/SBC", "MEW"],
                 "cable_standard": "BS 7671 Table 4D5A (XLPE) / 4D2A (PVC)",
@@ -429,8 +430,8 @@ async def list_standards() -> Any:
                 "frequency": "50Hz", "voltage": "400/230V",
             },
             "europe": {
-                "name": "Europe / United Kingdom",
-                "electrical_standard": "BS 7671:2018+A2:2022 (18th Edition)",
+                "name": "Châu Âu / Vương quốc Anh",
+                "electrical_standard": "BS 7671:2018+A2:2022 (xuất bản thứ 18)",
                 "authorities": ["DNO/DSO", "UKPN", "Western Power", "Eirgrid"],
                 "cable_standard": "BS 7671 Appendix 4 Tables",
                 "vd_limits": {"lighting": "3%", "power": "5%"},
@@ -438,24 +439,24 @@ async def list_standards() -> Any:
                 "frequency": "50Hz", "voltage": "400/230V",
             },
             "india": {
-                "name": "India",
+                "name": "Ấn Độ",
                 "electrical_standard": "IS 732:2019 / IS 3961:2011 / IS 7098",
                 "authorities": ["CEA", "MSEDCL", "BESCOM", "TANGEDCO"],
                 "cable_standard": "IS 3961 Part 2 / IS 7098 Part 1 (XLPE FRLS)",
                 "vd_limits": {"lighting": "2.5%", "power": "5%"},
                 "ambient_air": "45°C (reference)", "ambient_ground": "30°C (reference)",
                 "frequency": "50Hz", "voltage": "415/240V",
-                "notes": "3.5-core cables; FRLS mandatory per NBC 2016 Part 4",
+                "notes": "Cáp 3.5 ruột; FRLS là bắt buộc theo NBC 2016 Phần 4",
             },
             "australia": {
-                "name": "Australia / New Zealand",
-                "electrical_standard": "AS/NZS 3000:2018 (Wiring Rules)",
+                "name": "Úc / New Zealand",
+                "electrical_standard": "AS/NZS 3000:2018 (Quy tắc đi dây)",
                 "authorities": ["Ausgrid", "Energex", "Western Power", "Vector NZ"],
                 "cable_standard": "AS/NZS 3008.1.1:2017",
                 "vd_limits": {"total": "5%"},
                 "ambient_air": "40°C (reference)", "ambient_ground": "25°C (reference)",
                 "frequency": "50Hz", "voltage": "400/230V",
-                "notes": "MEN (TN-CS) earthing system; X-90 XLPE preferred",
+                "notes": "Hệ thống tiếp đất MEN (TN-CS); ưu tiên X-90 XLPE",
             },
         }
     }
@@ -463,7 +464,7 @@ async def list_standards() -> Any:
 
 @router.get("/cable-sizing", summary="Cable Sizing — Quick Calculation via Query Params (GET)")
 async def cable_sizing_get(
-    region: str = Query(default="gcc", description="Region: gcc | europe | india | australia"),
+    region: str = Query(default="vietnam", description="Region: vietnam | gcc | europe | india | australia"),
     sub_region: str = Query(default="general", description="Sub-authority (e.g. dewa, sec, nsw)"),
     load_kw: float = Query(default=10.0, description="Connected load in kilowatts"),
     power_factor: float = Query(default=0.85, description="Load power factor (0.0–1.0)"),
@@ -513,7 +514,7 @@ async def cable_sizing_get(
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Cable sizing calculation error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Lỗi tính chọn tiết diện cáp: {str(e)}")
 
 
 @router.get("/cable-sizing/options", summary="Cable Sizing Input Options (GET)")
@@ -521,25 +522,26 @@ async def cable_sizing_options() -> Any:
     """Return all valid cable types, installation methods, and regions for cable sizing."""
     return {
         "cable_types": {
-            "XLPE_CU": "XLPE Copper (90°C) — BS 7671 Table 4D5A",
-            "PVC_CU": "PVC Copper (70°C) — BS 7671 Table 4D2A",
-            "XLPE_AL": "XLPE Aluminium (90°C)",
-            "FRLS_CU": "FRLS XLPE Copper (India IS 7098)",
-            "X90_CU": "X-90 XLPE Copper (Australia AS/NZS 3008)",
+            "XLPE_CU": "Cáp đồng XLPE (90°C) — BS 7671 Bảng 4D5A",
+            "PVC_CU": "Cáp đồng PVC (70°C) — BS 7671 Bảng 4D2A",
+            "XLPE_AL": "Cáp nhôm XLPE (90°C)",
+            "FRLS_CU": "Cáp đồng XLPE FRLS (Ấn Độ IS 7098)",
+            "X90_CU": "Cáp đồng X-90 XLPE (Úc AS/NZS 3008)",
         },
         "installation_methods": {
-            "A1": "Enclosed in conduit in thermally insulating wall",
-            "A2": "Enclosed in conduit in masonry wall",
-            "B1": "Enclosed in conduit on wall / in trunking",
-            "B2": "Enclosed in cable trunking",
-            "C": "Direct clipped to surface / wall",
-            "D1": "In conduit in ground",
-            "D2": "Direct buried in ground",
-            "E": "Free-air — single layer on perforated cable tray",
-            "F": "Free-air — touching cables on horizontal cable tray",
+            "A1": "Trong ống bên trong tường cách nhiệt",
+            "A2": "Trong ống bên trong tường gạch/xi măng",
+            "B1": "Trong ống trên tường / trong máng cáp",
+            "B2": "Trong máng cáp",
+            "C": "Kẹp trực tiếp lên bề mặt / tường",
+            "D1": "Trong ống dưới đất",
+            "D2": "Chôn trực tiếp dưới đất",
+            "E": "Không khí tự do — một lớp trên kệ cáp lỗ",
+            "F": "Không khí tự do — cáp sát nhau trên kệ cáp ngang",
         },
-        "regions": ["gcc", "europe", "india", "australia"],
+        "regions": ["vietnam", "gcc", "europe", "india", "australia"],
         "sub_regions": {
+            "vietnam": [],
             "gcc": ["dewa", "addc", "kahramaa", "sec", "mew", "general"],
             "europe": ["uk", "ie", "de", "fr", "general"],
             "india": ["maharashtra", "karnataka", "tamil_nadu", "delhi", "general"],

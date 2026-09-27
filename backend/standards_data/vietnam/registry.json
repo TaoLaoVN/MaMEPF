@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-09-27",
+  "standards": [
+    {
+      "id": "TCVN 7447-5-52:2010",
+      "title": "Hệ thống đi dây",
+      "equivalent": "IEC 60364-5-52:2009",
+      "catalog_status": "Còn hiệu lực theo VSQI tại ngày tra",
+      "verification": "Đã đọc phần áp dụng: B.52.1–5, B.52.2–5 (cột đồng và nhôm), B.52.10–13, B.52.14–19, Bảng E.52.1 (hài), 523.7 (dây song song), 524.1–524.2 (trung tính), Bảng 52.2 (tiết diện nhỏ nhất) và Phụ lục G. Bổ sung A1/A2/D1/D2/E/F/G cho cả nhôm; F/G chỉ từ 25 mm²; G chỉ một mạch. Chưa thẩm tra độc lập toàn bộ thiết kế.",
+      "catalog_url": "https://tieuchuanxaydung.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+7447-5-52%3A2010",
+      "document_url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+      "document_sha256": "8c112ffdd8b36b1c8a604cdb1518fe816bd3c3a48dba2236543c72902d6a6a03",
+      "checked_at": "2026-09-27",
+      "implementation": "partial"
+    },
+    {
+      "id": "TCVN 7447-4-43:2010",
+      "title": "Bảo vệ chống quá dòng",
+      "equivalent": "IEC 60364-4-43:2008",
+      "catalog_status": "Còn hiệu lực theo VSQI tại ngày tra",
+      "verification": "Đã đọc 433.1, 434.5.2 và Bảng 43A; triển khai kiểm tra quá tải, so sánh khả năng cắt và kiểm tra đoạn nhiệt I²t theo k của Bảng 43A.",
+      "catalog_url": "https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+7447-4-43%3A2010",
+      "document_url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+      "document_sha256": "20079593cc9cef721f38fba734daa8124cd16d478e54f6286bf8530007da4753",
+      "checked_at": "2026-09-27",
+      "implementation": "partial"
+    },
+    {
+      "id": "TCVN 7447-4-41:2010",
+      "title": "Bảo vệ chống điện giật",
+      "equivalent": "IEC 60364-4-41:2005",
+      "catalog_status": "Còn hiệu lực theo VSQI tại ngày tra",
+      "verification": "Đã đọc 411.3.2.2–4 và Bảng 41.1 (thời gian ngắt TN/TT), 411.4.4 (TN: Zs×Ia≤U0), 411.5.3 (TT: RA×IΔn≤50 V), 415.1 (RCD ≤30 mA ổ cắm ≤20 A). Bản scan bên thứ ba; chưa thẩm tra độc lập toàn bộ thiết kế.",
+      "catalog_url": "https://tieuchuanxaydung.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+7447-4-41%3A2010",
+      "checked_at": "2026-09-27",
+      "implementation": "partial",
+      "document_url": "https://thiendang.net/download/15572",
+      "document_sha256": "1214efbc8224bb52d88f2ce3d897f06cf953a8d16038b0464b2649572ef45ae2"
+    },
+    {
+      "id": "TCVN 7447-5-54:2015",
+      "title": "Bố trí nối đất và dây bảo vệ",
+      "equivalent": "IEC 60364-5-54:2011",
+      "catalog_status": "Còn hiệu lực theo VSQI tại ngày tra; thay bản 2005",
+      "verification": "Đã đọc 543.1.1–543.1.3 (Bảng 54.2, công thức S ≥ √(I²t)/k, tiết diện tối thiểu PE rời) và Bảng A.54.4 (k cho PE trong cáp). Bản lưu trữ bên thứ ba; chưa thẩm tra độc lập toàn bộ thiết kế.",
+      "catalog_url": "https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+7447-5-54%3A2015",
+      "checked_at": "2026-09-27",
+      "implementation": "partial",
+      "document_url": "https://nhathaudien.com.vn/wp-content/uploads/2024/08/TCVN7447-5-54-2015-IEC-60364-5-542011.pdf",
+      "document_sha256": "56c1fb230277b7235352a16ed94ebac04b891fd2ea9ea296b34d35e7b2c0ad16"
+    },
+    {
+      "id": "TCVN 6434-1:2008",
+      "title": "Áptômát dùng cho điện xoay chiều trong gia đình và hệ thống tương tự",
+      "verification": "Mới tra danh mục; chưa kiểm chứng bảng đặc tính thiết bị và chưa chọn mã MCB.",
+      "catalog_url": "https://tieuchuanxaydung.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+6434-1%3A2008",
+      "checked_at": "2026-09-27",
+      "implementation": "catalog_only"
+    },
+    {
+      "id": "TCVN 6592-2:2009",
+      "title": "Thiết bị đóng cắt và điều khiển hạ áp — Áptômát",
+      "equivalent": "IEC 60947-2:2009",
+      "catalog_status": "Còn hiệu lực theo VSQI tại ngày tra",
+      "verification": "Mới xác minh danh mục; chưa có catalogue MCCB hay dữ liệu tác động của hãng.",
+      "catalog_url": "https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+6592-2%3A2009",
+      "checked_at": "2026-09-27",
+      "implementation": "catalog_only"
+    }
+  ]
+}

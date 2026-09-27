@@ -1,5 +1,5 @@
 """
-OpenMEP API Authentication
+MaMEPF API Authentication
 ===========================
 Optional API key authentication via X-API-Key header.
 
@@ -65,6 +65,6 @@ async def verify_api_key(
         )
         raise HTTPException(
             status_code=401,
-            detail="Invalid or missing API key. Supply the X-API-Key header.",
+            detail="Khóa API không hợp lệ hoặc bị thiếu. Hãy cung cấp tiêu đề X-API-Key.",
             headers={"WWW-Authenticate": "ApiKey"},
         )

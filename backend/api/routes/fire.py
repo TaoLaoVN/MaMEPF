@@ -55,7 +55,7 @@ async def sprinkler_calc(req: SprinklerRequest) -> Any:
 
 
 class FirePumpRequest(BaseModel):
-    region: str = "gcc"
+    region: str = "vietnam"
     system_type: str = "wet_riser"  # wet_riser | combined | deluge | foam
     sprinkler_demand_l_min: float = 2000.0
     hose_reel_demand_l_min: float = 600.0
@@ -73,6 +73,7 @@ async def fire_pump(req: FirePumpRequest) -> Any:
     try:
         standards = {
             "gcc": "BS EN 12845 / NFPA 13/20 / UAE Civil Defence SOP",
+            "vietnam": "Việt Nam — tham khảo BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global",
             "europe": "BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global",
             "india": "NBC 2016 Part 4 / IS 908 / NFPA 13 / TAC",
             "australia": "AS 2941:2013 / AS/NZS 1221 / NCC Spec C2.3",
@@ -110,10 +111,10 @@ async def fire_pump(req: FirePumpRequest) -> Any:
             "jockey_pump_kw": round(jockey_kw, 2),
             "jockey_motor_kw": jockey_motor_kw,
             "duty_standby_jockey": req.duty_standby_jockey,
-            "pump_set_description": f"1 Duty + 1 Standby {selected_motor_kw} kW + 1 Jockey {jockey_motor_kw} kW" if req.duty_standby_jockey else f"1 Duty {selected_motor_kw} kW + 1 Jockey {jockey_motor_kw} kW",
+            "pump_set_description": f"1 bơm chính + 1 bơm dự phòng {selected_motor_kw} kW + 1 bơm tăng áp {jockey_motor_kw} kW" if req.duty_standby_jockey else f"1 bơm chính {selected_motor_kw} kW + 1 bơm tăng áp {jockey_motor_kw} kW",
             "summary": (
-                f"Flow: {total_flow_l_min:.0f} L/min | TDH: {total_head_m:.1f} m ({total_head_bar:.1f} bar) | "
-                f"Motor: {selected_motor_kw} kW | Jockey: {jockey_motor_kw} kW | "
+                f"Lưu lượng: {total_flow_l_min:.0f} L/phút | Cột áp toàn phần: {total_head_m:.1f} m ({total_head_bar:.1f} bar) | "
+                f"Động cơ: {selected_motor_kw} kW | Bơm tăng áp: {jockey_motor_kw} kW | "
                 f"{standards.get(req.region, 'BS EN 12845')}"
             ),
         }
@@ -122,7 +123,7 @@ async def fire_pump(req: FirePumpRequest) -> Any:
 
 
 class FireTankRequest(BaseModel):
-    region: str = "gcc"
+    region: str = "vietnam"
     system_type: str = "sprinkler"  # sprinkler | wet_riser | combined | foam
     total_flow_l_min: float = 2000.0
     supply_duration_min: float = 60.0
@@ -137,6 +138,7 @@ async def fire_tank(req: FireTankRequest) -> Any:
     try:
         standards = {
             "gcc": "BS EN 12845 / NFPA 22 / UAE Civil Defence SOP 2021",
+            "vietnam": "Việt Nam — tham khảo BS EN 12845:2015+A1 / FM Global DS 10-2",
             "europe": "BS EN 12845:2015+A1 / FM Global DS 10-2",
             "india": "NBC 2016 Part 4 / IS 3844 / TAC Guidelines",
             "australia": "AS 2118 series / NCC Spec C2.3 / AS 2941",
@@ -172,9 +174,9 @@ async def fire_tank(req: FireTankRequest) -> Any:
             "refill_time_hr": req.refill_time_hr,
             "inlet_flow_l_min": round(total_selected_m3 * 1000 / (req.refill_time_hr * 60), 0),
             "summary": (
-                f"Required: {total_volume_m3:.1f} m³ | {req.number_of_compartments} × {selected_per_m3} m³ tanks | "
-                f"Duration: {req.supply_duration_min} min at {req.total_flow_l_min:.0f} L/min | "
-                f"Refill: {req.refill_time_hr} hr | {standards.get(req.region, 'BS EN 12845')}"
+                f"Thể tích yêu cầu: {total_volume_m3:.1f} m³ | {req.number_of_compartments} × {selected_per_m3} m³ bể | "
+                f"Thời gian cấp: {req.supply_duration_min} phút với {req.total_flow_l_min:.0f} L/phút | "
+                f"Bơm đầy lại: {req.refill_time_hr} giờ | {standards.get(req.region, 'BS EN 12845')}"
             ),
         }
     except Exception as e:
@@ -182,7 +184,7 @@ async def fire_tank(req: FireTankRequest) -> Any:
 
 
 class StandpipeRequest(BaseModel):
-    region: str = "gcc"
+    region: str = "vietnam"
     system_class: str = "III"   # I | II | III (NFPA) or BS wet riser / dry riser
     building_height_m: float = 30.0
     num_floors: int = 10
@@ -199,6 +201,7 @@ async def standpipe(req: StandpipeRequest) -> Any:
     try:
         standards = {
             "gcc": "NFPA 14 / UAE Civil Defence SOP / BS 5306-1",
+            "vietnam": "Việt Nam — tham khảo BS 5306-1:2016 / BS EN 671 / PD 7974-1",
             "europe": "BS 5306-1:2016 / BS EN 671 / PD 7974-1",
             "india": "NBC 2016 Part 4 / IS 3844 / NFPA 14",
             "australia": "AS 2118.1:2017 / NCC Spec C2.3 / AFAC",
@@ -241,9 +244,9 @@ async def standpipe(req: StandpipeRequest) -> Any:
             "selected_dn": selected_dn,
             "pipe_material": req.pipe_material,
             "summary": (
-                f"DN{selected_dn} {req.pipe_material} riser | Flow: {total_flow_l_min:.0f} L/min | "
-                f"System pressure: {total_pressure_bar:.1f} bar | {num_hose_stations} hose stations | "
-                f"Class {req.system_class} | {standards.get(req.region, 'NFPA 14')}"
+                f"Ống đứng DN{selected_dn} {req.pipe_material} | Lưu lượng: {total_flow_l_min:.0f} L/phút | "
+                f"Áp suất hệ thống: {total_pressure_bar:.1f} bar | {num_hose_stations} trạm vòi | "
+                f"Hạng {req.system_class} | {standards.get(req.region, 'NFPA 14')}"
             ),
         }
     except Exception as e:

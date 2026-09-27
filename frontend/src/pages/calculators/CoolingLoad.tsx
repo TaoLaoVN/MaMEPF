@@ -1,3 +1,4 @@
+import VietnamBasisNote from "../../components/VietnamBasisNote.tsx";
 import { XCircle } from "lucide-react";
 import { useState } from "react";
 
@@ -6,8 +7,8 @@ import { api, ApiError, type CoolingLoadResult } from "../../lib/api.ts";
 import { REGIONS } from "../../lib/regions.ts";
 
 const DEFAULTS = {
-  region: "gcc",
-  zone_name: "Open Plan Office",
+  region: "vietnam",
+  zone_name: "Văn phòng mở",
   floor_area_m2: 200,
   glass_area_m2: 40,
   glass_orientation: "W",
@@ -18,6 +19,20 @@ const DEFAULTS = {
 };
 
 const ORIENTATIONS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+
+const LOAD_LABELS: Record<string, string> = {
+  solar: "Bức xạ mặt trời",
+  fabric: "Vỏ công trình",
+  ventilation: "Thông gió",
+  people: "Người",
+  lighting: "Chiếu sáng",
+  equipment: "Thiết bị",
+};
+
+const ORIENTATION_LABELS: Record<string, string> = {
+  N: "Bắc", NE: "Đông Bắc", E: "Đông", SE: "Đông Nam",
+  S: "Nam", SW: "Tây Nam", W: "Tây", NW: "Tây Bắc",
+};
 
 export default function CoolingLoad() {
   const [form, setForm] = useState({ ...DEFAULTS });
@@ -35,7 +50,7 @@ export default function CoolingLoad() {
       const r = await api.post<CoolingLoadResult>("/api/mechanical/cooling-load", form);
       setResult(r);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Something went wrong");
+      setError(e instanceof ApiError ? e.message : "Đã có lỗi xảy ra");
       setResult(null);
     } finally {
       setLoading(false);
@@ -45,55 +60,56 @@ export default function CoolingLoad() {
   return (
     <div className="container-page py-12">
       <header className="mb-8">
-        <Badge tone="brand" className="mb-3">❄️ Mechanical</Badge>
-        <h1 className="text-3xl font-bold tracking-tight">Cooling Load</h1>
+        <Badge tone="brand" className="mb-3">❄️ Cơ khí (HVAC)</Badge>
+        <h1 className="text-3xl font-bold tracking-tight">Tải lạnh</h1>
         <p className="mt-2 max-w-2xl text-muted">
-          Simplified heat-balance cooling load with solar, fabric, internal and ventilation gains (ASHRAE / CIBSE).
+          Tải lạnh theo phương pháp cân bằng nhiệt rút gọn, gồm bức xạ mặt trời, vỏ công trình, nguồn nhiệt trong nhà và thông gió (ASHRAE / CIBSE).
         </p>
       </header>
+      <VietnamBasisNote region={form.region} />
 
       <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
         <Card className="h-fit p-6">
           <div className="grid gap-4">
-            <Field label="Region">
+            <Field label="Khu vực">
               <Select value={form.region} onChange={(e) => set("region", e.target.value)}>
-                {REGIONS.map((r) => <option key={r.code} value={r.code}>{r.short}</option>)}
+                {REGIONS.map((r) => <option key={r.code} value={r.code}>{r.shortVi}</option>)}
               </Select>
             </Field>
-            <Field label="Zone name">
+            <Field label="Tên khu vực">
               <Input value={form.zone_name} onChange={(e) => set("zone_name", e.target.value)} />
             </Field>
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Floor area (m²)">
+              <Field label="Diện tích sàn (m²)">
                 <Input type="number" value={form.floor_area_m2} onChange={(e) => num("floor_area_m2", e.target.value)} />
               </Field>
-              <Field label="Glass area (m²)">
+              <Field label="Diện tích kính (m²)">
                 <Input type="number" value={form.glass_area_m2} onChange={(e) => num("glass_area_m2", e.target.value)} />
               </Field>
             </div>
-            <Field label="Glass orientation">
+            <Field label="Hướng kính">
               <Select value={form.glass_orientation} onChange={(e) => set("glass_orientation", e.target.value)}>
-                {ORIENTATIONS.map((o) => <option key={o} value={o}>{o}</option>)}
+                {ORIENTATIONS.map((o) => <option key={o} value={o}>{ORIENTATION_LABELS[o]} ({o})</option>)}
               </Select>
             </Field>
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Occupancy">
+              <Field label="Số người">
                 <Input type="number" value={form.occupancy} onChange={(e) => num("occupancy", e.target.value)} />
               </Field>
-              <Field label="Chiller COP">
+              <Field label="COP chiller">
                 <Input type="number" step="0.1" value={form.cop} onChange={(e) => num("cop", e.target.value)} />
               </Field>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Equipment (W/m²)">
+              <Field label="Thiết bị (W/m²)">
                 <Input type="number" value={form.equipment_w_m2} onChange={(e) => num("equipment_w_m2", e.target.value)} />
               </Field>
-              <Field label="Lighting (W/m²)">
+              <Field label="Chiếu sáng (W/m²)">
                 <Input type="number" value={form.lighting_w_m2} onChange={(e) => num("lighting_w_m2", e.target.value)} />
               </Field>
             </div>
             <Button onClick={calculate} disabled={loading} size="lg" className="mt-1">
-              {loading ? <><Spinner /> Calculating…</> : "Calculate"}
+              {loading ? <><Spinner /> Đang tính toán…</> : "Tính toán"}
             </Button>
           </div>
         </Card>
@@ -111,7 +127,7 @@ export default function CoolingLoad() {
             <Card className="grid min-h-[300px] place-items-center p-10 text-center">
               <div>
                 <div className="text-4xl">❄️</div>
-                <p className="mt-3 text-muted">Enter zone data and press <b>Calculate</b>.</p>
+                <p className="mt-3 text-muted">Nhập thông số khu vực rồi nhấn <b>Tính toán</b>.</p>
               </div>
             </Card>
           )}
@@ -119,7 +135,7 @@ export default function CoolingLoad() {
           {result && (
             <div className="grid gap-5">
               <Card className="p-6">
-                <div className="text-sm text-muted">Total cooling load</div>
+                <div className="text-sm text-muted">Tổng tải lạnh</div>
                 <div className="text-4xl font-extrabold text-brand">
                   {result.total_cooling_kw} <span className="text-2xl text-muted">kW</span>
                 </div>
@@ -129,16 +145,16 @@ export default function CoolingLoad() {
               </Card>
 
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <Stat label="Outdoor / Indoor" value={`${result.outdoor_db_c} / ${result.indoor_db_c}`} unit="°C" />
-                <Stat label="Chiller power" value={result.chiller_power_kw} unit="kW" />
-                <Stat label="Supply air" value={result.supply_airflow_l_s} unit="L/s" />
-                <Stat label="Air changes" value={result.room_air_changes_per_hour} unit="ACH" />
-                <Stat label="Cooling in TR" value={result.total_cooling_tr} unit="TR" />
-                <Stat label="Density" value={result.cooling_w_per_m2} unit="W/m²" />
+                <Stat label="Ngoài trời / Trong nhà" value={`${result.outdoor_db_c} / ${result.indoor_db_c}`} unit="°C" />
+                <Stat label="Công suất chiller" value={result.chiller_power_kw} unit="kW" />
+                <Stat label="Gió cấp" value={result.supply_airflow_l_s} unit="L/s" />
+                <Stat label="Số lần trao đổi gió" value={result.room_air_changes_per_hour} unit="ACH" />
+                <Stat label="Tải lạnh (TR)" value={result.total_cooling_tr} unit="TR" />
+                <Stat label="Mật độ tải" value={result.cooling_w_per_m2} unit="W/m²" />
               </div>
 
               <Card className="p-6">
-                <h3 className="mb-4 font-semibold">Load breakdown</h3>
+                <h3 className="mb-4 font-semibold">Phân tích tải</h3>
                 <div className="space-y-2">
                   {Object.entries(result.load_breakdown_w).map(([k, v]) => {
                     const total = Object.values(result.load_breakdown_w).reduce((a, b) => a + Math.max(b, 0), 0) || 1;
@@ -146,7 +162,7 @@ export default function CoolingLoad() {
                     return (
                       <div key={k}>
                         <div className="mb-1 flex justify-between text-sm">
-                          <span className="capitalize text-muted">{k.replace(/_/g, " ")}</span>
+                          <span className="text-muted">{LOAD_LABELS[k] ?? k.replace(/_/g, " ")}</span>
                           <span className="font-medium">{Math.round(v)} W</span>
                         </div>
                         <div className="h-2 overflow-hidden rounded-full bg-surface-2">

@@ -109,29 +109,29 @@ class EuropeElectricalAdapter(BaseElectricalAdapter):
 
     def get_cable_types(self) -> dict:
         return {
-            "XLPE_CU": "XLPE/SWA/PVC Copper — BS 5467 / BS 6724 / BS 7846",
-            "PVC_CU": "PVC/SWA/PVC Copper — BS 6346",
-            "FP200": "Fire Performance Cable — BS 7629-1 / BS EN 50200",
+            "XLPE_CU": "Cáp đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846",
+            "PVC_CU": "Cáp đồng PVC/SWA/PVC — BS 6346",
+            "FP200": "Cáp chịu lửa — BS 7629-1 / BS EN 50200",
         }
 
     def get_installation_methods(self) -> dict:
         return {
-            "A1": "In conduit in thermally insulating wall (worst case)",
-            "A2": "In conduit in masonry",
-            "B1": "In conduit on wall / ceiling (surface conduit)",
-            "B2": "In trunking on wall",
-            "C": "Clipped direct to surface",
-            "D1": "Underground in conduit/duct",
-            "D2": "Direct burial",
-            "E": "In free air / cable tray (horizontal)",
-            "F": "On cable tray (vertical)",
+            "A1": "Trong ống bên trong tường cách nhiệt (trường hợp xấu nhất)",
+            "A2": "Trong ống bên trong tường gạch/xây",
+            "B1": "Trong ống trên tường / trần (ống nổi)",
+            "B2": "Trong máng cáp trên tường",
+            "C": "Kẹp trực tiếp lên bề mặt",
+            "D1": "Ngầm trong ống/đường ống",
+            "D2": "Chôn trực tiếp dưới đất",
+            "E": "Trong không khí tự do / máng cáp (nằm ngang)",
+            "F": "Trên máng cáp (thẳng đứng)",
         }
 
     def get_current_rating(self, cable_type: str, installation_method: str, conductor_size_mm2: float) -> float:
         method = installation_method.upper()
         ratings = XLPE_CU_RATINGS if "XLPE" in cable_type.upper() else PVC_CU_RATINGS
         if method not in ratings:
-            raise ValueError(f"Installation method '{method}' not recognised. Options: {list(ratings.keys())}")
+            raise ValueError(            f"Khu vực lắp đặt không hợp lệ '{method}'. Các lựa chọn: {list(ratings.keys())}")
         idx = SIZES.index(conductor_size_mm2)
         return float(ratings[method][idx])
 
@@ -171,10 +171,10 @@ class EuropeElectricalAdapter(BaseElectricalAdapter):
         return float(all_ratings[-1])
 
     def format_compliance_statement(self, check_name: str, passed: bool, details: str) -> str:
-        status = "✅ COMPLIANT" if passed else "❌ NON-COMPLIANT"
+        status = "✅ TUÂN THỦ" if passed else "❌ KHÔNG TUÂN THỦ"
         return (
             f"{status} | {check_name}\n"
-            f"  Standard: {self.wiring_standard}\n"
-            f"  Country: {self.country.upper()}\n"
-            f"  Details: {details}"
+            f"  Tiêu chuẩn: {self.wiring_standard}\n"
+            f"  Quốc gia: {self.country.upper()}\n"
+            f"  Chi tiết: {details}"
         )

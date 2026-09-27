@@ -1,7 +1,9 @@
+import VietnamBasisNote from "./VietnamBasisNote.tsx";
 import { AlertTriangle, CheckCircle2, Plus, Trash2, XCircle } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 
+import { DISCIPLINE_LABELS } from "../data/modules.ts";
 import { api, ApiError } from "../lib/api.ts";
 import type { CalculatorConfig, Field, ResultView } from "../data/calculators.tsx";
 import { getCalculator } from "../data/calculators.tsx";
@@ -42,6 +44,11 @@ function FieldInput({ field, value, onChange }: { field: Field; value: unknown; 
 }
 
 export default function CalculatorPage() {
+  const { slug } = useParams();
+  return <CalculatorForm key={slug} />;
+}
+
+function CalculatorForm() {
   const { slug } = useParams();
   const cfg = slug ? getCalculator(slug) : undefined;
   const [values, setValues] = useState<Values>(() => (cfg ? initialValues(cfg) : {}));
@@ -85,7 +92,7 @@ export default function CalculatorPage() {
       const data = await api.post<Record<string, unknown>>(cfg!.endpoint, payload);
       setResult(cfg!.result(data));
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Something went wrong");
+      setError(e instanceof ApiError ? e.message : "Đã có lỗi xảy ra");
       setResult(null);
     } finally {
       setLoading(false);
@@ -95,11 +102,12 @@ export default function CalculatorPage() {
   return (
     <div className="container-page py-12">
       <header className="mb-8">
-        <Badge tone="brand" className="mb-3">{cfg.icon} {cfg.discipline}</Badge>
+        <Badge tone="brand" className="mb-3">{cfg.icon} {DISCIPLINE_LABELS[cfg.discipline]}</Badge>
         <h1 className="text-3xl font-bold tracking-tight">{cfg.name}</h1>
         <p className="mt-2 max-w-2xl text-muted">{cfg.blurb}</p>
         <p className="mt-1 text-xs text-muted">{cfg.standard}</p>
       </header>
+      <VietnamBasisNote region={values.region} />
 
       <div className={`grid gap-6 ${cfg.rows ? "" : "lg:grid-cols-[380px_1fr]"}`}>
         {/* Inputs */}
@@ -138,7 +146,7 @@ export default function CalculatorPage() {
                         <td className="px-1 py-1 align-middle">
                           <button
                             onClick={() => removeRow(i)}
-                            aria-label="Remove row"
+                            aria-label="Xóa dòng"
                             className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-surface-2 hover:text-danger"
                           >
                             <Trash2 size={16} />
@@ -156,7 +164,7 @@ export default function CalculatorPage() {
           )}
 
           <Button onClick={calculate} disabled={loading} size="lg" className="mt-6 w-full">
-            {loading ? <><Spinner /> Calculating…</> : "Calculate"}
+            {loading ? <><Spinner /> Đang tính toán…</> : "Tính toán"}
           </Button>
         </div>
 
@@ -174,7 +182,7 @@ export default function CalculatorPage() {
             <div className="grid min-h-[240px] place-items-center rounded-2xl border border-border bg-surface p-10 text-center">
               <div>
                 <div className="text-4xl">{cfg.icon}</div>
-                <p className="mt-3 text-muted">Enter parameters and press <b>Calculate</b>.</p>
+                <p className="mt-3 text-muted">Nhập thông số rồi nhấn <b>Tính toán</b>.</p>
               </div>
             </div>
           )}
@@ -220,7 +228,7 @@ function ResultBlock({ view }: { view: ResultView }) {
       {view.warnings && view.warnings.length > 0 && (
         <div className="rounded-2xl border border-warn/40 bg-surface p-5">
           <div className="mb-2 flex items-center gap-2 font-semibold text-warn">
-            <AlertTriangle size={16} /> Notes
+            <AlertTriangle size={16} /> Ghi chú
           </div>
           <ul className="space-y-1.5 text-sm text-muted">
             {view.warnings.map((w, i) => (

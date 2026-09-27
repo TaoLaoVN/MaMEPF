@@ -11,7 +11,7 @@ from typing import Optional
 
 @dataclass
 class ShortCircuitInput:
-    region: str = "gcc"
+    region: str = "vietnam"
     transformer_kva: float = 1000.0
     transformer_impedance_pct: float = 5.5
     lv_voltage: float = 400.0
@@ -125,22 +125,22 @@ def calculate_short_circuit(inp: ShortCircuitInput) -> ShortCircuitResult:
     # Summary
     lines = [
         "═══════════════════════════════════════════════════════════",
-        "  SHORT CIRCUIT ANALYSIS  (IEC 60909 Impedance Method)",
+        "  TRANG TÍNH NGẮN MẠCH  (Phương pháp trở kháng IEC 60909)",
         "───────────────────────────────────────────────────────────",
-        f"  Transformer: {inp.transformer_kva} kVA, Z = {inp.transformer_impedance_pct}%",
-        f"  LV Voltage:  {inp.lv_voltage} V",
-        f"  Cable: {inp.cable_size_mm2}mm² × {inp.cable_length_m}m  (ρ = {rho} Ω·mm²/m)",
+        f"  Máy biến áp: {inp.transformer_kva} kVA, Z = {inp.transformer_impedance_pct}%",
+        f"  Điện áp hạ thế:  {inp.lv_voltage} V",
+        f"  Cáp: {inp.cable_size_mm2}mm² × {inp.cable_length_m}m  (ρ = {rho} Ω·mm²/m)",
         "───────────────────────────────────────────────────────────",
-        "  AT LV TERMINALS:",
-        f"    Isc (3-phase): {res.isc_tx_3ph_ka} kA",
-        f"    Isc (1-phase): {res.isc_tx_1ph_ka} kA",
-        "  AT END OF CABLE:",
-        f"    Isc (3-phase): {res.isc_end_3ph_ka} kA",
-        f"    Isc (1-phase): {res.isc_end_1ph_ka} kA",
-        f"    Min Earth Fault Current: {res.ief_min_ka} kA",
+        "  TẠI ĐẦU CỐT HẠ THẾ:",
+        f"    Isc (3 pha): {res.isc_tx_3ph_ka} kA",
+        f"    Isc (1 pha): {res.isc_tx_1ph_ka} kA",
+        "  TẠI CUỐI CÁP:",
+        f"    Isc (3 pha): {res.isc_end_3ph_ka} kA",
+        f"    Isc (1 pha): {res.isc_end_1ph_ka} kA",
+        f"    Dòng chạm đất tối thiểu: {res.ief_min_ka} kA",
         "───────────────────────────────────────────────────────────",
-        f"  CPC Thermal Check: Max fault duration = {res.max_fault_duration_s} s",
-        f"  Min CPC (adiabatic, t=0.4s): {res.min_cpc_adiabatic_mm2} mm²",
+        f"  Kiểm tra nhiệt CPC: Thời gian chịu sự cố tối đa = {res.max_fault_duration_s} s",
+        f"  CPC tối thiểu (adiabatic, t=0.4s): {res.min_cpc_adiabatic_mm2} mm²",
         "═══════════════════════════════════════════════════════════",
     ]
     res.summary = "\n".join(lines)

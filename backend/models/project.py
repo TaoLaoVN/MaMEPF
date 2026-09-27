@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 class DesignBasis(BaseModel):
     """Project-wide default engineering assumptions inherited by every module."""
 
-    region: str = Field(default="gcc", description="gcc | europe | india | australia")
+    region: str = Field(default="vietnam", description="gcc | europe | india | australia")
     sub_region: str = Field(default="", description="e.g. 'dewa', 'uk', 'maharashtra', 'nsw'")
 
     ambient_temp_c: Optional[float] = Field(
@@ -108,6 +108,6 @@ class CableScheduleBatchRequest(BaseModel):
 class TableExportRequest(BaseModel):
     """Generic tabular export payload used by the CSV/Excel export endpoints."""
 
-    title: str = "OpenMEP Export"
+    title: str = "MaMEPF Export"
     columns: List[str] = Field(min_length=1)
     rows: List[List[Any]] = Field(default_factory=list)

@@ -1,10 +1,10 @@
 """
-Lightweight SQLite persistence for OpenMEP project workspaces.
+Lightweight SQLite persistence for MaMEPF project workspaces.
 
 Uses the Python standard-library ``sqlite3`` module only — no ORM, no extra
 dependency. Projects and their saved calculation results survive process
 restarts. The database file location is resolved at call time from the
-``OPENMEP_DB_PATH`` environment variable (default: ``openmep_data.db`` next to
+``MAMEPF_DB_PATH`` environment variable (default: ``mamepf_data.db`` next to
 the repository root), which lets tests point at a temporary file.
 
 Concurrency: a fresh connection is opened per operation with WAL journalling,
@@ -20,11 +20,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-_DEFAULT_DB = Path(__file__).resolve().parent.parent / "openmep_data.db"
+_DEFAULT_DB = Path(__file__).resolve().parent.parent / "mamepf_data.db"
 
 
 def _db_path() -> str:
-    return os.environ.get("OPENMEP_DB_PATH", str(_DEFAULT_DB))
+    return os.environ.get("MAMEPF_DB_PATH", str(_DEFAULT_DB))
 
 
 def _now() -> str:

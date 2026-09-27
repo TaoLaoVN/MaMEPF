@@ -28,7 +28,7 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Lint with ruff
-        run: ruff check backend/ streamlit_app/
+        run: ruff check backend/
 
       - name: Run tests with coverage
         run: |
@@ -45,30 +45,6 @@ jobs:
           files: coverage.xml
           fail_ci_if_error: false
           verbose: false
-
-  node-test:
-    name: Node.js Lint & Test
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: src
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Run TypeScript tests (vitest)
-        run: npm test
-        env:
-          LOG_LEVEL: silent
 
   web-build:
     name: Web Front-end Lint & Build

@@ -1,14 +1,9 @@
 """
-OpenMEP — Open-source MEP Engineering Calculation Suite
-Entry point: runs the FastAPI backend
+MaMEPF calculation API.
 
 Usage:
     python main.py                          # production
     uvicorn backend.main:app --reload       # development (with hot-reload)
-    streamlit run streamlit_app/app.py      # Streamlit UI
-
-GitHub: https://github.com/kakarot-oncloud/openmep-suite
-Author: Luquman A
 """
 
 import uvicorn

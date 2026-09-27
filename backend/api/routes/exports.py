@@ -29,7 +29,7 @@ _HEADER_FONT = Font(bold=True, color="FFFFFF")
 
 def _safe_filename(name: str, ext: str) -> str:
     # Disallow dots in the stem so path-traversal fragments like ".." cannot survive.
-    stem = re.sub(r"[^A-Za-z0-9_-]+", "_", name).strip("_") or "openmep_export"
+    stem = re.sub(r"[^A-Za-z0-9_-]+", "_", name).strip("_") or "mamepf_export"
     return f"{stem[:80]}.{ext}"
 
 
@@ -39,14 +39,14 @@ def _cell(value: Any) -> Any:
     if isinstance(value, (list, tuple)):
         return " | ".join(str(v) for v in value)
     if isinstance(value, bool):
-        return "Yes" if value else "No"
+        return "Có" if value else "Không"
     return value
 
 
 def build_xlsx(title: str, columns: list[str], rows: list[list[Any]]) -> bytes:
     wb = Workbook()
     ws = wb.active
-    ws.title = (re.sub(r"[\\/*?:\[\]]", " ", title)[:31]) or "Export"
+    ws.title = (re.sub(r"[\\/*?:\[\]]", " ", title)[:31]) or "Xuất dữ liệu"
 
     ws.append(columns)
     for cell in ws[1]:

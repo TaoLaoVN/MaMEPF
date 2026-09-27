@@ -68,7 +68,7 @@ export default function RowEditor({
                 <td className="px-1 py-1">
                   <button
                     onClick={() => onChange(rows.filter((_, idx) => idx !== i))}
-                    aria-label="Remove row"
+                    aria-label="Xóa dòng"
                     className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-surface-2 hover:text-danger"
                   >
                     <Trash2 size={16} />

@@ -1,6 +1,6 @@
-# OpenMEP Standards Reference
+# MaMEPF Standards Reference
 
-**Version 0.1.0 | Comprehensive table of all standards used in OpenMEP calculations**
+**Version 0.1.0 | Comprehensive table of all standards used in MaMEPF calculations**
 
 ---
 
@@ -9,8 +9,8 @@
 Each row identifies:
 - **Standard number** — the formal designation
 - **Full title** — official title of the document
-- **Edition / Year** — edition currently implemented in OpenMEP
-- **Region(s)** — which OpenMEP regions reference this standard
+- **Edition / Year** — edition currently implemented in MaMEPF
+- **Region(s)** — which MaMEPF regions reference this standard
 - **Used for** — which calculation module(s) use it and how
 
 ---
@@ -126,7 +126,7 @@ Each row identifies:
 
 ## Standard Availability Note
 
-The following standards are referenced in design but not yet implemented as calculation engines in OpenMEP v0.1.0:
+The following standards are referenced in design but not yet implemented as calculation engines in MaMEPF v0.1.0:
 
 - BS EN 62305 (Lightning Protection) — planned v0.2.0
 - IEC 62271 (High Voltage Switchgear) — planned v0.3.0

@@ -1,5 +1,5 @@
 """
-Shared pytest fixtures for OpenMEP backend tests.
+Shared pytest fixtures for MaMEPF backend tests.
 Uses both sync FastAPI TestClient and async httpx client for testing.
 """
 import pytest

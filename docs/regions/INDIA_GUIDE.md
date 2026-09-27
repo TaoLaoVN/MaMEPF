@@ -1,6 +1,6 @@
 # India Region Guide
 
-**OpenMEP v0.1.0 | India**
+**MaMEPF v0.1.0 | India**
 
 ---
 
@@ -152,7 +152,7 @@ CHECKED: [Name]                   AUTHORITY: [MSEDCL/BESCOM/TANGEDCO]
 
 ### BOQ Schema
 
-India BOQ follows **CPWD Schedule of Rates / DSR** (Directorate General of Works, Central Public Works Department). OpenMEP generates:
+India BOQ follows **CPWD Schedule of Rates / DSR** (Directorate General of Works, Central Public Works Department). MaMEPF generates:
 - CPWD DSR item number
 - Description
 - Unit, Quantity, Rate (INR), Amount (INR), Amount (USD)

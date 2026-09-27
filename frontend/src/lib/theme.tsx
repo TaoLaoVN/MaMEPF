@@ -9,7 +9,7 @@ interface ThemeCtx {
 }
 
 const Ctx = createContext<ThemeCtx | null>(null);
-const STORAGE_KEY = "openmep-theme";
+const STORAGE_KEY = "mamepf-theme";
 
 function initialTheme(): Theme {
   if (typeof window === "undefined") return "light";

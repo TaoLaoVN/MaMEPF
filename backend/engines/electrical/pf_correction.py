@@ -1,5 +1,5 @@
 """
-OpenMEP Power Factor Correction Engine
+MaMEPF Power Factor Correction Engine
 ========================================
 Calculates required capacitor bank size to improve power factor
 to a target value, per IEC 60831 / BS 7671 / IEEE 1036.
@@ -15,10 +15,11 @@ from backend.engines.adapters_factory import get_electrical_adapter
 
 # Regional PF penalty thresholds (below which utility charges penalty)
 REGIONAL_PF_THRESHOLDS = {
-    "gcc": {"min_pf": 0.90, "target_pf": 0.95, "tariff_note": "DEWA/ADDC/KAHRAMAA: min PF 0.90, penalty applies below"},
-    "europe": {"min_pf": 0.95, "target_pf": 0.98, "tariff_note": "UK/EU: min PF 0.95 for industrial tariffs"},
-    "india": {"min_pf": 0.90, "target_pf": 0.95, "tariff_note": "CEA: min PF 0.90; MSEDCL/BESCOM incentive above 0.95"},
-    "australia": {"min_pf": 0.90, "target_pf": 0.95, "tariff_note": "AS/NZS 3000: utilities require PF ≥ 0.90"},
+    "vietnam": {"min_pf": 0.9, "target_pf": 0.95, "tariff_note": "Việt Nam: ngưỡng PF 0,90 là giả thiết tính sơ bộ; xác nhận theo hợp đồng điện."},
+    "gcc": {"min_pf": 0.90, "target_pf": 0.95, "tariff_note": "DEWA/ADDC/KAHRAMAA: PF tối thiểu 0.90, phạt nếu thấp hơn"},
+    "europe": {"min_pf": 0.95, "target_pf": 0.98, "tariff_note": "UK/EU: PF tối thiểu 0.95 cho biểu giá công nghiệp"},
+    "india": {"min_pf": 0.90, "target_pf": 0.95, "tariff_note": "CEA: PF tối thiểu 0.90; MSEDCL/BESCOM có ưu đãi trên 0.95"},
+    "australia": {"min_pf": 0.90, "target_pf": 0.95, "tariff_note": "AS/NZS 3000: đơn vị điện lực yêu cầu PF ≥ 0.90"},
 }
 
 # Standard capacitor bank sizes (kVAr)
@@ -31,7 +32,7 @@ APFC_STEPS = [10, 12.5, 15, 20, 25, 30, 40, 50, 75, 100]
 
 @dataclass
 class PFCorrectionInput:
-    region: str = "gcc"
+    region: str = "vietnam"
     sub_region: str = ""
 
     # Load parameters
@@ -234,31 +235,31 @@ def calculate_pf_correction(inp: PFCorrectionInput) -> PFCorrectionResult:
 
 def _build_summary(inp: PFCorrectionInput, r: PFCorrectionResult) -> str:
     lines = [
-        "=== POWER FACTOR CORRECTION CALCULATION ===",
-        f"Standard: {r.standard}",
-        f"Active Power (P): {r.active_power_kw:.1f} kW",
-        f"Existing PF: {r.existing_pf:.3f} | Target PF: {r.target_pf:.3f}",
+        "=== TRANG TÍNH BÙ HỆ SỐ CÔNG SUẤT ===",
+        f"Tiêu chuẩn: {r.standard}",
+        f"Công suất tác dụng (P): {r.active_power_kw:.1f} kW",
+        f"PF hiện tại: {r.existing_pf:.3f} | PF mục tiêu: {r.target_pf:.3f}",
         "",
-        "--- EXISTING CONDITION ---",
-        f"Reactive Power (Q1): {r.existing_reactive_kvar:.1f} kVAr",
-        f"Apparent Power (S1): {r.existing_apparent_kva:.1f} kVA",
-        f"Current (I1): {r.existing_current_a:.1f} A",
+        "--- TÌNH TRẠNG HIỆN TẠI ---",
+        f"Công suất phản kháng (Q1): {r.existing_reactive_kvar:.1f} kVAr",
+        f"Công suất biểu kiến (S1): {r.existing_apparent_kva:.1f} kVA",
+        f"Dòng điện (I1): {r.existing_current_a:.1f} A",
         "",
-        "--- CORRECTION REQUIRED ---",
-        f"Required Q_c: {r.required_correction_kvar:.1f} kVAr  [P × (tan φ₁ − tan φ₂)]",
-        f"Standard Bank: {r.standard_bank_kvar:.1f} kVAr  (IEC 60831)",
-        f"APFC Panel: {r.apfc_steps} × {r.apfc_step_kvar:.0f} kVAr steps = {r.apfc_panel_kvar:.0f} kVAr total",
+        "--- BÙ CẦN THIẾT ---",
+        f"Q_c cần thiết: {r.required_correction_kvar:.1f} kVAr  [P × (tan φ₁ − tan φ₂)]",
+        f"Tủ tụ chuẩn: {r.standard_bank_kvar:.1f} kVAr  (IEC 60831)",
+        f"Tủ APFC: {r.apfc_steps} bậc × {r.apfc_step_kvar:.0f} kVAr = {r.apfc_panel_kvar:.0f} kVAr tổng",
         "",
-        "--- AFTER CORRECTION ---",
-        f"Corrected PF: {r.corrected_pf:.4f}",
-        f"Corrected S: {r.corrected_apparent_kva:.1f} kVA",
-        f"Corrected Current: {r.corrected_current_a:.1f} A",
-        f"Current Reduction: {r.current_reduction_a:.1f} A ({r.current_reduction_pct:.1f}%)",
+        "--- SAU KHI BÙ ---",
+        f"PF sau khi bù: {r.corrected_pf:.4f}",
+        f"S sau khi bù: {r.corrected_apparent_kva:.1f} kVA",
+        f"Dòng điện sau khi bù: {r.corrected_current_a:.1f} A",
+        f"Giảm dòng điện: {r.current_reduction_a:.1f} A ({r.current_reduction_pct:.1f}%)",
         "",
-        "--- UTILITY COMPLIANCE ---",
-        f"Min PF Required: {r.utility_min_pf:.2f}  |  Compliant: {'YES' if r.compliant else 'NO'}",
+        "--- TUÂN THỦ YÊU CẦU ĐƠN VỊ ĐIỆN LỰC ---",
+        f"PF tối thiểu yêu cầu: {r.utility_min_pf:.2f}  |  Tuân thủ: {'CÓ' if r.compliant else 'KHÔNG'}",
         f"{r.tariff_note}",
         "",
-        f"Loss Reduction: ~{r.loss_reduction_kw:.2f} kW  |  Annual Saving: ~{r.annual_saving_kwh:.0f} kWh",
+        f"Giảm tổn thất: ~{r.loss_reduction_kw:.2f} kW  |  Tiết kiệm hằng năm: ~{r.annual_saving_kwh:.0f} kWh",
     ]
     return "\n".join(lines)

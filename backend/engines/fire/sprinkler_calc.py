@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 @dataclass
 class SprinklerInput:
-    region: str = "gcc"
+    region: str = "vietnam"
     occupancy_hazard: str = "OH1"   # LH, OH1, OH2, EH1, EH2 (BS EN 12845) / Light/Ordinary/Extra (NFPA)
     area_protected_m2: float = 3000.0
     ceiling_height_m: float = 4.0
@@ -39,6 +39,7 @@ class SprinklerResult:
 
 SPRINKLER_STANDARDS = {
     "gcc": "BS EN 12845:2015 / NFPA 13 (2022 Ed.) / Civil Defence",
+    "vietnam": "Việt Nam — tham khảo BS EN 12845:2015 / BS 9251",
     "europe": "BS EN 12845:2015 / BS 9251",
     "india": "IS 15105:2002 / NBC 2016 Part 4 / TAC",
     "australia": "AS 2118.1:2017 / AS 2118.6",
@@ -110,19 +111,19 @@ def calculate_sprinkler(inp: SprinklerInput) -> SprinklerResult:
     # Summary
     lines = [
         "═══════════════════════════════════════════════════════════",
-        f"  FIRE SPRINKLER SYSTEM — {inp.occupancy_hazard} Hazard",
-        f"  Standard: {res.design_standard}",
+        f"  HỆ THỐNG SPRINKLER — Nguy hiểm cấp {inp.occupancy_hazard}",
+        f"  Tiêu chuẩn: {res.design_standard}",
         "───────────────────────────────────────────────────────────",
-        f"  Design Area: {design_area} m²  |  {n_sprinklers} sprinklers",
-        f"  Design Density: {design_density} mm/min",
-        f"  Design Flow: {Q_design_l_min:.1f} L/min",
-        f"  Hose Allowance: {inp.hose_allowance_l_min:.1f} L/min",
-        f"  TOTAL SYSTEM FLOW: {Q_total:.1f} L/min",
-        f"  Residual Pressure (remote): {p_residual:.2f} bar",
+        f"  Diện tích tính toán: {design_area} m²  |  {n_sprinklers} đầu phun",
+        f"  Cường độ phun thiết kế: {design_density} mm/min",
+        f"  Lưu lượng thiết kế: {Q_design_l_min:.1f} L/min",
+        f"  Dự phòng vòi chữa cháy: {inp.hose_allowance_l_min:.1f} L/min",
+        f"  TỔNG LƯU LƯỢNG HỆ THỐNG: {Q_total:.1f} L/min",
+        f"  Áp suất dư (xa nhất): {p_residual:.2f} bar",
         "───────────────────────────────────────────────────────────",
-        f"  Fire Pump: {Q_total:.0f} L/min @ {pump_head_m:.1f} m TDH",
-        f"  Pump Power: {pump_kw:.2f} kW (η = {efficiency:.0%})",
-        f"  Fire Tank: {res.tank_capacity_m3:.1f} m³ ({duration} min supply)",
+        f"  Máy bơm pccc: {Q_total:.0f} L/min @ {pump_head_m:.1f} m TDH",
+        f"  Công suất bơm: {pump_kw:.2f} kW (η = {efficiency:.0%})",
+        f"  Bồn chứa pccc: {res.tank_capacity_m3:.1f} m³ (cấp nước {duration} phút)",
         "═══════════════════════════════════════════════════════════",
     ]
     res.summary = "\n".join(lines)

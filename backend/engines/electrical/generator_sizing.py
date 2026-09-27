@@ -1,5 +1,5 @@
 """
-OpenMEP Generator Sizing Engine
+MaMEPF Generator Sizing Engine
 =================================
 Calculates standby / prime rated generator capacity from load schedule.
 Applies regional derating for altitude and temperature per ISO 8528.
@@ -40,24 +40,25 @@ TYPICAL_XD_PRIME_PRIME = 0.12  # 12% — used for fault calculation
 
 # Regional standards and notes
 REGIONAL_NOTES = {
+    "vietnam": {"standard": "Việt Nam — tham khảo ISO 8528 / IEC 60034", "note": "Hệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng.", "freq": 50, "pf_rated": 0.8, "oversizing_factor": 1.2},
     "gcc": {
         "standard": "ISO 8528 / BS 7671 / IEC 60034",
-        "note": "GCC: Derate for 50°C site ambient. Fuel: diesel, LFO. Min 110% rating for emergency.",
+        "note": "GCC: Giảm định mức cho nhiệt độ hiện trường 50°C. Nhiên liệu: diesel, LFO. Tối thiểu 110% định mức cho sự cố mất điện.",
         "freq": 50, "pf_rated": 0.8, "oversizing_factor": 1.25,
     },
     "europe": {
         "standard": "ISO 8528 / BS 7671 / EN 12601",
-        "note": "UK/EU: IEC 60034 ratings. Part M of Building Regs for fire compliance.",
+        "note": "UK/EU: Định mức theo IEC 60034. Phần M của Building Regs về yêu cầu phòng cháy.",
         "freq": 50, "pf_rated": 0.8, "oversizing_factor": 1.20,
     },
     "india": {
         "standard": "IS 4722 / IS 3043 / CPWD Spec 2019",
-        "note": "India: IS 4722 for alternators. CPWD recommends 1.25× load for standby sets.",
+        "note": "India: IS 4722 cho máy phát (alternator). CPWD khuyến nghị 1.25× tải cho tổ máy dự phòng.",
         "freq": 50, "pf_rated": 0.8, "oversizing_factor": 1.25,
     },
     "australia": {
         "standard": "ISO 8528 / AS 3010 / AS/NZS 4509",
-        "note": "Australia: AS 3010 generator wiring. NCC Section J energy requirements.",
+        "note": "Australia: Đi dây máy phát theo AS 3010. Yêu cầu năng lượng theo NCC Section J.",
         "freq": 50, "pf_rated": 0.8, "oversizing_factor": 1.20,
     },
 }
@@ -76,7 +77,7 @@ class GeneratorLoad:
 
 @dataclass
 class GeneratorSizingInput:
-    region: str = "gcc"
+    region: str = "vietnam"
     sub_region: str = ""
 
     loads: List[GeneratorLoad] = field(default_factory=list)
@@ -258,36 +259,36 @@ def calculate_generator_sizing(inp: GeneratorSizingInput) -> GeneratorSizingResu
 
 def _build_summary(inp: GeneratorSizingInput, r: GeneratorSizingResult) -> str:
     lines = [
-        f"=== GENERATOR SIZING CALCULATION ({r.supply_system.upper()}) ===",
-        f"Standard: {r.standard}",
-        f"Project: {inp.project_name}",
+        f"=== TRANG TÍNH CỠ MÁY PHÁT ĐIỆN ({r.supply_system.upper()}) ===",
+        f"Tiêu chuẩn: {r.standard}",
+        f"Dự án: {inp.project_name}",
         "",
-        "--- SITE CONDITIONS ---",
-        f"Site Altitude: {r.site_altitude_m:.0f} m ASL",
-        f"Site Ambient: {r.site_ambient_c:.0f}°C",
-        f"Altitude Derating: {r.altitude_derating_pct:.1f}%",
-        f"Temperature Derating: {r.temp_derating_pct:.1f}%",
-        f"Total Derating: {r.total_derating_pct:.1f}%",
+        "--- ĐIỀU KIỆN HIỆN TRƯỜNG ---",
+        f"Độ cao hiện trường: {r.site_altitude_m:.0f} m trên mực nước biển",
+        f"Nhiệt độ môi trường: {r.site_ambient_c:.0f}°C",
+        f"Giảm định mức theo độ cao: {r.altitude_derating_pct:.1f}%",
+        f"Giảm định mức theo nhiệt độ: {r.temp_derating_pct:.1f}%",
+        f"Tổng giảm định mức: {r.total_derating_pct:.1f}%",
         "",
-        "--- LOAD SUMMARY ---",
-        f"Total Demand (kW): {r.total_demand_kw:.1f} kW",
-        f"Total Demand (kVA): {r.total_demand_kva:.1f} kVA",
-        f"Weighted PF: {r.weighted_pf:.3f}",
-        f"Derated Running kVA: {r.derated_demand_kva:.1f} kVA",
+        "--- TỔNG HỢP TẢI ---",
+        f"Tổng tải thiết kế (kW): {r.total_demand_kw:.1f} kW",
+        f"Tổng tải thiết kế (kVA): {r.total_demand_kva:.1f} kVA",
+        f"Hệ số công suất có trọng số: {r.weighted_pf:.3f}",
+        f"kVA chạy sau giảm định mức: {r.derated_demand_kva:.1f} kVA",
         "",
-        "--- MOTOR STARTING ---",
-        f"Largest Motor: {r.largest_motor_kw:.1f} kW ({r.motor_start_method})",
-        f"Starting kVA: {r.largest_motor_start_kva:.1f} kVA",
-        f"Step Load Voltage Dip: {r.step_load_voltage_dip_pct:.1f}% ({'OK' if r.step_load_ok else 'EXCEEDS LIMIT'})",
+        "--- KHỞI ĐỘNG ĐỘNG CƠ ---",
+        f"Động cơ lớn nhất: {r.largest_motor_kw:.1f} kW ({r.motor_start_method})",
+        f"kVA khởi động: {r.largest_motor_start_kva:.1f} kVA",
+        f"Sụt áp khi đóng tải bậc: {r.step_load_voltage_dip_pct:.1f}% ({'ĐẠT' if r.step_load_ok else 'VƯỚT GIỚI HẠN'})",
         "",
-        "--- GENERATOR SELECTION ---",
-        f"Design kVA: {r.design_kva:.1f} kVA",
-        f"Selected Generator: {r.standard_kva:.0f} kVA / {r.standard_kw:.0f} kW @ 0.8 PF",
-        f"Subtransient Fault: {r.subtransient_fault_ka:.2f} kA",
+        "--- CHỌN MÁY PHÁT ---",
+        f"kVA thiết kế: {r.design_kva:.1f} kVA",
+        f"Máy phát được chọn: {r.standard_kva:.0f} kVA / {r.standard_kw:.0f} kW @ 0.8 PF",
+        f"Dòng sự cố tức thời: {r.subtransient_fault_ka:.2f} kA",
         "",
-        "--- FUEL ---",
-        f"Fuel Consumption @ 75%: {r.fuel_consumption_l_hr:.1f} L/hr",
-        f"24-Hour Tank Capacity: {r.tank_capacity_24h_l:.0f} L (incl. 10% reserve)",
+        "--- NHIÊN LIỆU ---",
+        f"Mức tiêu hao nhiên liệu @ 75%: {r.fuel_consumption_l_hr:.1f} L/hr",
+        f"Dung bình chứa 24 giờ: {r.tank_capacity_24h_l:.0f} L (gồm 10% dự trữ)",
         "",
         r.note,
     ]

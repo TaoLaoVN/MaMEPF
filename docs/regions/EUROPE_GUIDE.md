@@ -1,6 +1,6 @@
 # Europe / UK Region Guide
 
-**OpenMEP v0.1.0 | Europe / United Kingdom**
+**MaMEPF v0.1.0 | Europe / United Kingdom**
 
 ---
 
@@ -142,7 +142,7 @@ CHECKED: [Name]                   AUTHORITY: [DNO Reference]
 
 ### BOQ Schema
 
-UK/Europe BOQ follows **RICS NRM2** (New Rules of Measurement). OpenMEP generates:
+UK/Europe BOQ follows **RICS NRM2** (New Rules of Measurement). MaMEPF generates:
 - NRM2 work section reference (e.g., V — Mechanical, cooling and refrigeration plant)
 - Description, Unit, Quantity, Rate (£), Amount (£), Amount (USD)
 - Summary with preliminaries (12%), design & management (5%), contingency (10%)

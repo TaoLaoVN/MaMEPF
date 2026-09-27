@@ -1,0 +1,53 @@
+{
+  "version": "2026.09.27.1",
+  "standard": "TCVN 7447-5-54:2015",
+  "document_title": "Bố trí nối đất và dây bảo vệ",
+  "equivalent": "IEC 60364-5-54:2011",
+  "source_url": "https://nhathaudien.com.vn/wp-content/uploads/2024/08/TCVN7447-5-54-2015-IEC-60364-5-542011.pdf",
+  "document_sha256": "56c1fb230277b7235352a16ed94ebac04b891fd2ea9ea296b34d35e7b2c0ad16",
+  "checked_at": "2026-09-27",
+  "verification": "Đã đọc 543.1.1–543.1.3 (trang in 6–7 / PDF 6–7) và Phụ lục A (Bảng A.54.4, PDF 12). Bản lưu trữ của bên thứ ba; chưa thẩm tra độc lập toàn bộ thiết kế.",
+  "pe_size_rule": {
+    "reference": "Bảng 54.2 — tiết diện tối thiểu của dây bảo vệ khi không tính theo 543.1.2; dây bảo vệ cùng vật liệu với dây pha",
+    "pdf_page": 6,
+    "same_material": [
+      {"phase_max_mm2": 16, "rule": "equal"},
+      {"phase_min_mm2": 16, "phase_max_mm2": 35, "rule": "fixed", "value_mm2": 16},
+      {"phase_min_mm2": 35, "rule": "half"}
+    ],
+    "different_material": "S·k1/k2; 16·k1/k2; (S/2)·k1/k2 với k1 dây pha (TCVN 7447-4-43), k2 dây bảo vệ (Bảng A.54.2–A.54.6)"
+  },
+  "pe_k_values_same_insulation": {
+    "reference": "Bảng A.54.4 — dây bảo vệ là một lõi trong cáp, cùng cách điện với dây pha; tiết diện ≤ 300 mm²",
+    "pdf_page": 12,
+    "values": {
+      "PVC_CU": 115,
+      "PVC_AL": 76,
+      "XLPE_CU": 143,
+      "XLPE_AL": 94
+    },
+    "initial_final_temps": {
+      "PVC": {"initial_c": 70, "final_c": 160},
+      "XLPE": {"initial_c": 90, "final_c": 250}
+    }
+  },
+  "formula": {
+    "clause": "543.1.2",
+    "pdf_page": 7,
+    "expression": "S ≥ √(I²·t) / k",
+    "validity": "thời gian ngắt không quá 5 s; kết quả phi tiêu chuẩn phải dùng tiết diện tiêu chuẩn lớn hơn"
+  },
+  "separate_pe_minimum": {
+    "clause": "543.1.3",
+    "pdf_page": 7,
+    "protected_mechanically": {"copper_mm2": 2.5, "aluminium_mm2": 16},
+    "not_protected": {"copper_mm2": 4, "aluminium_mm2": 16}
+  },
+  "tt_pe_maximum": {
+    "clause": "543.1.1",
+    "pdf_page": 6,
+    "detail": "Trong hệ TT, khi các điện cực đất của nguồn và của phần dẫn để hở độc lập về điện, tiết diện dây bảo vệ không được vượt quá 25 mm² đồng hoặc 35 mm² nhôm.",
+    "copper_mm2": 25,
+    "aluminium_mm2": 35
+  }
+}

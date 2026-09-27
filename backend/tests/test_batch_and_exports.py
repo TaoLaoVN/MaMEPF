@@ -41,7 +41,7 @@ class TestBatchCableSchedule:
             assert c["selected_size_mm2"] > 0
             assert c["design_current_ib_a"] > 0
         # Table is export-ready
-        assert d["table"]["columns"][0] == "Ref"
+        assert d["table"]["columns"][0] == "Mã"
         assert len(d["table"]["rows"]) == 3
 
     def test_circuit_inherits_design_basis(self):
@@ -107,7 +107,7 @@ class TestExports:
         ws = wb.active
         # header + 3 circuits
         assert ws.max_row == 4
-        assert ws.cell(row=1, column=1).value == "Ref"
+        assert ws.cell(row=1, column=1).value == "Mã"
 
     def test_export_filename_sanitised(self):
         r = client.post("/api/exports/table.csv", json={

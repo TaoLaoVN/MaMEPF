@@ -1,0 +1,2522 @@
+[
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "PVC_CU",
+      "installation_method": "A1",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 150,
+        "tabulated_rating_a": 240,
+        "iz_a": 225.6,
+        "voltage_drop_v": 2.449385350432137,
+        "voltage_drop_pct": 1.1133569774691532,
+        "total_voltage_drop_pct": 1.1133569774691532,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.2, cột 2",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 45
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "PVC_CU",
+      "installation_method": "A1",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 73,
+        "iz_a": 68.61999999999999,
+        "voltage_drop_v": 3.3735062856514073,
+        "voltage_drop_pct": 0.8877648120135282,
+        "total_voltage_drop_pct": 0.8877648120135282,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.4, cột 2",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 47
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "XLPE_CU",
+      "installation_method": "A1",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 95,
+        "tabulated_rating_a": 241,
+        "iz_a": 231.35999999999999,
+        "voltage_drop_v": 3.670198747561323,
+        "voltage_drop_pct": 1.6682721579824196,
+        "total_voltage_drop_pct": 1.6682721579824196,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.3, cột 2",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 46
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "XLPE_CU",
+      "installation_method": "A1",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 16,
+        "tabulated_rating_a": 73,
+        "iz_a": 70.08,
+        "voltage_drop_v": 5.438473390914565,
+        "voltage_drop_pct": 1.4311772081354117,
+        "total_voltage_drop_pct": 1.4311772081354117,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.5, cột 2",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 48
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "PVC_CU",
+      "installation_method": "A2",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 150,
+        "tabulated_rating_a": 219,
+        "iz_a": 205.85999999999999,
+        "voltage_drop_v": 2.449385350432137,
+        "voltage_drop_pct": 1.1133569774691532,
+        "total_voltage_drop_pct": 1.1133569774691532,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.2, cột 3",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 45
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "PVC_CU",
+      "installation_method": "A2",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 68,
+        "iz_a": 63.919999999999995,
+        "voltage_drop_v": 3.3735062856514073,
+        "voltage_drop_pct": 0.8877648120135282,
+        "total_voltage_drop_pct": 0.8877648120135282,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.4, cột 3",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 47
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "XLPE_CU",
+      "installation_method": "A2",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 95,
+        "tabulated_rating_a": 220,
+        "iz_a": 211.2,
+        "voltage_drop_v": 3.670198747561323,
+        "voltage_drop_pct": 1.6682721579824196,
+        "total_voltage_drop_pct": 1.6682721579824196,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.3, cột 3",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 46
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "XLPE_CU",
+      "installation_method": "A2",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 16,
+        "tabulated_rating_a": 68,
+        "iz_a": 65.28,
+        "voltage_drop_v": 5.438473390914565,
+        "voltage_drop_pct": 1.4311772081354117,
+        "total_voltage_drop_pct": 1.4311772081354117,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.5, cột 3",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 48
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "PVC_CU",
+      "installation_method": "B1",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 95,
+        "tabulated_rating_a": 232,
+        "iz_a": 218.07999999999998,
+        "voltage_drop_v": 3.5151748241163476,
+        "voltage_drop_pct": 1.5978067382347034,
+        "total_voltage_drop_pct": 1.5978067382347034,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.2, cột 4",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 45
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "PVC_CU",
+      "installation_method": "B1",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 16,
+        "tabulated_rating_a": 68,
+        "iz_a": 63.919999999999995,
+        "voltage_drop_v": 5.172026022493513,
+        "voltage_drop_pct": 1.3610594796035558,
+        "total_voltage_drop_pct": 1.3610594796035558,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.4, cột 4",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 47
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "XLPE_CU",
+      "installation_method": "B1",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 70,
+        "tabulated_rating_a": 253,
+        "iz_a": 242.88,
+        "voltage_drop_v": 4.76367106471785,
+        "voltage_drop_pct": 2.1653050294172047,
+        "total_voltage_drop_pct": 2.1653050294172047,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.3, cột 4",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 46
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "XLPE_CU",
+      "installation_method": "B1",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 10,
+        "tabulated_rating_a": 66,
+        "iz_a": 63.36,
+        "voltage_drop_v": 8.595874706704038,
+        "voltage_drop_pct": 2.2620722912379043,
+        "total_voltage_drop_pct": 2.2620722912379043,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.5, cột 4",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 48
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "PVC_CU",
+      "installation_method": "B2",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 120,
+        "tabulated_rating_a": 232,
+        "iz_a": 218.07999999999998,
+        "voltage_drop_v": 2.9096126231594104,
+        "voltage_drop_pct": 1.3225511923451865,
+        "total_voltage_drop_pct": 1.3225511923451865,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.2, cột 5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 45
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "PVC_CU",
+      "installation_method": "B2",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 80,
+        "iz_a": 75.19999999999999,
+        "voltage_drop_v": 3.3735062856514073,
+        "voltage_drop_pct": 0.8877648120135282,
+        "total_voltage_drop_pct": 0.8877648120135282,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.4, cột 5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 47
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "XLPE_CU",
+      "installation_method": "B2",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 70,
+        "tabulated_rating_a": 221,
+        "iz_a": 212.16,
+        "voltage_drop_v": 4.76367106471785,
+        "voltage_drop_pct": 2.1653050294172047,
+        "total_voltage_drop_pct": 2.1653050294172047,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.3, cột 5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 46
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "XLPE_CU",
+      "installation_method": "B2",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 16,
+        "tabulated_rating_a": 80,
+        "iz_a": 76.8,
+        "voltage_drop_v": 5.438473390914565,
+        "voltage_drop_pct": 1.4311772081354117,
+        "total_voltage_drop_pct": 1.4311772081354117,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.5, cột 5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 48
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "PVC_CU",
+      "installation_method": "C",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 70,
+        "tabulated_rating_a": 213,
+        "iz_a": 200.22,
+        "voltage_drop_v": 4.553281454328241,
+        "voltage_drop_pct": 2.0696733883310188,
+        "total_voltage_drop_pct": 2.0696733883310188,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.2, cột 6",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 45
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "PVC_CU",
+      "installation_method": "C",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 16,
+        "tabulated_rating_a": 76,
+        "iz_a": 71.44,
+        "voltage_drop_v": 5.172026022493513,
+        "voltage_drop_pct": 1.3610594796035558,
+        "total_voltage_drop_pct": 1.3610594796035558,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.4, cột 6",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 47
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "XLPE_CU",
+      "installation_method": "C",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 50,
+        "tabulated_rating_a": 209,
+        "iz_a": 200.64,
+        "voltage_drop_v": 6.4257489867957736,
+        "voltage_drop_pct": 2.920794993998079,
+        "total_voltage_drop_pct": 2.920794993998079,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.3, cột 6",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 46
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "XLPE_CU",
+      "installation_method": "C",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 10,
+        "tabulated_rating_a": 71,
+        "iz_a": 68.16,
+        "voltage_drop_v": 8.595874706704038,
+        "voltage_drop_pct": 2.2620722912379043,
+        "total_voltage_drop_pct": 2.2620722912379043,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.5, cột 6",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 48
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.17 hàng 1",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 59
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "PVC_CU",
+      "installation_method": "D1",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 150,
+        "tabulated_rating_a": 261,
+        "iz_a": 219.23999999999998,
+        "voltage_drop_v": 2.449385350432137,
+        "voltage_drop_pct": 1.1133569774691532,
+        "total_voltage_drop_pct": 1.1133569774691532,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.84,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.2, cột 7",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 45
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.15 (nhiệt độ đất); B.52.16 (đất 2,5 K·m/W)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 58
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.19 A, cột ống sát nhau; mỗi mạch cáp nhiều lõi trong một ống riêng",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 61
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "PVC_CU",
+      "installation_method": "D1",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 82,
+        "iz_a": 68.88,
+        "voltage_drop_v": 3.3735062856514073,
+        "voltage_drop_pct": 0.8877648120135282,
+        "total_voltage_drop_pct": 0.8877648120135282,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.84,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.4, cột 7",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 47
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.15 (nhiệt độ đất); B.52.16 (đất 2,5 K·m/W)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 58
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.19 A, cột ống sát nhau; mỗi mạch cáp nhiều lõi trong một ống riêng",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 61
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "XLPE_CU",
+      "installation_method": "D1",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 95,
+        "tabulated_rating_a": 239,
+        "iz_a": 212.71,
+        "voltage_drop_v": 3.670198747561323,
+        "voltage_drop_pct": 1.6682721579824196,
+        "total_voltage_drop_pct": 1.6682721579824196,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.89,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.3, cột 7",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 46
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.15 (nhiệt độ đất); B.52.16 (đất 2,5 K·m/W)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 58
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.19 A, cột ống sát nhau; mỗi mạch cáp nhiều lõi trong một ống riêng",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 61
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "XLPE_CU",
+      "installation_method": "D1",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 16,
+        "tabulated_rating_a": 75,
+        "iz_a": 66.75,
+        "voltage_drop_v": 5.438473390914565,
+        "voltage_drop_pct": 1.4311772081354117,
+        "total_voltage_drop_pct": 1.4311772081354117,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.89,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.5, cột 7",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 48
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.15 (nhiệt độ đất); B.52.16 (đất 2,5 K·m/W)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 58
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.19 A, cột ống sát nhau; mỗi mạch cáp nhiều lõi trong một ống riêng",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 61
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "PVC_CU",
+      "installation_method": "D2",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 120,
+        "tabulated_rating_a": 261,
+        "iz_a": 219.23999999999998,
+        "voltage_drop_v": 2.9096126231594104,
+        "voltage_drop_pct": 1.3225511923451865,
+        "total_voltage_drop_pct": 1.3225511923451865,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.84,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.2, cột 8",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 45
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.15 (nhiệt độ đất); B.52.16 (đất 2,5 K·m/W)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 58
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.18, cột cáp sát nhau; độ sâu 0,7 m",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 60
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "PVC_CU",
+      "installation_method": "D2",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 92,
+        "iz_a": 77.28,
+        "voltage_drop_v": 3.3735062856514073,
+        "voltage_drop_pct": 0.8877648120135282,
+        "total_voltage_drop_pct": 0.8877648120135282,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.84,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.4, cột 8",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 47
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.15 (nhiệt độ đất); B.52.16 (đất 2,5 K·m/W)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 58
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.18, cột cáp sát nhau; độ sâu 0,7 m",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 60
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "XLPE_CU",
+      "installation_method": "D2",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 70,
+        "tabulated_rating_a": 225,
+        "iz_a": 200.25,
+        "voltage_drop_v": 4.76367106471785,
+        "voltage_drop_pct": 2.1653050294172047,
+        "total_voltage_drop_pct": 2.1653050294172047,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.89,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.3, cột 8",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 46
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.15 (nhiệt độ đất); B.52.16 (đất 2,5 K·m/W)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 58
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.18, cột cáp sát nhau; độ sâu 0,7 m",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 60
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "XLPE_CU",
+      "installation_method": "D2",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 16,
+        "tabulated_rating_a": 84,
+        "iz_a": 74.76,
+        "voltage_drop_v": 5.438473390914565,
+        "voltage_drop_pct": 1.4311772081354117,
+        "total_voltage_drop_pct": 1.4311772081354117,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.89,
+      "cg_factor": 1,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.5, cột 8",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 48
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.15 (nhiệt độ đất); B.52.16 (đất 2,5 K·m/W)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 58
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.18, cột cáp sát nhau; độ sâu 0,7 m",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 60
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "PVC_CU",
+      "installation_method": "E",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 70,
+        "tabulated_rating_a": 232,
+        "iz_a": 218.07999999999998,
+        "voltage_drop_v": 4.553281454328241,
+        "voltage_drop_pct": 2.0696733883310188,
+        "total_voltage_drop_pct": 2.0696733883310188,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.10, cột 2",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 53
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "PVC_CU",
+      "installation_method": "E",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 16,
+        "tabulated_rating_a": 80,
+        "iz_a": 75.19999999999999,
+        "voltage_drop_v": 5.172026022493513,
+        "voltage_drop_pct": 1.3610594796035558,
+        "total_voltage_drop_pct": 1.3610594796035558,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.10, cột 3",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 53
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "XLPE_CU",
+      "installation_method": "E",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 50,
+        "tabulated_rating_a": 225,
+        "iz_a": 216.0,
+        "voltage_drop_v": 6.4257489867957736,
+        "voltage_drop_pct": 2.920794993998079,
+        "total_voltage_drop_pct": 2.920794993998079,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.12, cột 2",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 55
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "XLPE_CU",
+      "installation_method": "E",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 10,
+        "tabulated_rating_a": 75,
+        "iz_a": 72.0,
+        "voltage_drop_v": 8.595874706704038,
+        "voltage_drop_pct": 2.2620722912379043,
+        "total_voltage_drop_pct": 2.2620722912379043,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.12, cột 3",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 55
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "PVC_CU",
+      "installation_method": "F_TREFOIL",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 110,
+        "iz_a": 103.39999999999999,
+        "voltage_drop_v": 3.3735062856514073,
+        "voltage_drop_pct": 0.8877648120135282,
+        "total_voltage_drop_pct": 0.8877648120135282,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.10, cột 5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 53
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "XLPE_CU",
+      "installation_method": "F_TREFOIL",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 135,
+        "iz_a": 129.6,
+        "voltage_drop_v": 3.5440326014408807,
+        "voltage_drop_pct": 0.9326401582739159,
+        "total_voltage_drop_pct": 0.9326401582739159,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.12, cột 5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 55
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "PVC_CU",
+      "installation_method": "F_FLAT",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 70,
+        "tabulated_rating_a": 251,
+        "iz_a": 235.94,
+        "voltage_drop_v": 4.553281454328241,
+        "voltage_drop_pct": 2.0696733883310188,
+        "total_voltage_drop_pct": 2.0696733883310188,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.10, cột 4",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 53
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "PVC_CU",
+      "installation_method": "F_FLAT",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 114,
+        "iz_a": 107.16,
+        "voltage_drop_v": 3.3735062856514073,
+        "voltage_drop_pct": 0.8877648120135282,
+        "total_voltage_drop_pct": 0.8877648120135282,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.10, cột 6",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 53
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 1,
+      "voltage_v": 220,
+      "cable_type": "XLPE_CU",
+      "installation_method": "F_FLAT",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 50,
+        "tabulated_rating_a": 242,
+        "iz_a": 232.32,
+        "voltage_drop_v": 6.4257489867957736,
+        "voltage_drop_pct": 2.920794993998079,
+        "total_voltage_drop_pct": 2.920794993998079,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.12, cột 4",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 55
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "XLPE_CU",
+      "installation_method": "F_FLAT",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 141,
+        "iz_a": 135.35999999999999,
+        "voltage_drop_v": 3.5440326014408807,
+        "voltage_drop_pct": 0.9326401582739159,
+        "total_voltage_drop_pct": 0.9326401582739159,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.12, cột 6",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 55
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "PVC_CU",
+      "installation_method": "G_HORIZONTAL",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 146,
+        "iz_a": 137.23999999999998,
+        "voltage_drop_v": 3.3735062856514073,
+        "voltage_drop_pct": 0.8877648120135282,
+        "total_voltage_drop_pct": 0.8877648120135282,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.10, cột 7",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 53
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "XLPE_CU",
+      "installation_method": "G_HORIZONTAL",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 182,
+        "iz_a": 174.72,
+        "voltage_drop_v": 3.5440326014408807,
+        "voltage_drop_pct": 0.9326401582739159,
+        "total_voltage_drop_pct": 0.9326401582739159,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.12, cột 7",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 55
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "PVC_CU",
+      "installation_method": "G_VERTICAL",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 130,
+        "iz_a": 122.19999999999999,
+        "voltage_drop_v": 3.3735062856514073,
+        "voltage_drop_pct": 0.8877648120135282,
+        "total_voltage_drop_pct": 0.8877648120135282,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.94,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.10, cột 8",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 53
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  },
+  {
+    "payload": {
+      "load_kw": 30,
+      "phases": 3,
+      "voltage_v": 380,
+      "cable_type": "XLPE_CU",
+      "installation_method": "G_VERTICAL",
+      "ambient_temp_c": 32,
+      "num_grouped_circuits": 1,
+      "cable_length_m": 45
+    },
+    "expected": {
+      "selected_cable": {
+        "size_mm2": 25,
+        "tabulated_rating_a": 161,
+        "iz_a": 154.56,
+        "voltage_drop_v": 3.5440326014408807,
+        "voltage_drop_pct": 0.9326401582739159,
+        "total_voltage_drop_pct": 0.9326401582739159,
+        "current_pass": true,
+        "i2_pass": null,
+        "voltage_drop_pass": true
+      },
+      "ca_factor": 0.96,
+      "cg_factor": 1.0,
+      "sources": [
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.12, cột 8",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 55
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.14 (nhiệt độ)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 57
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — B.52.1; một mạch độc lập",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 44
+        },
+        {
+          "title": "TCVN 7447-5-52:2010 — Phụ lục G (sụt áp)",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225049/TCVN-7447-5-52-2010.pdf",
+          "pdf_page": 79
+        },
+        {
+          "title": "TCVN 7447-4-43:2010 — 433.1, 434.5",
+          "url": "https://cdn.ahit.vn/tanbinhres/wp-content/uploads/2020/08/27225051/TCVN-7447-4-43-2010.pdf",
+          "pdf_page": 11
+        },
+        {
+          "title": "Schneider Electric EIG — giả thiết R/X cho sụt áp",
+          "url": "https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions",
+          "pdf_page": null
+        }
+      ],
+      "status": "preliminary"
+    }
+  }
+]

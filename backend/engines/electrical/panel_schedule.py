@@ -1,5 +1,5 @@
 """
-OpenMEP Panel Schedule Engine
+MaMEPF Panel Schedule Engine
 ================================
 Generates a complete distribution board / panelboard schedule
 including circuit breaker sizing, load balancing, and full
@@ -61,7 +61,7 @@ class CircuitResult:
 
 @dataclass
 class PanelScheduleInput:
-    region: str = "gcc"
+    region: str = "vietnam"
     sub_region: str = ""
 
     panel_name: str = "Distribution Board DB-01"
@@ -150,7 +150,7 @@ def calculate_panel_schedule(inp: PanelScheduleInput) -> PanelScheduleResult:
         )
 
         if cir.space_reserved or cir.load_kw <= 0:
-            cr.notes = "Space reserved"
+            cr.notes = "Dành trống"
             circuit_results.append(cr)
             continue
 
@@ -193,7 +193,7 @@ def calculate_panel_schedule(inp: PanelScheduleInput) -> PanelScheduleResult:
                     break
             selected_size = selected_size if selected_size is not None else standard_sizes[-1]
             cr.notes = (cr.notes + " " if cr.notes else "") + (
-                f"⚠️ Load current {ib:.0f}A exceeds largest tabulated cable; verify with parallel runs."
+                f"⚠️ Dòng tải {ib:.0f}A vượt cáp có định mức lớn nhất trong bảng; kiểm tra với chạy song song."
             )
 
         # Voltage drop check
@@ -279,24 +279,24 @@ def calculate_panel_schedule(inp: PanelScheduleInput) -> PanelScheduleResult:
 
 def _build_summary(inp: PanelScheduleInput, r: PanelScheduleResult) -> str:
     lines = [
-        f"=== DISTRIBUTION BOARD SCHEDULE: {r.panel_name} ===",
-        f"Standard: {r.standard}",
-        f"Project: {inp.project_name}  |  Engineer: {inp.engineer}  |  Ref: {inp.drawing_ref}",
+        f"=== BẢNG TẢI TỦ ĐIỆN PHÂN PHỐI: {r.panel_name} ===",
+        f"Tiêu chuẩn: {r.standard}",
+        f"Dự án: {inp.project_name}  |  Kỹ sư: {inp.engineer}  |  Số hiệu: {inp.drawing_ref}",
         "",
-        "--- INCOMER ---",
-        f"Fed From: {inp.fed_from}",
-        f"Total Demand: {r.total_demand_kw:.1f} kW / {r.total_demand_kva:.1f} kVA",
-        f"Overall PF: {r.overall_pf:.3f}",
-        f"Incomer Current: {r.incomer_current_a:.1f} A",
-        f"Incomer Protection: {r.incomer_protection_a:.0f} A",
+        "--- HỆ NHẬP ĐIỆN ---",
+        f"Nguồn cấp từ: {inp.fed_from}",
+        f"Tổng tải thiết kế: {r.total_demand_kw:.1f} kW / {r.total_demand_kva:.1f} kVA",
+        f"Hệ số công suất chung: {r.overall_pf:.3f}",
+        f"Dòng hệ nhập: {r.incomer_current_a:.1f} A",
+        f"Bảo vệ hệ nhập: {r.incomer_protection_a:.0f} A",
         "",
-        "--- PHASE BALANCING ---",
-        f"Phase A: {r.phase_a_kw:.1f} kW",
-        f"Phase B: {r.phase_b_kw:.1f} kW",
-        f"Phase C: {r.phase_c_kw:.1f} kW",
-        f"Imbalance: {r.phase_imbalance_pct:.1f}%  ({'OK' if r.phase_balanced else 'REBALANCE REQUIRED'})",
+        "--- CÂN BẰNG PHA ---",
+        f"Pha A: {r.phase_a_kw:.1f} kW",
+        f"Pha B: {r.phase_b_kw:.1f} kW",
+        f"Pha C: {r.phase_c_kw:.1f} kW",
+        f"Chênh lệch pha: {r.phase_imbalance_pct:.1f}%  ({'ĐẠT' if r.phase_balanced else 'CẦN TÁI CÂN BẰNG PHA'})",
         "",
-        f"Circuits: {r.num_circuits} active + {r.num_ways - r.num_circuits} spare = {r.num_ways} ways",
-        f"Compliance: {'PASS' if r.compliant else 'FAIL — check VD on flagged circuits'}",
+        f"Lộ dây: {r.num_circuits} hoạt động + {r.num_ways - r.num_circuits} dự phòng = {r.num_ways} lộ",
+        f"Tuân thủ: {'ĐẠT' if r.compliant else 'KHÔNG ĐẠT — kiểm tra sụt áp các lộ bị gắn cờ'}",
     ]
     return "\n".join(lines)

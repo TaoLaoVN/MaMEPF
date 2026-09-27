@@ -1,7 +1,7 @@
 """
 HVAC Cooling Load Calculation Engine
 Simplified Heat Balance Method — ASHRAE/CIBSE/ECBC/NCC aligned.
-Supports all 4 OpenMEP regions with appropriate design conditions.
+Supports all 4 MaMEPF regions with appropriate design conditions.
 """
 
 from dataclasses import dataclass
@@ -85,6 +85,7 @@ class CoolingLoadResult:
 # Solar heat gain table by orientation (W/m² through clear glass, peak summer)
 # GCC at peak solar: higher values; Europe/India/Australia adjusted
 SOLAR_GAIN_W_M2 = {
+    "vietnam": {"N": 80, "NE": 300, "E": 450, "SE": 400, "S": 250, "SW": 400, "W": 450, "NW": 300, "H": 750},
     "gcc":       {"N": 90,  "NE": 320, "E": 480, "SE": 420, "S": 200, "SW": 420, "W": 480, "NW": 320, "H": 800},
     "europe":    {"N": 60,  "NE": 200, "E": 350, "SE": 320, "S": 250, "SW": 320, "W": 350, "NW": 200, "H": 650},
     "india":     {"N": 80,  "NE": 300, "E": 450, "SE": 400, "S": 250, "SW": 400, "W": 450, "NW": 300, "H": 750},
@@ -92,6 +93,7 @@ SOLAR_GAIN_W_M2 = {
 }
 
 DESIGN_CONDITIONS = {
+    "vietnam": {"db": 35, "wb": 28, "indoor_db": 24, "indoor_rh": 50, "standard": "Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới"},
     "gcc":       {"db": 46, "wb": 28, "indoor_db": 24, "indoor_rh": 50, "standard": "ASHRAE 55 / CIBSE A / DEWA"},
     "europe":    {"db": 32, "wb": 23, "indoor_db": 24, "indoor_rh": 50, "standard": "EN 15251 / CIBSE Guide A"},
     "india":     {"db": 42, "wb": 28, "indoor_db": 24, "indoor_rh": 55, "standard": "NBC 2016 Part 8 / ASHRAE 55"},
@@ -101,7 +103,7 @@ DESIGN_CONDITIONS = {
 
 def calculate_cooling_load(
     zone: ZoneInput,
-    region: str = "gcc",
+    region: str = "vietnam",
     safety_factor: float = 1.10,
 ) -> CoolingLoadResult:
     """Calculate cooling load by simplified heat balance method."""
@@ -198,32 +200,32 @@ def calculate_cooling_load(
     # Summary
     lines = [
         "═══════════════════════════════════════════════════════════",
-        f"  COOLING LOAD CALCULATION — {zone.zone_name}",
-        f"  Standard: {cond['standard']}",
+        f"  TRANG TÍNH TẢI LẠNH — {zone.zone_name}",
+        f"  Tiêu chuẩn: {cond['standard']}",
         "───────────────────────────────────────────────────────────",
-        f"  Design Conditions: ODB {cond['db']}°C / OWB {cond['wb']}°C",
-        f"  Indoor: {cond['indoor_db']}°C / {cond['indoor_rh']}% RH",
-        f"  Floor Area: {zone.floor_area_m2}m²  |  Height: {zone.height_m}m",
+        f"  Điều kiện thiết kế: ODB {cond['db']}°C / OWB {cond['wb']}°C",
+        f"  Trong phòng: {cond['indoor_db']}°C / {cond['indoor_rh']}% RH",
+        f"  Diện tích sàn: {zone.floor_area_m2}m²  |  Chiều cao: {zone.height_m}m",
         "───────────────────────────────────────────────────────────",
-        "  LOAD BREAKDOWN:",
-        f"    Solar gain (glass):    {solar_w:>10,.0f} W",
-        f"    Conduction (glass):    {cond_glass_w:>10,.0f} W",
-        f"    Conduction (wall):     {cond_wall_w:>10,.0f} W",
-        f"    Conduction (roof):     {cond_roof_w:>10,.0f} W",
-        f"    Occupants (sensible):  {occ_sensible_w:>10,.0f} W",
-        f"    Lighting:              {lighting_w:>10,.0f} W",
-        f"    Equipment:             {equipment_w:>10,.0f} W",
-        f"    Ventilation:           {res.ventilation_load_w:>10,.0f} W",
-        f"    Safety factor ({safety_factor}):   applied",
+        "  PHÂN TÍCH TẢI:",
+        f"    Bức xạ mặt trời (kính):    {solar_w:>10,.0f} W",
+        f"    Dẫn nhiệt (kính):          {cond_glass_w:>10,.0f} W",
+        f"    Dẫn nhiệt (tường):         {cond_wall_w:>10,.0f} W",
+        f"    Dẫn nhiệt (mái):           {cond_roof_w:>10,.0f} W",
+        f"    Người (ẩn nhiệt):          {occ_sensible_w:>10,.0f} W",
+        f"    Chiếu sáng:                {lighting_w:>10,.0f} W",
+        f"    Thiết bị:                  {equipment_w:>10,.0f} W",
+        f"    Thông gió:                 {res.ventilation_load_w:>10,.0f} W",
+        f"    Hệ số an toàn ({safety_factor}):   đã áp dụng",
         "───────────────────────────────────────────────────────────",
-        f"  Total Sensible:  {res.total_sensible_w:>10,.0f} W",
-        f"  Total Latent:    {res.total_latent_w:>10,.0f} W",
-        f"  TOTAL COOLING:   {res.total_cooling_w:>10,.0f} W  =  {res.total_cooling_kw:.2f} kW  =  {res.total_cooling_tr:.2f} TR",
-        f"  Cooling Density: {res.cooling_w_per_m2:.1f} W/m²  ({res.cooling_tr_per_100m2:.2f} TR/100m²)",
+        f"  Tổng ẩn nhiệt:   {res.total_sensible_w:>10,.0f} W",
+        f"  Tổng hiển nhiệt: {res.total_latent_w:>10,.0f} W",
+        f"  TỔNG TẢI LẠNH:   {res.total_cooling_w:>10,.0f} W  =  {res.total_cooling_kw:.2f} kW  =  {res.total_cooling_tr:.2f} TR",
+        f"  Cường độ tải lạnh: {res.cooling_w_per_m2:.1f} W/m²  ({res.cooling_tr_per_100m2:.2f} TR/100m²)",
         "───────────────────────────────────────────────────────────",
-        f"  Supply Air Flow: {res.supply_airflow_l_s:.1f} L/s  ({res.room_air_changes_per_hour:.1f} ACH)",
-        f"  Fresh Air:       {res.fresh_air_l_s:.1f} L/s",
-        f"  Chiller Power:   {res.chiller_power_kw:.2f} kW  (COP = {zone.cop})",
+        f"  Lưu lượng khí cấp: {res.supply_airflow_l_s:.1f} L/s  ({res.room_air_changes_per_hour:.1f} lần đổi gió/giờ)",
+        f"  Gió tươi:          {res.fresh_air_l_s:.1f} L/s",
+        f"  Công suất máy lạnh: {res.chiller_power_kw:.2f} kW  (COP = {zone.cop})",
         "═══════════════════════════════════════════════════════════",
     ]
     res.summary = "\n".join(lines)
