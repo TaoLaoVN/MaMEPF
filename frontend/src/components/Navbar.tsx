@@ -33,6 +33,7 @@ export default function Navbar() {
       : MODULES.find((module) => module.path === loc.pathname)?.discipline ?? "Electrical";
 
   return (
+    <>
     <header className={`app-header sticky top-0 z-40 border-b border-border/70 bg-bg/80 backdrop-blur-xl ${OFFLINE ? "android-app-header" : ""}`}>
       <nav className={OFFLINE ? "container-page flex h-14 items-center justify-between gap-4 md:h-16" : "container-page flex h-16 items-center justify-between gap-4"}>
         <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
@@ -90,21 +91,21 @@ export default function Navbar() {
           </div>
         </div>
       )}
-
-      {OFFLINE && (
-        <nav className="android-bottom-nav md:hidden" aria-label="Điều hướng chính">
-          {ANDROID_TABS.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <Link key={tab.id} to={tab.to} aria-current={isActive ? "page" : undefined}>
-                <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
-                <span>{tab.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-      )}
     </header>
+    {OFFLINE && (
+      <nav className="android-bottom-nav md:hidden" aria-label="Điều hướng chính">
+        {ANDROID_TABS.map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <Link key={tab.id} to={tab.to} aria-current={isActive ? "page" : undefined}>
+              <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
+              <span>{tab.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+    )}
+    </>
   );
 }
