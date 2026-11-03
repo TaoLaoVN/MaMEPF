@@ -202,7 +202,7 @@ private fun friendly(message: String): String {
 }
 
 @Composable
-private fun Section(title: String, initiallyOpen: Boolean = false, content: @Composable () -> Unit) {
+internal fun Section(title: String, initiallyOpen: Boolean = false, content: @Composable () -> Unit) {
     var open by rememberSaveable(title) { mutableStateOf(initiallyOpen) }
     Card(
         shape = RoundedCornerShape(20.dp),
@@ -259,7 +259,7 @@ private fun Choice(label: String, options: List<Pair<String, String>>, state: Mu
 }
 
 @Composable
-private fun ErrorCard(message: String) {
+internal fun ErrorCard(message: String) {
     Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.14f))) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.Top) {
             Icon(Icons.Outlined.ErrorOutline, null, tint = MaterialTheme.colorScheme.error)
@@ -323,7 +323,7 @@ private fun ResultView(r: VietnamResult) {
 }
 
 @Composable
-private fun Metric(label: String, value: String) {
+internal fun Metric(label: String, value: String) {
     Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Text(label.uppercase(), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.SemiBold)

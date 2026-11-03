@@ -12,12 +12,16 @@ import kotlin.math.sqrt
 class CalcError(message: String) : Exception(message)
 
 /** TCVN tables read from the shared `backend/standards_data` JSON files. */
-class StandardsData(read: (String) -> String) {
+class StandardsData(private val read: (String) -> String) {
     val tcvn = JSONObject(read("vietnam/electrical/tcvn_7447.json"))
     val overcurrent = JSONObject(read("vietnam/electrical/tcvn_7447_4_43.json"))
     val shock = JSONObject(read("vietnam/electrical/tcvn_7447_4_41.json"))
     val pe = JSONObject(read("vietnam/electrical/tcvn_7447_5_54.json"))
     val registry = JSONObject(read("vietnam/registry.json"))
+    val gcc by lazy { JSONObject(read("gcc/electrical/bs7671_cable_tables.json")) }
+    val europe by lazy { JSONObject(read("europe/electrical/bs7671_18th_tables.json")) }
+    val india by lazy { JSONObject(read("india/electrical/is3961_cable_tables.json")) }
+    val australia by lazy { JSONObject(read("australia/electrical/as3008_cable_tables.json")) }
 }
 
 data class Candidate(

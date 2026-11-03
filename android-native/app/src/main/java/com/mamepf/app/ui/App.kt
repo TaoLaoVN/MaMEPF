@@ -59,11 +59,14 @@ import com.mamepf.app.data.Discipline
 import com.mamepf.app.data.RecentTools
 import com.mamepf.app.data.Tool
 import com.mamepf.app.data.Tools
+import com.mamepf.app.data.CalculatorRegistry
+import com.mamepf.app.engine.ElectricalEngine
 import com.mamepf.app.engine.StandardsData
 import com.mamepf.app.engine.VietnamEngine
 
 private const val HOME = "home"
 private const val LIST = "list/{discipline}"
+private const val CALC = "calc/{id}"
 private fun listRoute(d: Discipline) = "list/${d.name}"
 
 @Composable
@@ -71,9 +74,10 @@ fun MaMEPFApp() {
     val context = LocalContext.current
     val nav = rememberNavController()
     val recent = remember { RecentTools(context) }
-    val engine = remember {
-        VietnamEngine(StandardsData { path -> context.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() } })
-    }
+    val standards = remember { StandardsData { path -> context.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() } } }
+    val engine = remember { VietnamEngine(standards) }
+    val registry = remember { CalculatorRegistry(ElectricalEngine(standards)) }
+    val tools = remember { Tools.withRoutes(Tools.all.map { it.id }.filter(registry::has).toSet()) }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
     val showBar = route == HOME || route == LIST
@@ -83,12 +87,16 @@ fun MaMEPFApp() {
         bottomBar = { if (showBar) BottomTabs(nav, route, entry?.arguments?.getString("discipline")) },
     ) { padding ->
         NavHost(nav, startDestination = HOME, modifier = Modifier.padding(padding)) {
-            composable(HOME) { HomeScreen(recent) { openTool(nav, recent, it) } }
+            composable(HOME) { HomeScreen(tools, recent) { openTool(nav, recent, it) } }
             composable(LIST) { back ->
                 val discipline = Discipline.valueOf(back.arguments!!.getString("discipline")!!)
-                ToolListScreen(discipline) { openTool(nav, recent, it) }
+                ToolListScreen(tools, discipline) { openTool(nav, recent, it) }
             }
             composable(Tools.VIETNAM_ROUTE) { VietnamScreen(engine) { nav.popBackStack() } }
+            composable(CALC) { back ->
+                val spec = registry.find(back.arguments!!.getString("id")!!)
+                if (spec != null) CalculatorScreen(spec) { nav.popBackStack() }
+            }
         }
     }
 }
@@ -143,11 +151,11 @@ private fun Header() {
 }
 
 @Composable
-private fun HomeScreen(recent: RecentTools, onOpen: (Tool) -> Unit) {
-    val recentTools = recent.get().mapNotNull(Tools::byId).filter { it.route != null }
-    val featured = Tools.featuredIds.mapNotNull(Tools::byId).filter { it.route != null }
+private fun HomeScreen(tools: List<Tool>, recent: RecentTools, onOpen: (Tool) -> Unit) {
+    val recentTools = recent.get().mapNotNull { id -> tools.firstOrNull { it.id == id } }.filter { it.route != null }
+    val featured = Tools.featuredIds.mapNotNull { id -> tools.firstOrNull { it.id == id } }.filter { it.route != null }
     val shown = recentTools.ifEmpty { featured }
-    val vietnam = Tools.byId("vietnam-electrical")!!
+    val vietnam = tools.first { it.id == "vietnam-electrical" }
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
         item { Header() }
@@ -210,10 +218,10 @@ private fun HomeScreen(recent: RecentTools, onOpen: (Tool) -> Unit) {
 }
 
 @Composable
-private fun ToolListScreen(discipline: Discipline, onOpen: (Tool) -> Unit) {
+private fun ToolListScreen(tools: List<Tool>, discipline: Discipline, onOpen: (Tool) -> Unit) {
     var query by rememberSaveable(discipline) { mutableStateOf("") }
     val q = query.trim().lowercase()
-    val items = Tools.all.filter { it.discipline == discipline && (q.isEmpty() || "${it.nameVi} ${it.standard}".lowercase().contains(q)) }
+    val items = tools.filter { it.discipline == discipline && (q.isEmpty() || "${it.nameVi} ${it.standard}".lowercase().contains(q)) }
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
         item { Header() }

@@ -1,0 +1,4215 @@
+[
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "region": "vietnam",
+   "conductor_size_mm2": 16,
+   "design_current_a": 80,
+   "cable_length_m": 100,
+   "phases": 3,
+   "cable_type": "XLPE_CU",
+   "circuit_type": "power"
+  },
+  "expected": {
+   "status": "success",
+   "conductor_size_mm2": 16,
+   "cable_length_m": 100,
+   "design_current_a": 80,
+   "supply_voltage_v": 380,
+   "vd_mv_am": 2.8,
+   "vd_total_mv": 22400,
+   "vd_total_v": 22.4,
+   "vd_percent": 5.89,
+   "vd_limit_percent": 5,
+   "receiving_end_voltage_v": 357.6,
+   "compliant": false,
+   "recommended_size_mm2": 25,
+   "recommended_vd_pct": 3.68,
+   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu"
+  }
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "region": "vietnam",
+   "conductor_size_mm2": 4,
+   "design_current_a": 60,
+   "cable_length_m": 150,
+   "phases": 1,
+   "cable_type": "PVC_CU",
+   "circuit_type": "lighting"
+  },
+  "expected": {
+   "status": "success",
+   "conductor_size_mm2": 4,
+   "cable_length_m": 150,
+   "design_current_a": 60,
+   "supply_voltage_v": 220,
+   "vd_mv_am": 13.856,
+   "vd_total_mv": 124707.7,
+   "vd_total_v": 124.708,
+   "vd_percent": 56.69,
+   "vd_limit_percent": 3,
+   "receiving_end_voltage_v": 95.3,
+   "compliant": false,
+   "recommended_size_mm2": 95,
+   "recommended_vd_pct": 2.31,
+   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu"
+  }
+ },
+ {
+  "tool": "maximumDemand",
+  "payload": {
+   "region": "vietnam",
+   "supply_voltage_lv": 380,
+   "diversity_factor": 0.9,
+   "future_expansion_pct": 20,
+   "loads": [
+    {
+     "description": "Chiếu sáng",
+     "quantity": 1,
+     "unit_kw": 12,
+     "power_factor": 0.95,
+     "demand_factor": 0.9
+    },
+    {
+     "description": "Động lực",
+     "quantity": 3,
+     "unit_kw": 20,
+     "power_factor": 0.85,
+     "demand_factor": 0.7
+    },
+    {
+     "description": "HVAC",
+     "quantity": 2,
+     "unit_kw": 30,
+     "power_factor": 0.85,
+     "demand_factor": 0.85
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "total_connected_kw": 132,
+   "total_connected_kva": 155.29,
+   "total_demand_kw": 112.1,
+   "total_demand_kva": 130.13,
+   "overall_power_factor": 0.861,
+   "total_demand_current_a": 197.7,
+   "main_protection_a": 250,
+   "transformer_kva_min": 160,
+   "transformer_kva_recommended": 160,
+   "breakdown_by_type": {
+    "power": 103.8
+   },
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TÍNH NHU CẦU ĐIỆN TỐI ĐA\n  Khu vực: VIETNAM  |  Nguồn: 380V 3 pha\n───────────────────────────────────────────────────────────\n  Tổng tải kết nối: 132 kW\n  Hệ số đồng thời:      0.9\n  Dự phòng mở rộng:     20%\n  Nhu cầu thiết kế:     112.1 kW / 130.13 kVA\n  PF tổng thể:          0.861\n  Dòng nhu cầu tối đa: 197.7 A\n───────────────────────────────────────────────────────────\n  Phân bổ tải theo loại:\n    Power          : 103.80 kW\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ chính: 250 A\n  Cỡ máy biến áp tối thiểu:  160 kVA\n  Máy biến áp đề xuất: 160 kVA\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "shortCircuit",
+  "payload": {
+   "region": "vietnam",
+   "transformer_kva": 1000,
+   "transformer_impedance_pct": 5.5,
+   "lv_voltage": 380,
+   "cable_size_mm2": 150,
+   "cable_length_m": 100,
+   "cable_type": "XLPE_CU"
+  },
+  "expected": {
+   "status": "success",
+   "transformer_kva": 1000,
+   "isc_tx_3ph_ka": 27.62,
+   "isc_tx_1ph_ka": 24.03,
+   "isc_end_3ph_ka": 14.51,
+   "isc_end_1ph_ka": 8.15,
+   "ief_min_ka": 5.567,
+   "max_fault_duration_s": 0.476,
+   "min_cpc_adiabatic_mm2": 64.2,
+   "summary": "═══════════════════════════════════════════════════════════\n  PHÂN TÍCH NGẮN MẠCH  (Phương pháp trở kháng IEC 60909)\n───────────────────────────────────────────────────────────\n  Máy biến áp: 1000 kVA, Z = 5.5%\n  Điện áp hạ áp:  380 V\n  Cáp: 150mm² × 100m  (ρ = 0.0193 Ω·mm²/m)\n───────────────────────────────────────────────────────────\n  TẠI CỔNG HẠ ÁP:\n    Isc (3 pha): 27.62 kA\n    Isc (1 pha): 24.03 kA\n  TẠI CUỐI CÁP:\n    Isc (3 pha): 14.51 kA\n    Isc (1 pha): 8.15 kA\n    Dòng sự cố tiếp đất tối thiểu: 5.567 kA\n───────────────────────────────────────────────────────────\n  Kiểm tra nhiệt CPC: Thời gian ngắn mạch tối đa = 0.476 s\n  CPC nhỏ nhất (đẳng nhiệt, t=0.4s): 64.2 mm²\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "shortCircuit",
+  "payload": {
+   "region": "vietnam",
+   "transformer_kva": 630,
+   "lv_voltage": 400,
+   "cable_size_mm2": 35,
+   "cable_length_m": 60,
+   "upstream_fault_level_ka": 20
+  },
+  "expected": {
+   "status": "success",
+   "transformer_kva": 630,
+   "isc_tx_3ph_ka": 9.05,
+   "isc_tx_1ph_ka": 7.87,
+   "isc_end_3ph_ka": 5.53,
+   "isc_end_1ph_ka": 3.26,
+   "ief_min_ka": 2.253,
+   "max_fault_duration_s": 0.171,
+   "min_cpc_adiabatic_mm2": 24.4,
+   "summary": "═══════════════════════════════════════════════════════════\n  PHÂN TÍCH NGẮN MẠCH  (Phương pháp trở kháng IEC 60909)\n───────────────────────────────────────────────────────────\n  Máy biến áp: 630 kVA, Z = 5.5%\n  Điện áp hạ áp:  400 V\n  Cáp: 35mm² × 60m  (ρ = 0.0193 Ω·mm²/m)\n───────────────────────────────────────────────────────────\n  TẠI CỔNG HẠ ÁP:\n    Isc (3 pha): 9.05 kA\n    Isc (1 pha): 7.87 kA\n  TẠI CUỐI CÁP:\n    Isc (3 pha): 5.53 kA\n    Isc (1 pha): 3.26 kA\n    Dòng sự cố tiếp đất tối thiểu: 2.253 kA\n───────────────────────────────────────────────────────────\n  Kiểm tra nhiệt CPC: Thời gian ngắn mạch tối đa = 0.171 s\n  CPC nhỏ nhất (đẳng nhiệt, t=0.4s): 24.4 mm²\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "vietnam",
+   "room_type": "office",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 9,
+   "lpd_compliant": false,
+   "standard_reference": "Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 9 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "vietnam",
+   "room_type": "corridor",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.7,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 6,
+   "lpd_compliant": false,
+   "standard_reference": "Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.7  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 6 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "vietnam",
+   "room_type": "warehouse",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 7,
+   "lpd_compliant": false,
+   "standard_reference": "Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 7 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 7 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 7 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "vietnam",
+   "room_type": "retail",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 10,
+   "lpd_compliant": true,
+   "standard_reference": "Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+   "recommendations": [],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ✅ (giới hạn 10 W/m²)\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "vietnam",
+   "room_type": "classroom",
+   "length_m": 7.3,
+   "width_m": 6.1,
+   "height_m": 3.2,
+   "luminaire_lumens": 3200,
+   "luminaire_watts": 36,
+   "ceiling_reflectance": 0.8,
+   "wall_reflectance": 0.6,
+   "floor_reflectance": 0.3
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 44.53,
+   "room_index_k": 1.41,
+   "uf_coefficient": 0.57,
+   "llf": 0.804,
+   "target_lux_em": 300,
+   "num_luminaires": 12,
+   "luminaires_per_row": 3,
+   "num_rows": 4,
+   "achieved_lux": 395,
+   "uniformity_achieved": 0.63,
+   "total_watts": 432,
+   "lux_per_watt": 0.92,
+   "lpd_w_per_m2": 9.7,
+   "lpd_limit_w_per_m2": 9,
+   "lpd_compliant": false,
+   "standard_reference": "Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+   "recommendations": [
+    "LPD 9.70 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide\n───────────────────────────────────────────────────────────\n  Phòng: 7.3m × 6.1m × 3.2m H\n  Diện tích: 44.5 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  1.41\n  Hệ số sử dụng (UF): 0.57\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.8 / ρw=0.6 / ρf=0.3\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (36W / 3200 lm)\n  Độ rọi mục tiêu (Em): 300 lux\n  Số lượng đèn: 12  (4 hàng × 3 đèn/hàng)\n  Độ rọi đạt được: 395 lux  ✅\n  Độ đồng đều (U0): 0.63  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 432.0 W\n  Hiệu suất phát sáng (hệ thống): 0.9 lux/W\n  LPD: 9.70 W/m²  ❌ (giới hạn 9 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 9.70 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "pfCorrection",
+  "payload": {
+   "region": "vietnam",
+   "active_power_kw": 500,
+   "existing_pf": 0.8,
+   "target_pf": 0.95,
+   "phases": 3
+  },
+  "expected": {
+   "status": "success",
+   "region": "vietnam",
+   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "active_power_kw": 500,
+   "existing_pf": 0.8,
+   "target_pf": 0.95,
+   "supply_voltage_v": 380,
+   "existing_reactive_kvar": 375,
+   "existing_apparent_kva": 625,
+   "existing_current_a": 949.59,
+   "required_correction_kvar": 210.66,
+   "standard_bank_kvar": 250,
+   "capacitor_current_a": 379.84,
+   "corrected_pf": 0.9701,
+   "corrected_apparent_kva": 515.39,
+   "corrected_current_a": 783.05,
+   "current_reduction_a": 166.54,
+   "current_reduction_pct": 17.5,
+   "apfc_steps": 25,
+   "apfc_step_kvar": 10,
+   "apfc_panel_kvar": 250,
+   "utility_min_pf": 0.9,
+   "compliant": true,
+   "tariff_note": "Việt Nam: ngưỡng PF 0,90 là giả thiết tính sơ bộ; xác nhận theo hợp đồng điện.",
+   "loss_reduction_kw": 1.1,
+   "annual_saving_kwh": 6577,
+   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\nCông suất tác dụng (P): 500.0 kW\nPF hiện tại: 0.800 | PF mục tiêu: 0.950\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 375.0 kVAr\nCông suất biểu kiến (S1): 625.0 kVA\nDòng điện (I1): 949.6 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 210.7 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 250.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 25 × 10 kVAr mỗi bậc = tổng 250 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 0.9701\nS sau bù: 515.4 kVA\nDòng sau bù: 783.0 A\nMức giảm dòng: 166.5 A (17.5%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nViệt Nam: ngưỡng PF 0,90 là giả thiết tính sơ bộ; xác nhận theo hợp đồng điện.\n\nGiảm tổn thất: ~1.10 kW  |  Tiết kiệm hàng năm: ~6577 kWh"
+  }
+ },
+ {
+  "tool": "pfCorrection",
+  "payload": {
+   "region": "vietnam",
+   "active_power_kw": 37,
+   "existing_pf": 0.72,
+   "target_pf": 0.98,
+   "phases": 1,
+   "apply_harmonic_derating": true
+  },
+  "expected": {
+   "status": "success",
+   "region": "vietnam",
+   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "active_power_kw": 37,
+   "existing_pf": 0.72,
+   "target_pf": 0.98,
+   "supply_voltage_v": 220,
+   "existing_reactive_kvar": 35.66,
+   "existing_apparent_kva": 51.39,
+   "existing_current_a": 233.59,
+   "required_correction_kvar": 28.15,
+   "standard_bank_kvar": 40,
+   "capacitor_current_a": 181.82,
+   "corrected_pf": 1,
+   "corrected_apparent_kva": 37,
+   "corrected_current_a": 168.18,
+   "current_reduction_a": 65.4,
+   "current_reduction_pct": 28,
+   "apfc_steps": 4,
+   "apfc_step_kvar": 10,
+   "apfc_panel_kvar": 40,
+   "utility_min_pf": 0.9,
+   "compliant": true,
+   "tariff_note": "Việt Nam: ngưỡng PF 0,90 là giả thiết tính sơ bộ; xác nhận theo hợp đồng điện.",
+   "loss_reduction_kw": 0.14,
+   "annual_saving_kwh": 863,
+   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\nCông suất tác dụng (P): 37.0 kW\nPF hiện tại: 0.720 | PF mục tiêu: 0.980\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 35.7 kVAr\nCông suất biểu kiến (S1): 51.4 kVA\nDòng điện (I1): 233.6 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 28.2 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 40.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 4 × 10 kVAr mỗi bậc = tổng 40 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 1.0000\nS sau bù: 37.0 kVA\nDòng sau bù: 168.2 A\nMức giảm dòng: 65.4 A (28.0%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nViệt Nam: ngưỡng PF 0,90 là giả thiết tính sơ bộ; xác nhận theo hợp đồng điện.\n\nGiảm tổn thất: ~0.14 kW  |  Tiết kiệm hàng năm: ~863 kWh"
+  }
+ },
+ {
+  "tool": "generatorSizing",
+  "payload": {
+   "region": "vietnam",
+   "site_altitude_m": 1500,
+   "ambient_temp_c": 45,
+   "rated_pf": 0.8,
+   "future_expansion_pct": 20,
+   "loads": [
+    {
+     "description": "Động lực chung",
+     "kw": 120,
+     "power_factor": 0.85,
+     "load_type": "general",
+     "starting_method": "VFD"
+    },
+    {
+     "description": "Chiller",
+     "kw": 90,
+     "power_factor": 0.85,
+     "load_type": "motor",
+     "starting_method": "STAR_DELTA"
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "vietnam",
+   "standard": "Việt Nam — tham khảo ISO 8528 / IEC 60034",
+   "supply_system": "standby",
+   "total_demand_kw": 210,
+   "total_demand_kva": 247.06,
+   "weighted_pf": 0.85,
+   "site_altitude_m": 1500,
+   "site_ambient_c": 45,
+   "altitude_derating_pct": 5,
+   "temp_derating_pct": 4,
+   "total_derating_pct": 9,
+   "derated_demand_kva": 288.46,
+   "required_kva_running": 288.46,
+   "required_kva_starting": 405.88,
+   "design_kva": 487.06,
+   "standard_kva": 500,
+   "standard_kw": 400,
+   "largest_motor_kw": 90,
+   "largest_motor_start_kva": 264.71,
+   "motor_start_method": "STAR_DELTA",
+   "step_load_voltage_dip_pct": 6.4,
+   "step_load_ok": true,
+   "fuel_consumption_l_hr": 63,
+   "tank_capacity_24h_l": 1663,
+   "subtransient_fault_ka": 6.01,
+   "note": "Hệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng.",
+   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: Việt Nam — tham khảo ISO 8528 / IEC 60034\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 1500 m so với mực nước biển\nNhiệt độ hiện trường: 45°C\nGiảm định mức theo độ cao: 5.0%\nGiảm định mức theo nhiệt độ: 4.0%\nTổng giảm định mức: 9.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 210.0 kW\nTổng nhu cầu (kVA): 247.1 kVA\nPF bình quân: 0.850\nkVA chạy sau giảm định mức: 288.5 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 90.0 kW (STAR_DELTA)\nkVA khởi động: 264.7 kVA\nDọt áp khi mang tải bậc thang: 6.4% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 487.1 kVA\nMáy phát được chọn: 500 kVA / 400 kW @ PF 0.8\nDòng ngắn mạch quá độ: 6.01 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 63.0 L/h\nDung tích bình nhiên liệu 24 giờ: 1663 L (gồm dự trữ 10%)\n\nHệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng."
+  }
+ },
+ {
+  "tool": "generatorSizing",
+  "payload": {
+   "region": "vietnam",
+   "loads": [
+    {
+     "description": "Bơm",
+     "kw": 30,
+     "power_factor": 0.8,
+     "load_type": "motor",
+     "starting_method": "DOL"
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "vietnam",
+   "standard": "Việt Nam — tham khảo ISO 8528 / IEC 60034",
+   "supply_system": "standby",
+   "total_demand_kw": 30,
+   "total_demand_kva": 37.5,
+   "weighted_pf": 0.8,
+   "site_altitude_m": 0,
+   "site_ambient_c": 30,
+   "altitude_derating_pct": 0,
+   "temp_derating_pct": 1,
+   "total_derating_pct": 1,
+   "derated_demand_kva": 37.88,
+   "required_kva_running": 37.88,
+   "required_kva_starting": 213.97,
+   "design_kva": 256.76,
+   "standard_kva": 275,
+   "standard_kw": 220,
+   "largest_motor_kw": 30,
+   "largest_motor_start_kva": 211.76,
+   "motor_start_method": "DOL",
+   "step_load_voltage_dip_pct": 9.2,
+   "step_load_ok": true,
+   "fuel_consumption_l_hr": 34.65,
+   "tank_capacity_24h_l": 915,
+   "subtransient_fault_ka": 3.31,
+   "note": "Hệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng.",
+   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: Việt Nam — tham khảo ISO 8528 / IEC 60034\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 0 m so với mực nước biển\nNhiệt độ hiện trường: 30°C\nGiảm định mức theo độ cao: 0.0%\nGiảm định mức theo nhiệt độ: 1.0%\nTổng giảm định mức: 1.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 30.0 kW\nTổng nhu cầu (kVA): 37.5 kVA\nPF bình quân: 0.800\nkVA chạy sau giảm định mức: 37.9 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 30.0 kW (DOL)\nkVA khởi động: 211.8 kVA\nDọt áp khi mang tải bậc thang: 9.2% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 256.8 kVA\nMáy phát được chọn: 275 kVA / 220 kW @ PF 0.8\nDòng ngắn mạch quá độ: 3.31 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 34.6 L/h\nDung tích bình nhiên liệu 24 giờ: 915 L (gồm dự trữ 10%)\n\nHệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "vietnam",
+   "required_autonomy_min": 15,
+   "battery_technology": "VRLA_AGM",
+   "battery_voltage_dc": 240,
+   "redundancy": "N",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "vietnam",
+   "standard": "Việt Nam — tham khảo IEC 62040-1 / IEC 62040-3",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 1,
+   "redundancy": "N",
+   "loading_pct": 70,
+   "battery_technology": "Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 103,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 120,
+   "battery_room_note": "120 × bình 2V mắc nối tiếp (chuỗi 240V)",
+   "charger_current_a": 10.25,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 10,
+   "compliant": true,
+   "note": "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: Việt Nam — tham khảo IEC 62040-1 / IEC 62040-3\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nThời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "vietnam",
+   "required_autonomy_min": 15,
+   "battery_technology": "VRLA_GEL",
+   "battery_voltage_dc": 240,
+   "redundancy": "N",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "vietnam",
+   "standard": "Việt Nam — tham khảo IEC 62040-1 / IEC 62040-3",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 1,
+   "redundancy": "N",
+   "loading_pct": 70,
+   "battery_technology": "Chì - axit điều tiết van — Gel",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 103,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 120,
+   "battery_room_note": "120 × bình 2V mắc nối tiếp (chuỗi 240V)",
+   "charger_current_a": 10.25,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 10,
+   "compliant": true,
+   "note": "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: Việt Nam — tham khảo IEC 62040-1 / IEC 62040-3\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — Gel\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nThời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "vietnam",
+   "required_autonomy_min": 15,
+   "battery_technology": "LI_ION",
+   "battery_voltage_dc": 240,
+   "redundancy": "N+1",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "vietnam",
+   "standard": "Việt Nam — tham khảo IEC 62040-1 / IEC 62040-3",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 2,
+   "redundancy": "N+1",
+   "loading_pct": 35,
+   "battery_technology": "Lithium Ion — LFP hoặc NMC",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 91,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 0,
+   "battery_room_note": "Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi",
+   "charger_current_a": 9.11,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 10,
+   "compliant": true,
+   "note": "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: Việt Nam — tham khảo IEC 62040-1 / IEC 62040-3\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N+1\nĐã chọn: 2 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 35.0%\n\n--- ẮC QUY ---\nCông nghệ: Lithium Ion — LFP hoặc NMC\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 91 Ah\nCấu hình chuỗi: Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 9.1 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nThời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải."
+  }
+ },
+ {
+  "tool": "panelSchedule",
+  "payload": {
+   "region": "vietnam",
+   "panel_name": "DB-01",
+   "supply_voltage_lv": 380,
+   "incoming_cable_size_mm2": 150,
+   "circuits": [
+    {
+     "circuit_no": "1",
+     "description": "Chiếu sáng L1",
+     "load_kw": 3,
+     "phases": 1,
+     "cable_length_m": 25,
+     "cable_type": "XLPE_CU",
+     "installation_method": "C"
+    },
+    {
+     "circuit_no": "2",
+     "description": "Ổ cắm L1",
+     "load_kw": 5,
+     "phases": 1,
+     "cable_length_m": 30,
+     "cable_type": "XLPE_CU",
+     "installation_method": "C"
+    },
+    {
+     "circuit_no": "3",
+     "description": "AHU",
+     "load_kw": 15,
+     "phases": 3,
+     "cable_length_m": 40,
+     "cable_type": "XLPE_CU",
+     "installation_method": "C"
+    },
+    {
+     "circuit_no": "4",
+     "description": "Dự phòng",
+     "load_kw": 0,
+     "phases": 1,
+     "space_reserved": true
+    },
+    {
+     "circuit_no": "5",
+     "description": "Bơm xa",
+     "load_kw": 22,
+     "phases": 3,
+     "cable_length_m": 400
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "vietnam",
+   "standard": "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+   "panel_name": "DB-01",
+   "panel_reference": "DB-01",
+   "num_circuits": 4,
+   "num_ways": 5,
+   "total_connected_kw": 45,
+   "total_demand_kw": 45,
+   "total_demand_kva": 52.94,
+   "overall_pf": 0.85,
+   "incomer_current_a": 80.44,
+   "incomer_protection_a": 100,
+   "phase_a_kw": 15.33,
+   "phase_b_kw": 17.33,
+   "phase_c_kw": 12.33,
+   "phase_imbalance_pct": 17.8,
+   "phase_balanced": false,
+   "spare_pct": 20,
+   "compliant": true,
+   "circuits": [
+    {
+     "circuit_no": "1",
+     "description": "Chiếu sáng L1",
+     "load_kw": 3,
+     "demand_kw": 3,
+     "demand_kva": 3.529,
+     "current_a": 16.09,
+     "protection_a": 20,
+     "cable_size_mm2": 2.5,
+     "vd_percent": 3.81,
+     "phases": 1,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "2",
+     "description": "Ổ cắm L1",
+     "load_kw": 5,
+     "demand_kw": 5,
+     "demand_kva": 5.882,
+     "current_a": 26.81,
+     "protection_a": 32,
+     "cable_size_mm2": 4,
+     "vd_percent": 4.66,
+     "phases": 1,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "3",
+     "description": "AHU",
+     "load_kw": 15,
+     "demand_kw": 15,
+     "demand_kva": 17.647,
+     "current_a": 26.81,
+     "protection_a": 32,
+     "cable_size_mm2": 4,
+     "vd_percent": 3.1,
+     "phases": 3,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "4",
+     "description": "Dự phòng",
+     "load_kw": 0,
+     "demand_kw": 0,
+     "demand_kva": 0,
+     "current_a": 0,
+     "protection_a": 0,
+     "cable_size_mm2": 0,
+     "vd_percent": 0,
+     "phases": 1,
+     "space_reserved": true,
+     "compliant": true,
+     "notes": "Dành trống"
+    },
+    {
+     "circuit_no": "5",
+     "description": "Bơm xa",
+     "load_kw": 22,
+     "demand_kw": 22,
+     "demand_kva": 25.882,
+     "current_a": 39.32,
+     "protection_a": 40,
+     "cable_size_mm2": 50,
+     "vd_percent": 3.85,
+     "phases": 3,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    }
+   ],
+   "summary": "=== BẢNG LỊCH TỦ PHÂN ĐIỆN: DB-01 ===\nTiêu chuẩn: Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN\nDự án:   |  Kỹ sư:   |  Số hiệu: \n\n--- ĐƯỜNG CẤP NGUỒN ---\nCấp từ: MLVDB\nTổng nhu cầu: 45.0 kW / 52.9 kVA\nPF tổng thể: 0.850\nDòng đường cấp nguồn: 80.4 A\nBảo vệ đường cấp nguồn: 100 A\n\n--- CÂN BẰNG PHA ---\nPha A: 15.3 kW\nPha B: 17.3 kW\nPha C: 12.3 kW\nMất cân bằng: 17.8%  (CẦN TÁI CÂN BẰNG PHA)\n\nMạch: 4 đang hoạt động + 1 dự phòng = 5 ngáng\nTuân thủ: ĐẠT"
+  }
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "region": "gcc",
+   "conductor_size_mm2": 16,
+   "design_current_a": 80,
+   "cable_length_m": 100,
+   "phases": 3,
+   "cable_type": "XLPE_CU",
+   "circuit_type": "power"
+  },
+  "expected": {
+   "status": "success",
+   "conductor_size_mm2": 16,
+   "cable_length_m": 100,
+   "design_current_a": 80,
+   "supply_voltage_v": 400,
+   "vd_mv_am": 2.8,
+   "vd_total_mv": 22400,
+   "vd_total_v": 22.4,
+   "vd_percent": 5.6,
+   "vd_limit_percent": 5,
+   "receiving_end_voltage_v": 377.6,
+   "compliant": false,
+   "recommended_size_mm2": 25,
+   "recommended_vd_pct": 3.5,
+   "standard": "BS 7671:2018+A2:2022 Table 4D5A (XLPE) / 4D2A (PVC)"
+  }
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "region": "gcc",
+   "conductor_size_mm2": 4,
+   "design_current_a": 60,
+   "cable_length_m": 150,
+   "phases": 1,
+   "cable_type": "PVC_CU",
+   "circuit_type": "lighting"
+  },
+  "expected": {
+   "status": "success",
+   "conductor_size_mm2": 4,
+   "cable_length_m": 150,
+   "design_current_a": 60,
+   "supply_voltage_v": 230,
+   "vd_mv_am": 13.856,
+   "vd_total_mv": 124707.7,
+   "vd_total_v": 124.708,
+   "vd_percent": 54.22,
+   "vd_limit_percent": 3,
+   "receiving_end_voltage_v": 105.3,
+   "compliant": false,
+   "recommended_size_mm2": 95,
+   "recommended_vd_pct": 2.21,
+   "standard": "BS 7671:2018+A2:2022 Table 4D5A (XLPE) / 4D2A (PVC)"
+  }
+ },
+ {
+  "tool": "maximumDemand",
+  "payload": {
+   "region": "gcc",
+   "supply_voltage_lv": 380,
+   "diversity_factor": 0.9,
+   "future_expansion_pct": 20,
+   "loads": [
+    {
+     "description": "Chiếu sáng",
+     "quantity": 1,
+     "unit_kw": 12,
+     "power_factor": 0.95,
+     "demand_factor": 0.9
+    },
+    {
+     "description": "Động lực",
+     "quantity": 3,
+     "unit_kw": 20,
+     "power_factor": 0.85,
+     "demand_factor": 0.7
+    },
+    {
+     "description": "HVAC",
+     "quantity": 2,
+     "unit_kw": 30,
+     "power_factor": 0.85,
+     "demand_factor": 0.85
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "total_connected_kw": 132,
+   "total_connected_kva": 155.29,
+   "total_demand_kw": 112.1,
+   "total_demand_kva": 130.13,
+   "overall_power_factor": 0.861,
+   "total_demand_current_a": 197.7,
+   "main_protection_a": 250,
+   "transformer_kva_min": 160,
+   "transformer_kva_recommended": 160,
+   "breakdown_by_type": {
+    "power": 103.8
+   },
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TÍNH NHU CẦU ĐIỆN TỐI ĐA\n  Khu vực: GCC  |  Nguồn: 380V 3 pha\n───────────────────────────────────────────────────────────\n  Tổng tải kết nối: 132 kW\n  Hệ số đồng thời:      0.9\n  Dự phòng mở rộng:     20%\n  Nhu cầu thiết kế:     112.1 kW / 130.13 kVA\n  PF tổng thể:          0.861\n  Dòng nhu cầu tối đa: 197.7 A\n───────────────────────────────────────────────────────────\n  Phân bổ tải theo loại:\n    Power          : 103.80 kW\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ chính: 250 A\n  Cỡ máy biến áp tối thiểu:  160 kVA\n  Máy biến áp đề xuất: 160 kVA\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "shortCircuit",
+  "payload": {
+   "region": "gcc",
+   "transformer_kva": 1000,
+   "transformer_impedance_pct": 5.5,
+   "lv_voltage": 380,
+   "cable_size_mm2": 150,
+   "cable_length_m": 100,
+   "cable_type": "XLPE_CU"
+  },
+  "expected": {
+   "status": "success",
+   "transformer_kva": 1000,
+   "isc_tx_3ph_ka": 27.62,
+   "isc_tx_1ph_ka": 24.03,
+   "isc_end_3ph_ka": 14.51,
+   "isc_end_1ph_ka": 8.15,
+   "ief_min_ka": 5.567,
+   "max_fault_duration_s": 0.476,
+   "min_cpc_adiabatic_mm2": 64.2,
+   "summary": "═══════════════════════════════════════════════════════════\n  PHÂN TÍCH NGẮN MẠCH  (Phương pháp trở kháng IEC 60909)\n───────────────────────────────────────────────────────────\n  Máy biến áp: 1000 kVA, Z = 5.5%\n  Điện áp hạ áp:  380 V\n  Cáp: 150mm² × 100m  (ρ = 0.0193 Ω·mm²/m)\n───────────────────────────────────────────────────────────\n  TẠI CỔNG HẠ ÁP:\n    Isc (3 pha): 27.62 kA\n    Isc (1 pha): 24.03 kA\n  TẠI CUỐI CÁP:\n    Isc (3 pha): 14.51 kA\n    Isc (1 pha): 8.15 kA\n    Dòng sự cố tiếp đất tối thiểu: 5.567 kA\n───────────────────────────────────────────────────────────\n  Kiểm tra nhiệt CPC: Thời gian ngắn mạch tối đa = 0.476 s\n  CPC nhỏ nhất (đẳng nhiệt, t=0.4s): 64.2 mm²\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "shortCircuit",
+  "payload": {
+   "region": "gcc",
+   "transformer_kva": 630,
+   "lv_voltage": 400,
+   "cable_size_mm2": 35,
+   "cable_length_m": 60,
+   "upstream_fault_level_ka": 20
+  },
+  "expected": {
+   "status": "success",
+   "transformer_kva": 630,
+   "isc_tx_3ph_ka": 9.05,
+   "isc_tx_1ph_ka": 7.87,
+   "isc_end_3ph_ka": 5.53,
+   "isc_end_1ph_ka": 3.26,
+   "ief_min_ka": 2.253,
+   "max_fault_duration_s": 0.171,
+   "min_cpc_adiabatic_mm2": 24.4,
+   "summary": "═══════════════════════════════════════════════════════════\n  PHÂN TÍCH NGẮN MẠCH  (Phương pháp trở kháng IEC 60909)\n───────────────────────────────────────────────────────────\n  Máy biến áp: 630 kVA, Z = 5.5%\n  Điện áp hạ áp:  400 V\n  Cáp: 35mm² × 60m  (ρ = 0.0193 Ω·mm²/m)\n───────────────────────────────────────────────────────────\n  TẠI CỔNG HẠ ÁP:\n    Isc (3 pha): 9.05 kA\n    Isc (1 pha): 7.87 kA\n  TẠI CUỐI CÁP:\n    Isc (3 pha): 5.53 kA\n    Isc (1 pha): 3.26 kA\n    Dòng sự cố tiếp đất tối thiểu: 2.253 kA\n───────────────────────────────────────────────────────────\n  Kiểm tra nhiệt CPC: Thời gian ngắn mạch tối đa = 0.171 s\n  CPC nhỏ nhất (đẳng nhiệt, t=0.4s): 24.4 mm²\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "gcc",
+   "room_type": "office",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 10.7,
+   "lpd_compliant": true,
+   "standard_reference": "EN 12464-1:2021 / DEWA Circular / CIBSE LG Series",
+   "recommendations": [],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: EN 12464-1:2021 / DEWA Circular / CIBSE LG Series\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ✅ (giới hạn 10.7 W/m²)\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "gcc",
+   "room_type": "corridor",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.7,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 7.6,
+   "lpd_compliant": false,
+   "standard_reference": "EN 12464-1:2021 / DEWA Circular / CIBSE LG Series",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 7.6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: EN 12464-1:2021 / DEWA Circular / CIBSE LG Series\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.7  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 7.6 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 7.6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "gcc",
+   "room_type": "warehouse",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 8,
+   "lpd_compliant": false,
+   "standard_reference": "EN 12464-1:2021 / DEWA Circular / CIBSE LG Series",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 8 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: EN 12464-1:2021 / DEWA Circular / CIBSE LG Series\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 8 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 8 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "gcc",
+   "room_type": "retail",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 11,
+   "lpd_compliant": true,
+   "standard_reference": "EN 12464-1:2021 / DEWA Circular / CIBSE LG Series",
+   "recommendations": [],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: EN 12464-1:2021 / DEWA Circular / CIBSE LG Series\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ✅ (giới hạn 11 W/m²)\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "gcc",
+   "room_type": "classroom",
+   "length_m": 7.3,
+   "width_m": 6.1,
+   "height_m": 3.2,
+   "luminaire_lumens": 3200,
+   "luminaire_watts": 36,
+   "ceiling_reflectance": 0.8,
+   "wall_reflectance": 0.6,
+   "floor_reflectance": 0.3
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 44.53,
+   "room_index_k": 1.41,
+   "uf_coefficient": 0.57,
+   "llf": 0.804,
+   "target_lux_em": 300,
+   "num_luminaires": 12,
+   "luminaires_per_row": 3,
+   "num_rows": 4,
+   "achieved_lux": 395,
+   "uniformity_achieved": 0.63,
+   "total_watts": 432,
+   "lux_per_watt": 0.92,
+   "lpd_w_per_m2": 9.7,
+   "lpd_limit_w_per_m2": 10.7,
+   "lpd_compliant": true,
+   "standard_reference": "EN 12464-1:2021 / DEWA Circular / CIBSE LG Series",
+   "recommendations": [],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: EN 12464-1:2021 / DEWA Circular / CIBSE LG Series\n───────────────────────────────────────────────────────────\n  Phòng: 7.3m × 6.1m × 3.2m H\n  Diện tích: 44.5 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  1.41\n  Hệ số sử dụng (UF): 0.57\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.8 / ρw=0.6 / ρf=0.3\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (36W / 3200 lm)\n  Độ rọi mục tiêu (Em): 300 lux\n  Số lượng đèn: 12  (4 hàng × 3 đèn/hàng)\n  Độ rọi đạt được: 395 lux  ✅\n  Độ đồng đều (U0): 0.63  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 432.0 W\n  Hiệu suất phát sáng (hệ thống): 0.9 lux/W\n  LPD: 9.70 W/m²  ✅ (giới hạn 10.7 W/m²)\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "pfCorrection",
+  "payload": {
+   "region": "gcc",
+   "active_power_kw": 500,
+   "existing_pf": 0.8,
+   "target_pf": 0.95,
+   "phases": 3
+  },
+  "expected": {
+   "status": "success",
+   "region": "gcc",
+   "standard": "BS 7671:2018+A2:2022 Table 4D5A (XLPE) / 4D2A (PVC)",
+   "active_power_kw": 500,
+   "existing_pf": 0.8,
+   "target_pf": 0.95,
+   "supply_voltage_v": 400,
+   "existing_reactive_kvar": 375,
+   "existing_apparent_kva": 625,
+   "existing_current_a": 902.11,
+   "required_correction_kvar": 210.66,
+   "standard_bank_kvar": 250,
+   "capacitor_current_a": 360.84,
+   "corrected_pf": 0.9701,
+   "corrected_apparent_kva": 515.39,
+   "corrected_current_a": 743.9,
+   "current_reduction_a": 158.21,
+   "current_reduction_pct": 17.5,
+   "apfc_steps": 25,
+   "apfc_step_kvar": 10,
+   "apfc_panel_kvar": 250,
+   "utility_min_pf": 0.9,
+   "compliant": true,
+   "tariff_note": "DEWA/ADDC/KAHRAMAA: PF tối thiểu 0.90, bị phạt nếu thấp hơn",
+   "loss_reduction_kw": 1.1,
+   "annual_saving_kwh": 6577,
+   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: BS 7671:2018+A2:2022 Table 4D5A (XLPE) / 4D2A (PVC)\nCông suất tác dụng (P): 500.0 kW\nPF hiện tại: 0.800 | PF mục tiêu: 0.950\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 375.0 kVAr\nCông suất biểu kiến (S1): 625.0 kVA\nDòng điện (I1): 902.1 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 210.7 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 250.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 25 × 10 kVAr mỗi bậc = tổng 250 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 0.9701\nS sau bù: 515.4 kVA\nDòng sau bù: 743.9 A\nMức giảm dòng: 158.2 A (17.5%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nDEWA/ADDC/KAHRAMAA: PF tối thiểu 0.90, bị phạt nếu thấp hơn\n\nGiảm tổn thất: ~1.10 kW  |  Tiết kiệm hàng năm: ~6577 kWh"
+  }
+ },
+ {
+  "tool": "pfCorrection",
+  "payload": {
+   "region": "gcc",
+   "active_power_kw": 37,
+   "existing_pf": 0.72,
+   "target_pf": 0.98,
+   "phases": 1,
+   "apply_harmonic_derating": true
+  },
+  "expected": {
+   "status": "success",
+   "region": "gcc",
+   "standard": "BS 7671:2018+A2:2022 Table 4D5A (XLPE) / 4D2A (PVC)",
+   "active_power_kw": 37,
+   "existing_pf": 0.72,
+   "target_pf": 0.98,
+   "supply_voltage_v": 230,
+   "existing_reactive_kvar": 35.66,
+   "existing_apparent_kva": 51.39,
+   "existing_current_a": 223.43,
+   "required_correction_kvar": 28.15,
+   "standard_bank_kvar": 40,
+   "capacitor_current_a": 173.91,
+   "corrected_pf": 1,
+   "corrected_apparent_kva": 37,
+   "corrected_current_a": 160.87,
+   "current_reduction_a": 62.56,
+   "current_reduction_pct": 28,
+   "apfc_steps": 4,
+   "apfc_step_kvar": 10,
+   "apfc_panel_kvar": 40,
+   "utility_min_pf": 0.9,
+   "compliant": true,
+   "tariff_note": "DEWA/ADDC/KAHRAMAA: PF tối thiểu 0.90, bị phạt nếu thấp hơn",
+   "loss_reduction_kw": 0.14,
+   "annual_saving_kwh": 863,
+   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: BS 7671:2018+A2:2022 Table 4D5A (XLPE) / 4D2A (PVC)\nCông suất tác dụng (P): 37.0 kW\nPF hiện tại: 0.720 | PF mục tiêu: 0.980\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 35.7 kVAr\nCông suất biểu kiến (S1): 51.4 kVA\nDòng điện (I1): 223.4 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 28.2 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 40.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 4 × 10 kVAr mỗi bậc = tổng 40 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 1.0000\nS sau bù: 37.0 kVA\nDòng sau bù: 160.9 A\nMức giảm dòng: 62.6 A (28.0%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nDEWA/ADDC/KAHRAMAA: PF tối thiểu 0.90, bị phạt nếu thấp hơn\n\nGiảm tổn thất: ~0.14 kW  |  Tiết kiệm hàng năm: ~863 kWh"
+  }
+ },
+ {
+  "tool": "generatorSizing",
+  "payload": {
+   "region": "gcc",
+   "site_altitude_m": 1500,
+   "ambient_temp_c": 45,
+   "rated_pf": 0.8,
+   "future_expansion_pct": 20,
+   "loads": [
+    {
+     "description": "Động lực chung",
+     "kw": 120,
+     "power_factor": 0.85,
+     "load_type": "general",
+     "starting_method": "VFD"
+    },
+    {
+     "description": "Chiller",
+     "kw": 90,
+     "power_factor": 0.85,
+     "load_type": "motor",
+     "starting_method": "STAR_DELTA"
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "gcc",
+   "standard": "ISO 8528 / BS 7671 / IEC 60034",
+   "supply_system": "standby",
+   "total_demand_kw": 210,
+   "total_demand_kva": 247.06,
+   "weighted_pf": 0.85,
+   "site_altitude_m": 1500,
+   "site_ambient_c": 45,
+   "altitude_derating_pct": 5,
+   "temp_derating_pct": 4,
+   "total_derating_pct": 9,
+   "derated_demand_kva": 288.46,
+   "required_kva_running": 288.46,
+   "required_kva_starting": 405.88,
+   "design_kva": 507.35,
+   "standard_kva": 600,
+   "standard_kw": 480,
+   "largest_motor_kw": 90,
+   "largest_motor_start_kva": 264.71,
+   "motor_start_method": "STAR_DELTA",
+   "step_load_voltage_dip_pct": 5.3,
+   "step_load_ok": true,
+   "fuel_consumption_l_hr": 75.6,
+   "tank_capacity_24h_l": 1996,
+   "subtransient_fault_ka": 7.22,
+   "note": "GCC: Giảm định mức cho nhiệt độ môi trường hiện trường 50°C. Nhiên liệu: diesel, LFO. Định mức tối thiểu 110% cho chế độ sự cố.",
+   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: ISO 8528 / BS 7671 / IEC 60034\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 1500 m so với mực nước biển\nNhiệt độ hiện trường: 45°C\nGiảm định mức theo độ cao: 5.0%\nGiảm định mức theo nhiệt độ: 4.0%\nTổng giảm định mức: 9.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 210.0 kW\nTổng nhu cầu (kVA): 247.1 kVA\nPF bình quân: 0.850\nkVA chạy sau giảm định mức: 288.5 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 90.0 kW (STAR_DELTA)\nkVA khởi động: 264.7 kVA\nDọt áp khi mang tải bậc thang: 5.3% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 507.4 kVA\nMáy phát được chọn: 600 kVA / 480 kW @ PF 0.8\nDòng ngắn mạch quá độ: 7.22 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 75.6 L/h\nDung tích bình nhiên liệu 24 giờ: 1996 L (gồm dự trữ 10%)\n\nGCC: Giảm định mức cho nhiệt độ môi trường hiện trường 50°C. Nhiên liệu: diesel, LFO. Định mức tối thiểu 110% cho chế độ sự cố."
+  }
+ },
+ {
+  "tool": "generatorSizing",
+  "payload": {
+   "region": "gcc",
+   "loads": [
+    {
+     "description": "Bơm",
+     "kw": 30,
+     "power_factor": 0.8,
+     "load_type": "motor",
+     "starting_method": "DOL"
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "gcc",
+   "standard": "ISO 8528 / BS 7671 / IEC 60034",
+   "supply_system": "standby",
+   "total_demand_kw": 30,
+   "total_demand_kva": 37.5,
+   "weighted_pf": 0.8,
+   "site_altitude_m": 0,
+   "site_ambient_c": 50,
+   "altitude_derating_pct": 0,
+   "temp_derating_pct": 5,
+   "total_derating_pct": 5,
+   "derated_demand_kva": 39.47,
+   "required_kva_running": 39.47,
+   "required_kva_starting": 213.97,
+   "design_kva": 267.46,
+   "standard_kva": 275,
+   "standard_kw": 220,
+   "largest_motor_kw": 30,
+   "largest_motor_start_kva": 211.76,
+   "motor_start_method": "DOL",
+   "step_load_voltage_dip_pct": 9.2,
+   "step_load_ok": true,
+   "fuel_consumption_l_hr": 34.65,
+   "tank_capacity_24h_l": 915,
+   "subtransient_fault_ka": 3.31,
+   "note": "GCC: Giảm định mức cho nhiệt độ môi trường hiện trường 50°C. Nhiên liệu: diesel, LFO. Định mức tối thiểu 110% cho chế độ sự cố.",
+   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: ISO 8528 / BS 7671 / IEC 60034\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 0 m so với mực nước biển\nNhiệt độ hiện trường: 50°C\nGiảm định mức theo độ cao: 0.0%\nGiảm định mức theo nhiệt độ: 5.0%\nTổng giảm định mức: 5.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 30.0 kW\nTổng nhu cầu (kVA): 37.5 kVA\nPF bình quân: 0.800\nkVA chạy sau giảm định mức: 39.5 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 30.0 kW (DOL)\nkVA khởi động: 211.8 kVA\nDọt áp khi mang tải bậc thang: 9.2% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 267.5 kVA\nMáy phát được chọn: 275 kVA / 220 kW @ PF 0.8\nDòng ngắn mạch quá độ: 3.31 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 34.6 L/h\nDung tích bình nhiên liệu 24 giờ: 915 L (gồm dự trữ 10%)\n\nGCC: Giảm định mức cho nhiệt độ môi trường hiện trường 50°C. Nhiên liệu: diesel, LFO. Định mức tối thiểu 110% cho chế độ sự cố."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "gcc",
+   "required_autonomy_min": 15,
+   "battery_technology": "VRLA_AGM",
+   "battery_voltage_dc": 240,
+   "redundancy": "N",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "gcc",
+   "standard": "IEC 62040-1 / IEC 62040-3 / BS 6290",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 1,
+   "redundancy": "N",
+   "loading_pct": 70,
+   "battery_technology": "Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 103,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 120,
+   "battery_room_note": "120 × bình 2V mắc nối tiếp (chuỗi 240V)",
+   "charger_current_a": 10.25,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 10,
+   "compliant": true,
+   "note": "GCC: Trung tâm dữ liệu thường yêu cầu dự phòng N+1. DEWA: 50Hz. Thông gió phòng ắc quy theo BS 6290.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: IEC 62040-1 / IEC 62040-3 / BS 6290\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nGCC: Trung tâm dữ liệu thường yêu cầu dự phòng N+1. DEWA: 50Hz. Thông gió phòng ắc quy theo BS 6290."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "gcc",
+   "required_autonomy_min": 15,
+   "battery_technology": "VRLA_GEL",
+   "battery_voltage_dc": 240,
+   "redundancy": "N",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "gcc",
+   "standard": "IEC 62040-1 / IEC 62040-3 / BS 6290",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 1,
+   "redundancy": "N",
+   "loading_pct": 70,
+   "battery_technology": "Chì - axit điều tiết van — Gel",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 103,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 120,
+   "battery_room_note": "120 × bình 2V mắc nối tiếp (chuỗi 240V)",
+   "charger_current_a": 10.25,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 10,
+   "compliant": true,
+   "note": "GCC: Trung tâm dữ liệu thường yêu cầu dự phòng N+1. DEWA: 50Hz. Thông gió phòng ắc quy theo BS 6290.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: IEC 62040-1 / IEC 62040-3 / BS 6290\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — Gel\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nGCC: Trung tâm dữ liệu thường yêu cầu dự phòng N+1. DEWA: 50Hz. Thông gió phòng ắc quy theo BS 6290."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "gcc",
+   "required_autonomy_min": 15,
+   "battery_technology": "LI_ION",
+   "battery_voltage_dc": 240,
+   "redundancy": "N+1",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "gcc",
+   "standard": "IEC 62040-1 / IEC 62040-3 / BS 6290",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 2,
+   "redundancy": "N+1",
+   "loading_pct": 35,
+   "battery_technology": "Lithium Ion — LFP hoặc NMC",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 91,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 0,
+   "battery_room_note": "Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi",
+   "charger_current_a": 9.11,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 10,
+   "compliant": true,
+   "note": "GCC: Trung tâm dữ liệu thường yêu cầu dự phòng N+1. DEWA: 50Hz. Thông gió phòng ắc quy theo BS 6290.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: IEC 62040-1 / IEC 62040-3 / BS 6290\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N+1\nĐã chọn: 2 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 35.0%\n\n--- ẮC QUY ---\nCông nghệ: Lithium Ion — LFP hoặc NMC\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 91 Ah\nCấu hình chuỗi: Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 9.1 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nGCC: Trung tâm dữ liệu thường yêu cầu dự phòng N+1. DEWA: 50Hz. Thông gió phòng ắc quy theo BS 6290."
+  }
+ },
+ {
+  "tool": "panelSchedule",
+  "payload": {
+   "region": "gcc",
+   "panel_name": "DB-01",
+   "supply_voltage_lv": 380,
+   "incoming_cable_size_mm2": 150,
+   "circuits": [
+    {
+     "circuit_no": "1",
+     "description": "Chiếu sáng L1",
+     "load_kw": 3,
+     "phases": 1,
+     "cable_length_m": 25,
+     "cable_type": "XLPE_CU",
+     "installation_method": "C"
+    },
+    {
+     "circuit_no": "2",
+     "description": "Ổ cắm L1",
+     "load_kw": 5,
+     "phases": 1,
+     "cable_length_m": 30,
+     "cable_type": "XLPE_CU",
+     "installation_method": "C"
+    },
+    {
+     "circuit_no": "3",
+     "description": "AHU",
+     "load_kw": 15,
+     "phases": 3,
+     "cable_length_m": 40,
+     "cable_type": "XLPE_CU",
+     "installation_method": "C"
+    },
+    {
+     "circuit_no": "4",
+     "description": "Dự phòng",
+     "load_kw": 0,
+     "phases": 1,
+     "space_reserved": true
+    },
+    {
+     "circuit_no": "5",
+     "description": "Bơm xa",
+     "load_kw": 22,
+     "phases": 3,
+     "cable_length_m": 400
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "gcc",
+   "standard": "BS 7671:2018 (IEE Wiring Regulations 18th Edition)",
+   "panel_name": "DB-01",
+   "panel_reference": "DB-01",
+   "num_circuits": 4,
+   "num_ways": 5,
+   "total_connected_kw": 45,
+   "total_demand_kw": 45,
+   "total_demand_kva": 52.94,
+   "overall_pf": 0.85,
+   "incomer_current_a": 80.44,
+   "incomer_protection_a": 100,
+   "phase_a_kw": 15.33,
+   "phase_b_kw": 17.33,
+   "phase_c_kw": 12.33,
+   "phase_imbalance_pct": 17.8,
+   "phase_balanced": false,
+   "spare_pct": 20,
+   "compliant": true,
+   "circuits": [
+    {
+     "circuit_no": "1",
+     "description": "Chiếu sáng L1",
+     "load_kw": 3,
+     "demand_kw": 3,
+     "demand_kva": 3.529,
+     "current_a": 16.09,
+     "protection_a": 20,
+     "cable_size_mm2": 2.5,
+     "vd_percent": 3.81,
+     "phases": 1,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "2",
+     "description": "Ổ cắm L1",
+     "load_kw": 5,
+     "demand_kw": 5,
+     "demand_kva": 5.882,
+     "current_a": 26.81,
+     "protection_a": 32,
+     "cable_size_mm2": 4,
+     "vd_percent": 4.66,
+     "phases": 1,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "3",
+     "description": "AHU",
+     "load_kw": 15,
+     "demand_kw": 15,
+     "demand_kva": 17.647,
+     "current_a": 26.81,
+     "protection_a": 32,
+     "cable_size_mm2": 4,
+     "vd_percent": 3.1,
+     "phases": 3,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "4",
+     "description": "Dự phòng",
+     "load_kw": 0,
+     "demand_kw": 0,
+     "demand_kva": 0,
+     "current_a": 0,
+     "protection_a": 0,
+     "cable_size_mm2": 0,
+     "vd_percent": 0,
+     "phases": 1,
+     "space_reserved": true,
+     "compliant": true,
+     "notes": "Dành trống"
+    },
+    {
+     "circuit_no": "5",
+     "description": "Bơm xa",
+     "load_kw": 22,
+     "demand_kw": 22,
+     "demand_kva": 25.882,
+     "current_a": 39.32,
+     "protection_a": 40,
+     "cable_size_mm2": 50,
+     "vd_percent": 3.85,
+     "phases": 3,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    }
+   ],
+   "summary": "=== BẢNG LỊCH TỦ PHÂN ĐIỆN: DB-01 ===\nTiêu chuẩn: BS 7671:2018 (IEE Wiring Regulations 18th Edition)\nDự án:   |  Kỹ sư:   |  Số hiệu: \n\n--- ĐƯỜNG CẤP NGUỒN ---\nCấp từ: MLVDB\nTổng nhu cầu: 45.0 kW / 52.9 kVA\nPF tổng thể: 0.850\nDòng đường cấp nguồn: 80.4 A\nBảo vệ đường cấp nguồn: 100 A\n\n--- CÂN BẰNG PHA ---\nPha A: 15.3 kW\nPha B: 17.3 kW\nPha C: 12.3 kW\nMất cân bằng: 17.8%  (CẦN TÁI CÂN BẰNG PHA)\n\nMạch: 4 đang hoạt động + 1 dự phòng = 5 ngáng\nTuân thủ: ĐẠT"
+  }
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "region": "europe",
+   "conductor_size_mm2": 16,
+   "design_current_a": 80,
+   "cable_length_m": 100,
+   "phases": 3,
+   "cable_type": "XLPE_CU",
+   "circuit_type": "power"
+  },
+  "expected": {
+   "status": "success",
+   "conductor_size_mm2": 16,
+   "cable_length_m": 100,
+   "design_current_a": 80,
+   "supply_voltage_v": 400,
+   "vd_mv_am": 2.8,
+   "vd_total_mv": 22400,
+   "vd_total_v": 22.4,
+   "vd_percent": 5.6,
+   "vd_limit_percent": 5,
+   "receiving_end_voltage_v": 377.6,
+   "compliant": false,
+   "recommended_size_mm2": 25,
+   "recommended_vd_pct": 3.5,
+   "standard": "BS 7671:2018+A2:2022 Appendix 4 (Table 4D5A XLPE / 4D2A PVC)"
+  }
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "region": "europe",
+   "conductor_size_mm2": 4,
+   "design_current_a": 60,
+   "cable_length_m": 150,
+   "phases": 1,
+   "cable_type": "PVC_CU",
+   "circuit_type": "lighting"
+  },
+  "expected": {
+   "status": "success",
+   "conductor_size_mm2": 4,
+   "cable_length_m": 150,
+   "design_current_a": 60,
+   "supply_voltage_v": 230,
+   "vd_mv_am": 13.856,
+   "vd_total_mv": 124707.7,
+   "vd_total_v": 124.708,
+   "vd_percent": 54.22,
+   "vd_limit_percent": 3,
+   "receiving_end_voltage_v": 105.3,
+   "compliant": false,
+   "recommended_size_mm2": 95,
+   "recommended_vd_pct": 2.21,
+   "standard": "BS 7671:2018+A2:2022 Appendix 4 (Table 4D5A XLPE / 4D2A PVC)"
+  }
+ },
+ {
+  "tool": "maximumDemand",
+  "payload": {
+   "region": "europe",
+   "supply_voltage_lv": 380,
+   "diversity_factor": 0.9,
+   "future_expansion_pct": 20,
+   "loads": [
+    {
+     "description": "Chiếu sáng",
+     "quantity": 1,
+     "unit_kw": 12,
+     "power_factor": 0.95,
+     "demand_factor": 0.9
+    },
+    {
+     "description": "Động lực",
+     "quantity": 3,
+     "unit_kw": 20,
+     "power_factor": 0.85,
+     "demand_factor": 0.7
+    },
+    {
+     "description": "HVAC",
+     "quantity": 2,
+     "unit_kw": 30,
+     "power_factor": 0.85,
+     "demand_factor": 0.85
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "total_connected_kw": 132,
+   "total_connected_kva": 155.29,
+   "total_demand_kw": 112.1,
+   "total_demand_kva": 130.13,
+   "overall_power_factor": 0.861,
+   "total_demand_current_a": 197.7,
+   "main_protection_a": 250,
+   "transformer_kva_min": 160,
+   "transformer_kva_recommended": 160,
+   "breakdown_by_type": {
+    "power": 103.8
+   },
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TÍNH NHU CẦU ĐIỆN TỐI ĐA\n  Khu vực: EUROPE  |  Nguồn: 380V 3 pha\n───────────────────────────────────────────────────────────\n  Tổng tải kết nối: 132 kW\n  Hệ số đồng thời:      0.9\n  Dự phòng mở rộng:     20%\n  Nhu cầu thiết kế:     112.1 kW / 130.13 kVA\n  PF tổng thể:          0.861\n  Dòng nhu cầu tối đa: 197.7 A\n───────────────────────────────────────────────────────────\n  Phân bổ tải theo loại:\n    Power          : 103.80 kW\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ chính: 250 A\n  Cỡ máy biến áp tối thiểu:  160 kVA\n  Máy biến áp đề xuất: 160 kVA\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "shortCircuit",
+  "payload": {
+   "region": "europe",
+   "transformer_kva": 1000,
+   "transformer_impedance_pct": 5.5,
+   "lv_voltage": 380,
+   "cable_size_mm2": 150,
+   "cable_length_m": 100,
+   "cable_type": "XLPE_CU"
+  },
+  "expected": {
+   "status": "success",
+   "transformer_kva": 1000,
+   "isc_tx_3ph_ka": 27.62,
+   "isc_tx_1ph_ka": 24.03,
+   "isc_end_3ph_ka": 14.51,
+   "isc_end_1ph_ka": 8.15,
+   "ief_min_ka": 5.567,
+   "max_fault_duration_s": 0.476,
+   "min_cpc_adiabatic_mm2": 64.2,
+   "summary": "═══════════════════════════════════════════════════════════\n  PHÂN TÍCH NGẮN MẠCH  (Phương pháp trở kháng IEC 60909)\n───────────────────────────────────────────────────────────\n  Máy biến áp: 1000 kVA, Z = 5.5%\n  Điện áp hạ áp:  380 V\n  Cáp: 150mm² × 100m  (ρ = 0.0193 Ω·mm²/m)\n───────────────────────────────────────────────────────────\n  TẠI CỔNG HẠ ÁP:\n    Isc (3 pha): 27.62 kA\n    Isc (1 pha): 24.03 kA\n  TẠI CUỐI CÁP:\n    Isc (3 pha): 14.51 kA\n    Isc (1 pha): 8.15 kA\n    Dòng sự cố tiếp đất tối thiểu: 5.567 kA\n───────────────────────────────────────────────────────────\n  Kiểm tra nhiệt CPC: Thời gian ngắn mạch tối đa = 0.476 s\n  CPC nhỏ nhất (đẳng nhiệt, t=0.4s): 64.2 mm²\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "shortCircuit",
+  "payload": {
+   "region": "europe",
+   "transformer_kva": 630,
+   "lv_voltage": 400,
+   "cable_size_mm2": 35,
+   "cable_length_m": 60,
+   "upstream_fault_level_ka": 20
+  },
+  "expected": {
+   "status": "success",
+   "transformer_kva": 630,
+   "isc_tx_3ph_ka": 9.05,
+   "isc_tx_1ph_ka": 7.87,
+   "isc_end_3ph_ka": 5.53,
+   "isc_end_1ph_ka": 3.26,
+   "ief_min_ka": 2.253,
+   "max_fault_duration_s": 0.171,
+   "min_cpc_adiabatic_mm2": 24.4,
+   "summary": "═══════════════════════════════════════════════════════════\n  PHÂN TÍCH NGẮN MẠCH  (Phương pháp trở kháng IEC 60909)\n───────────────────────────────────────────────────────────\n  Máy biến áp: 630 kVA, Z = 5.5%\n  Điện áp hạ áp:  400 V\n  Cáp: 35mm² × 60m  (ρ = 0.0193 Ω·mm²/m)\n───────────────────────────────────────────────────────────\n  TẠI CỔNG HẠ ÁP:\n    Isc (3 pha): 9.05 kA\n    Isc (1 pha): 7.87 kA\n  TẠI CUỐI CÁP:\n    Isc (3 pha): 5.53 kA\n    Isc (1 pha): 3.26 kA\n    Dòng sự cố tiếp đất tối thiểu: 2.253 kA\n───────────────────────────────────────────────────────────\n  Kiểm tra nhiệt CPC: Thời gian ngắn mạch tối đa = 0.171 s\n  CPC nhỏ nhất (đẳng nhiệt, t=0.4s): 24.4 mm²\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "europe",
+   "room_type": "office",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 9,
+   "lpd_compliant": false,
+   "standard_reference": "EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: EN 12464-1:2021 (CEN) / CIBSE Lighting Guide\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 9 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "europe",
+   "room_type": "corridor",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.7,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 6,
+   "lpd_compliant": false,
+   "standard_reference": "EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: EN 12464-1:2021 (CEN) / CIBSE Lighting Guide\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.7  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 6 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "europe",
+   "room_type": "warehouse",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 7,
+   "lpd_compliant": false,
+   "standard_reference": "EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 7 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: EN 12464-1:2021 (CEN) / CIBSE Lighting Guide\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 7 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 7 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "europe",
+   "room_type": "retail",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 10,
+   "lpd_compliant": true,
+   "standard_reference": "EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+   "recommendations": [],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: EN 12464-1:2021 (CEN) / CIBSE Lighting Guide\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ✅ (giới hạn 10 W/m²)\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "europe",
+   "room_type": "classroom",
+   "length_m": 7.3,
+   "width_m": 6.1,
+   "height_m": 3.2,
+   "luminaire_lumens": 3200,
+   "luminaire_watts": 36,
+   "ceiling_reflectance": 0.8,
+   "wall_reflectance": 0.6,
+   "floor_reflectance": 0.3
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 44.53,
+   "room_index_k": 1.41,
+   "uf_coefficient": 0.57,
+   "llf": 0.804,
+   "target_lux_em": 300,
+   "num_luminaires": 12,
+   "luminaires_per_row": 3,
+   "num_rows": 4,
+   "achieved_lux": 395,
+   "uniformity_achieved": 0.63,
+   "total_watts": 432,
+   "lux_per_watt": 0.92,
+   "lpd_w_per_m2": 9.7,
+   "lpd_limit_w_per_m2": 9,
+   "lpd_compliant": false,
+   "standard_reference": "EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+   "recommendations": [
+    "LPD 9.70 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: EN 12464-1:2021 (CEN) / CIBSE Lighting Guide\n───────────────────────────────────────────────────────────\n  Phòng: 7.3m × 6.1m × 3.2m H\n  Diện tích: 44.5 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  1.41\n  Hệ số sử dụng (UF): 0.57\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.8 / ρw=0.6 / ρf=0.3\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (36W / 3200 lm)\n  Độ rọi mục tiêu (Em): 300 lux\n  Số lượng đèn: 12  (4 hàng × 3 đèn/hàng)\n  Độ rọi đạt được: 395 lux  ✅\n  Độ đồng đều (U0): 0.63  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 432.0 W\n  Hiệu suất phát sáng (hệ thống): 0.9 lux/W\n  LPD: 9.70 W/m²  ❌ (giới hạn 9 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 9.70 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "pfCorrection",
+  "payload": {
+   "region": "europe",
+   "active_power_kw": 500,
+   "existing_pf": 0.8,
+   "target_pf": 0.95,
+   "phases": 3
+  },
+  "expected": {
+   "status": "success",
+   "region": "europe",
+   "standard": "BS 7671:2018+A2:2022 Appendix 4 (Table 4D5A XLPE / 4D2A PVC)",
+   "active_power_kw": 500,
+   "existing_pf": 0.8,
+   "target_pf": 0.95,
+   "supply_voltage_v": 400,
+   "existing_reactive_kvar": 375,
+   "existing_apparent_kva": 625,
+   "existing_current_a": 902.11,
+   "required_correction_kvar": 210.66,
+   "standard_bank_kvar": 250,
+   "capacitor_current_a": 360.84,
+   "corrected_pf": 0.9701,
+   "corrected_apparent_kva": 515.39,
+   "corrected_current_a": 743.9,
+   "current_reduction_a": 158.21,
+   "current_reduction_pct": 17.5,
+   "apfc_steps": 25,
+   "apfc_step_kvar": 10,
+   "apfc_panel_kvar": 250,
+   "utility_min_pf": 0.95,
+   "compliant": true,
+   "tariff_note": "UK/EU: PF tối thiểu 0.95 cho biểu giá công nghiệp",
+   "loss_reduction_kw": 1.1,
+   "annual_saving_kwh": 6577,
+   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: BS 7671:2018+A2:2022 Appendix 4 (Table 4D5A XLPE / 4D2A PVC)\nCông suất tác dụng (P): 500.0 kW\nPF hiện tại: 0.800 | PF mục tiêu: 0.950\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 375.0 kVAr\nCông suất biểu kiến (S1): 625.0 kVA\nDòng điện (I1): 902.1 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 210.7 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 250.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 25 × 10 kVAr mỗi bậc = tổng 250 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 0.9701\nS sau bù: 515.4 kVA\nDòng sau bù: 743.9 A\nMức giảm dòng: 158.2 A (17.5%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.95  |  Đạt yêu cầu: CÓ\nUK/EU: PF tối thiểu 0.95 cho biểu giá công nghiệp\n\nGiảm tổn thất: ~1.10 kW  |  Tiết kiệm hàng năm: ~6577 kWh"
+  }
+ },
+ {
+  "tool": "pfCorrection",
+  "payload": {
+   "region": "europe",
+   "active_power_kw": 37,
+   "existing_pf": 0.72,
+   "target_pf": 0.98,
+   "phases": 1,
+   "apply_harmonic_derating": true
+  },
+  "expected": {
+   "status": "success",
+   "region": "europe",
+   "standard": "BS 7671:2018+A2:2022 Appendix 4 (Table 4D5A XLPE / 4D2A PVC)",
+   "active_power_kw": 37,
+   "existing_pf": 0.72,
+   "target_pf": 0.98,
+   "supply_voltage_v": 230,
+   "existing_reactive_kvar": 35.66,
+   "existing_apparent_kva": 51.39,
+   "existing_current_a": 223.43,
+   "required_correction_kvar": 28.15,
+   "standard_bank_kvar": 40,
+   "capacitor_current_a": 173.91,
+   "corrected_pf": 1,
+   "corrected_apparent_kva": 37,
+   "corrected_current_a": 160.87,
+   "current_reduction_a": 62.56,
+   "current_reduction_pct": 28,
+   "apfc_steps": 4,
+   "apfc_step_kvar": 10,
+   "apfc_panel_kvar": 40,
+   "utility_min_pf": 0.95,
+   "compliant": true,
+   "tariff_note": "UK/EU: PF tối thiểu 0.95 cho biểu giá công nghiệp",
+   "loss_reduction_kw": 0.14,
+   "annual_saving_kwh": 863,
+   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: BS 7671:2018+A2:2022 Appendix 4 (Table 4D5A XLPE / 4D2A PVC)\nCông suất tác dụng (P): 37.0 kW\nPF hiện tại: 0.720 | PF mục tiêu: 0.980\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 35.7 kVAr\nCông suất biểu kiến (S1): 51.4 kVA\nDòng điện (I1): 223.4 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 28.2 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 40.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 4 × 10 kVAr mỗi bậc = tổng 40 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 1.0000\nS sau bù: 37.0 kVA\nDòng sau bù: 160.9 A\nMức giảm dòng: 62.6 A (28.0%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.95  |  Đạt yêu cầu: CÓ\nUK/EU: PF tối thiểu 0.95 cho biểu giá công nghiệp\n\nGiảm tổn thất: ~0.14 kW  |  Tiết kiệm hàng năm: ~863 kWh"
+  }
+ },
+ {
+  "tool": "generatorSizing",
+  "payload": {
+   "region": "europe",
+   "site_altitude_m": 1500,
+   "ambient_temp_c": 45,
+   "rated_pf": 0.8,
+   "future_expansion_pct": 20,
+   "loads": [
+    {
+     "description": "Động lực chung",
+     "kw": 120,
+     "power_factor": 0.85,
+     "load_type": "general",
+     "starting_method": "VFD"
+    },
+    {
+     "description": "Chiller",
+     "kw": 90,
+     "power_factor": 0.85,
+     "load_type": "motor",
+     "starting_method": "STAR_DELTA"
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "europe",
+   "standard": "ISO 8528 / BS 7671 / EN 12601",
+   "supply_system": "standby",
+   "total_demand_kw": 210,
+   "total_demand_kva": 247.06,
+   "weighted_pf": 0.85,
+   "site_altitude_m": 1500,
+   "site_ambient_c": 45,
+   "altitude_derating_pct": 5,
+   "temp_derating_pct": 4,
+   "total_derating_pct": 9,
+   "derated_demand_kva": 288.46,
+   "required_kva_running": 288.46,
+   "required_kva_starting": 405.88,
+   "design_kva": 487.06,
+   "standard_kva": 500,
+   "standard_kw": 400,
+   "largest_motor_kw": 90,
+   "largest_motor_start_kva": 264.71,
+   "motor_start_method": "STAR_DELTA",
+   "step_load_voltage_dip_pct": 6.4,
+   "step_load_ok": true,
+   "fuel_consumption_l_hr": 63,
+   "tank_capacity_24h_l": 1663,
+   "subtransient_fault_ka": 6.01,
+   "note": "UK/EU: Định mức IEC 60034. Phần M của Quy chuẩn xây dựng để tuân thủ phòng cháy.",
+   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: ISO 8528 / BS 7671 / EN 12601\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 1500 m so với mực nước biển\nNhiệt độ hiện trường: 45°C\nGiảm định mức theo độ cao: 5.0%\nGiảm định mức theo nhiệt độ: 4.0%\nTổng giảm định mức: 9.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 210.0 kW\nTổng nhu cầu (kVA): 247.1 kVA\nPF bình quân: 0.850\nkVA chạy sau giảm định mức: 288.5 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 90.0 kW (STAR_DELTA)\nkVA khởi động: 264.7 kVA\nDọt áp khi mang tải bậc thang: 6.4% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 487.1 kVA\nMáy phát được chọn: 500 kVA / 400 kW @ PF 0.8\nDòng ngắn mạch quá độ: 6.01 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 63.0 L/h\nDung tích bình nhiên liệu 24 giờ: 1663 L (gồm dự trữ 10%)\n\nUK/EU: Định mức IEC 60034. Phần M của Quy chuẩn xây dựng để tuân thủ phòng cháy."
+  }
+ },
+ {
+  "tool": "generatorSizing",
+  "payload": {
+   "region": "europe",
+   "loads": [
+    {
+     "description": "Bơm",
+     "kw": 30,
+     "power_factor": 0.8,
+     "load_type": "motor",
+     "starting_method": "DOL"
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "europe",
+   "standard": "ISO 8528 / BS 7671 / EN 12601",
+   "supply_system": "standby",
+   "total_demand_kw": 30,
+   "total_demand_kva": 37.5,
+   "weighted_pf": 0.8,
+   "site_altitude_m": 0,
+   "site_ambient_c": 30,
+   "altitude_derating_pct": 0,
+   "temp_derating_pct": 1,
+   "total_derating_pct": 1,
+   "derated_demand_kva": 37.88,
+   "required_kva_running": 37.88,
+   "required_kva_starting": 213.97,
+   "design_kva": 256.76,
+   "standard_kva": 275,
+   "standard_kw": 220,
+   "largest_motor_kw": 30,
+   "largest_motor_start_kva": 211.76,
+   "motor_start_method": "DOL",
+   "step_load_voltage_dip_pct": 9.2,
+   "step_load_ok": true,
+   "fuel_consumption_l_hr": 34.65,
+   "tank_capacity_24h_l": 915,
+   "subtransient_fault_ka": 3.31,
+   "note": "UK/EU: Định mức IEC 60034. Phần M của Quy chuẩn xây dựng để tuân thủ phòng cháy.",
+   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: ISO 8528 / BS 7671 / EN 12601\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 0 m so với mực nước biển\nNhiệt độ hiện trường: 30°C\nGiảm định mức theo độ cao: 0.0%\nGiảm định mức theo nhiệt độ: 1.0%\nTổng giảm định mức: 1.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 30.0 kW\nTổng nhu cầu (kVA): 37.5 kVA\nPF bình quân: 0.800\nkVA chạy sau giảm định mức: 37.9 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 30.0 kW (DOL)\nkVA khởi động: 211.8 kVA\nDọt áp khi mang tải bậc thang: 9.2% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 256.8 kVA\nMáy phát được chọn: 275 kVA / 220 kW @ PF 0.8\nDòng ngắn mạch quá độ: 3.31 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 34.6 L/h\nDung tích bình nhiên liệu 24 giờ: 915 L (gồm dự trữ 10%)\n\nUK/EU: Định mức IEC 60034. Phần M của Quy chuẩn xây dựng để tuân thủ phòng cháy."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "europe",
+   "required_autonomy_min": 15,
+   "battery_technology": "VRLA_AGM",
+   "battery_voltage_dc": 240,
+   "redundancy": "N",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "europe",
+   "standard": "IEC 62040-1 / IEC 62040-3 / EN 50171",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 1,
+   "redundancy": "N",
+   "loading_pct": 70,
+   "battery_technology": "Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 103,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 120,
+   "battery_room_note": "120 × bình 2V mắc nối tiếp (chuỗi 240V)",
+   "charger_current_a": 10.25,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 10,
+   "compliant": true,
+   "note": "EU: EN 50171 cho hệ ắc quy trung tâm. BS 6290 cho phòng ắc quy chì - axit. Bắt buộc gắn nhãn CE.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: IEC 62040-1 / IEC 62040-3 / EN 50171\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nEU: EN 50171 cho hệ ắc quy trung tâm. BS 6290 cho phòng ắc quy chì - axit. Bắt buộc gắn nhãn CE."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "europe",
+   "required_autonomy_min": 15,
+   "battery_technology": "VRLA_GEL",
+   "battery_voltage_dc": 240,
+   "redundancy": "N",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "europe",
+   "standard": "IEC 62040-1 / IEC 62040-3 / EN 50171",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 1,
+   "redundancy": "N",
+   "loading_pct": 70,
+   "battery_technology": "Chì - axit điều tiết van — Gel",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 103,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 120,
+   "battery_room_note": "120 × bình 2V mắc nối tiếp (chuỗi 240V)",
+   "charger_current_a": 10.25,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 10,
+   "compliant": true,
+   "note": "EU: EN 50171 cho hệ ắc quy trung tâm. BS 6290 cho phòng ắc quy chì - axit. Bắt buộc gắn nhãn CE.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: IEC 62040-1 / IEC 62040-3 / EN 50171\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — Gel\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nEU: EN 50171 cho hệ ắc quy trung tâm. BS 6290 cho phòng ắc quy chì - axit. Bắt buộc gắn nhãn CE."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "europe",
+   "required_autonomy_min": 15,
+   "battery_technology": "LI_ION",
+   "battery_voltage_dc": 240,
+   "redundancy": "N+1",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "europe",
+   "standard": "IEC 62040-1 / IEC 62040-3 / EN 50171",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 2,
+   "redundancy": "N+1",
+   "loading_pct": 35,
+   "battery_technology": "Lithium Ion — LFP hoặc NMC",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 91,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 0,
+   "battery_room_note": "Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi",
+   "charger_current_a": 9.11,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 10,
+   "compliant": true,
+   "note": "EU: EN 50171 cho hệ ắc quy trung tâm. BS 6290 cho phòng ắc quy chì - axit. Bắt buộc gắn nhãn CE.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: IEC 62040-1 / IEC 62040-3 / EN 50171\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N+1\nĐã chọn: 2 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 35.0%\n\n--- ẮC QUY ---\nCông nghệ: Lithium Ion — LFP hoặc NMC\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 91 Ah\nCấu hình chuỗi: Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 9.1 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nEU: EN 50171 cho hệ ắc quy trung tâm. BS 6290 cho phòng ắc quy chì - axit. Bắt buộc gắn nhãn CE."
+  }
+ },
+ {
+  "tool": "panelSchedule",
+  "payload": {
+   "region": "europe",
+   "panel_name": "DB-01",
+   "supply_voltage_lv": 380,
+   "incoming_cable_size_mm2": 150,
+   "circuits": [
+    {
+     "circuit_no": "1",
+     "description": "Chiếu sáng L1",
+     "load_kw": 3,
+     "phases": 1,
+     "cable_length_m": 25,
+     "cable_type": "XLPE_CU",
+     "installation_method": "E"
+    },
+    {
+     "circuit_no": "2",
+     "description": "Ổ cắm L1",
+     "load_kw": 5,
+     "phases": 1,
+     "cable_length_m": 30,
+     "cable_type": "XLPE_CU",
+     "installation_method": "E"
+    },
+    {
+     "circuit_no": "3",
+     "description": "AHU",
+     "load_kw": 15,
+     "phases": 3,
+     "cable_length_m": 40,
+     "cable_type": "XLPE_CU",
+     "installation_method": "E"
+    },
+    {
+     "circuit_no": "4",
+     "description": "Dự phòng",
+     "load_kw": 0,
+     "phases": 1,
+     "space_reserved": true
+    },
+    {
+     "circuit_no": "5",
+     "description": "Bơm xa",
+     "load_kw": 22,
+     "phases": 3,
+     "cable_length_m": 400
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "europe",
+   "standard": "BS 7671:2018+A2:2022 (IEE Wiring Regulations 18th Edition)",
+   "panel_name": "DB-01",
+   "panel_reference": "DB-01",
+   "num_circuits": 4,
+   "num_ways": 5,
+   "total_connected_kw": 45,
+   "total_demand_kw": 45,
+   "total_demand_kva": 52.94,
+   "overall_pf": 0.85,
+   "incomer_current_a": 80.44,
+   "incomer_protection_a": 100,
+   "phase_a_kw": 15.33,
+   "phase_b_kw": 17.33,
+   "phase_c_kw": 12.33,
+   "phase_imbalance_pct": 17.8,
+   "phase_balanced": false,
+   "spare_pct": 20,
+   "compliant": true,
+   "circuits": [
+    {
+     "circuit_no": "1",
+     "description": "Chiếu sáng L1",
+     "load_kw": 3,
+     "demand_kw": 3,
+     "demand_kva": 3.529,
+     "current_a": 16.09,
+     "protection_a": 20,
+     "cable_size_mm2": 2.5,
+     "vd_percent": 3.81,
+     "phases": 1,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "2",
+     "description": "Ổ cắm L1",
+     "load_kw": 5,
+     "demand_kw": 5,
+     "demand_kva": 5.882,
+     "current_a": 26.81,
+     "protection_a": 32,
+     "cable_size_mm2": 4,
+     "vd_percent": 4.66,
+     "phases": 1,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "3",
+     "description": "AHU",
+     "load_kw": 15,
+     "demand_kw": 15,
+     "demand_kva": 17.647,
+     "current_a": 26.81,
+     "protection_a": 32,
+     "cable_size_mm2": 4,
+     "vd_percent": 3.1,
+     "phases": 3,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "4",
+     "description": "Dự phòng",
+     "load_kw": 0,
+     "demand_kw": 0,
+     "demand_kva": 0,
+     "current_a": 0,
+     "protection_a": 0,
+     "cable_size_mm2": 0,
+     "vd_percent": 0,
+     "phases": 1,
+     "space_reserved": true,
+     "compliant": true,
+     "notes": "Dành trống"
+    },
+    {
+     "circuit_no": "5",
+     "description": "Bơm xa",
+     "load_kw": 22,
+     "demand_kw": 22,
+     "demand_kva": 25.882,
+     "current_a": 39.32,
+     "protection_a": 40,
+     "cable_size_mm2": 50,
+     "vd_percent": 3.85,
+     "phases": 3,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    }
+   ],
+   "summary": "=== BẢNG LỊCH TỦ PHÂN ĐIỆN: DB-01 ===\nTiêu chuẩn: BS 7671:2018+A2:2022 (IEE Wiring Regulations 18th Edition)\nDự án:   |  Kỹ sư:   |  Số hiệu: \n\n--- ĐƯỜNG CẤP NGUỒN ---\nCấp từ: MLVDB\nTổng nhu cầu: 45.0 kW / 52.9 kVA\nPF tổng thể: 0.850\nDòng đường cấp nguồn: 80.4 A\nBảo vệ đường cấp nguồn: 100 A\n\n--- CÂN BẰNG PHA ---\nPha A: 15.3 kW\nPha B: 17.3 kW\nPha C: 12.3 kW\nMất cân bằng: 17.8%  (CẦN TÁI CÂN BẰNG PHA)\n\nMạch: 4 đang hoạt động + 1 dự phòng = 5 ngáng\nTuân thủ: ĐẠT"
+  }
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "region": "india",
+   "conductor_size_mm2": 16,
+   "design_current_a": 80,
+   "cable_length_m": 100,
+   "phases": 3,
+   "cable_type": "XLPE_FRLS_CU",
+   "circuit_type": "power"
+  },
+  "expected": {
+   "status": "success",
+   "conductor_size_mm2": 16,
+   "cable_length_m": 100,
+   "design_current_a": 80,
+   "supply_voltage_v": 415,
+   "vd_mv_am": 2.85,
+   "vd_total_mv": 22800,
+   "vd_total_v": 22.8,
+   "vd_percent": 5.49,
+   "vd_limit_percent": 5,
+   "receiving_end_voltage_v": 392.2,
+   "compliant": false,
+   "recommended_size_mm2": 25,
+   "recommended_vd_pct": 3.47,
+   "standard": "IS 3961:2011 / IS 7098 Part 1 (XLPE FRLS)"
+  }
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "region": "india",
+   "conductor_size_mm2": 4,
+   "design_current_a": 60,
+   "cable_length_m": 150,
+   "phases": 1,
+   "cable_type": "PVC_CU",
+   "circuit_type": "lighting"
+  },
+  "expected": {
+   "status": "success",
+   "conductor_size_mm2": 4,
+   "cable_length_m": 150,
+   "design_current_a": 60,
+   "supply_voltage_v": 240,
+   "vd_mv_am": 19,
+   "vd_total_mv": 171000,
+   "vd_total_v": 171,
+   "vd_percent": 71.25,
+   "vd_limit_percent": 2.5,
+   "receiving_end_voltage_v": 69,
+   "compliant": false,
+   "recommended_size_mm2": 120,
+   "recommended_vd_pct": 2.44,
+   "standard": "IS 3961:2011 / IS 7098 Part 1 (XLPE FRLS)"
+  }
+ },
+ {
+  "tool": "maximumDemand",
+  "payload": {
+   "region": "india",
+   "supply_voltage_lv": 380,
+   "diversity_factor": 0.9,
+   "future_expansion_pct": 20,
+   "loads": [
+    {
+     "description": "Chiếu sáng",
+     "quantity": 1,
+     "unit_kw": 12,
+     "power_factor": 0.95,
+     "demand_factor": 0.9
+    },
+    {
+     "description": "Động lực",
+     "quantity": 3,
+     "unit_kw": 20,
+     "power_factor": 0.85,
+     "demand_factor": 0.7
+    },
+    {
+     "description": "HVAC",
+     "quantity": 2,
+     "unit_kw": 30,
+     "power_factor": 0.85,
+     "demand_factor": 0.85
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "total_connected_kw": 132,
+   "total_connected_kva": 155.29,
+   "total_demand_kw": 112.1,
+   "total_demand_kva": 130.13,
+   "overall_power_factor": 0.861,
+   "total_demand_current_a": 197.7,
+   "main_protection_a": 250,
+   "transformer_kva_min": 160,
+   "transformer_kva_recommended": 160,
+   "breakdown_by_type": {
+    "power": 103.8
+   },
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TÍNH NHU CẦU ĐIỆN TỐI ĐA\n  Khu vực: INDIA  |  Nguồn: 380V 3 pha\n───────────────────────────────────────────────────────────\n  Tổng tải kết nối: 132 kW\n  Hệ số đồng thời:      0.9\n  Dự phòng mở rộng:     20%\n  Nhu cầu thiết kế:     112.1 kW / 130.13 kVA\n  PF tổng thể:          0.861\n  Dòng nhu cầu tối đa: 197.7 A\n───────────────────────────────────────────────────────────\n  Phân bổ tải theo loại:\n    Power          : 103.80 kW\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ chính: 250 A\n  Cỡ máy biến áp tối thiểu:  160 kVA\n  Máy biến áp đề xuất: 160 kVA\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "shortCircuit",
+  "payload": {
+   "region": "india",
+   "transformer_kva": 1000,
+   "transformer_impedance_pct": 5.5,
+   "lv_voltage": 380,
+   "cable_size_mm2": 150,
+   "cable_length_m": 100,
+   "cable_type": "XLPE_CU"
+  },
+  "expected": {
+   "status": "success",
+   "transformer_kva": 1000,
+   "isc_tx_3ph_ka": 27.62,
+   "isc_tx_1ph_ka": 24.03,
+   "isc_end_3ph_ka": 14.51,
+   "isc_end_1ph_ka": 8.15,
+   "ief_min_ka": 5.567,
+   "max_fault_duration_s": 0.476,
+   "min_cpc_adiabatic_mm2": 64.2,
+   "summary": "═══════════════════════════════════════════════════════════\n  PHÂN TÍCH NGẮN MẠCH  (Phương pháp trở kháng IEC 60909)\n───────────────────────────────────────────────────────────\n  Máy biến áp: 1000 kVA, Z = 5.5%\n  Điện áp hạ áp:  380 V\n  Cáp: 150mm² × 100m  (ρ = 0.0193 Ω·mm²/m)\n───────────────────────────────────────────────────────────\n  TẠI CỔNG HẠ ÁP:\n    Isc (3 pha): 27.62 kA\n    Isc (1 pha): 24.03 kA\n  TẠI CUỐI CÁP:\n    Isc (3 pha): 14.51 kA\n    Isc (1 pha): 8.15 kA\n    Dòng sự cố tiếp đất tối thiểu: 5.567 kA\n───────────────────────────────────────────────────────────\n  Kiểm tra nhiệt CPC: Thời gian ngắn mạch tối đa = 0.476 s\n  CPC nhỏ nhất (đẳng nhiệt, t=0.4s): 64.2 mm²\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "shortCircuit",
+  "payload": {
+   "region": "india",
+   "transformer_kva": 630,
+   "lv_voltage": 400,
+   "cable_size_mm2": 35,
+   "cable_length_m": 60,
+   "upstream_fault_level_ka": 20
+  },
+  "expected": {
+   "status": "success",
+   "transformer_kva": 630,
+   "isc_tx_3ph_ka": 9.05,
+   "isc_tx_1ph_ka": 7.87,
+   "isc_end_3ph_ka": 5.53,
+   "isc_end_1ph_ka": 3.26,
+   "ief_min_ka": 2.253,
+   "max_fault_duration_s": 0.171,
+   "min_cpc_adiabatic_mm2": 24.4,
+   "summary": "═══════════════════════════════════════════════════════════\n  PHÂN TÍCH NGẮN MẠCH  (Phương pháp trở kháng IEC 60909)\n───────────────────────────────────────────────────────────\n  Máy biến áp: 630 kVA, Z = 5.5%\n  Điện áp hạ áp:  400 V\n  Cáp: 35mm² × 60m  (ρ = 0.0193 Ω·mm²/m)\n───────────────────────────────────────────────────────────\n  TẠI CỔNG HẠ ÁP:\n    Isc (3 pha): 9.05 kA\n    Isc (1 pha): 7.87 kA\n  TẠI CUỐI CÁP:\n    Isc (3 pha): 5.53 kA\n    Isc (1 pha): 3.26 kA\n    Dòng sự cố tiếp đất tối thiểu: 2.253 kA\n───────────────────────────────────────────────────────────\n  Kiểm tra nhiệt CPC: Thời gian ngắn mạch tối đa = 0.171 s\n  CPC nhỏ nhất (đẳng nhiệt, t=0.4s): 24.4 mm²\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "india",
+   "room_type": "office",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 10.7,
+   "lpd_compliant": true,
+   "standard_reference": "NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646",
+   "recommendations": [],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ✅ (giới hạn 10.7 W/m²)\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "india",
+   "room_type": "corridor",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.7,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 7.6,
+   "lpd_compliant": false,
+   "standard_reference": "NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 7.6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.7  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 7.6 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 7.6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "india",
+   "room_type": "warehouse",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 8,
+   "lpd_compliant": false,
+   "standard_reference": "NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 8 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 8 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 8 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "india",
+   "room_type": "retail",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 11,
+   "lpd_compliant": true,
+   "standard_reference": "NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646",
+   "recommendations": [],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ✅ (giới hạn 11 W/m²)\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "india",
+   "room_type": "classroom",
+   "length_m": 7.3,
+   "width_m": 6.1,
+   "height_m": 3.2,
+   "luminaire_lumens": 3200,
+   "luminaire_watts": 36,
+   "ceiling_reflectance": 0.8,
+   "wall_reflectance": 0.6,
+   "floor_reflectance": 0.3
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 44.53,
+   "room_index_k": 1.41,
+   "uf_coefficient": 0.57,
+   "llf": 0.804,
+   "target_lux_em": 300,
+   "num_luminaires": 12,
+   "luminaires_per_row": 3,
+   "num_rows": 4,
+   "achieved_lux": 395,
+   "uniformity_achieved": 0.63,
+   "total_watts": 432,
+   "lux_per_watt": 0.92,
+   "lpd_w_per_m2": 9.7,
+   "lpd_limit_w_per_m2": 10.7,
+   "lpd_compliant": true,
+   "standard_reference": "NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646",
+   "recommendations": [],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646\n───────────────────────────────────────────────────────────\n  Phòng: 7.3m × 6.1m × 3.2m H\n  Diện tích: 44.5 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  1.41\n  Hệ số sử dụng (UF): 0.57\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.8 / ρw=0.6 / ρf=0.3\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (36W / 3200 lm)\n  Độ rọi mục tiêu (Em): 300 lux\n  Số lượng đèn: 12  (4 hàng × 3 đèn/hàng)\n  Độ rọi đạt được: 395 lux  ✅\n  Độ đồng đều (U0): 0.63  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 432.0 W\n  Hiệu suất phát sáng (hệ thống): 0.9 lux/W\n  LPD: 9.70 W/m²  ✅ (giới hạn 10.7 W/m²)\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "pfCorrection",
+  "payload": {
+   "region": "india",
+   "active_power_kw": 500,
+   "existing_pf": 0.8,
+   "target_pf": 0.95,
+   "phases": 3
+  },
+  "expected": {
+   "status": "success",
+   "region": "india",
+   "standard": "IS 3961:2011 / IS 7098 Part 1 (XLPE FRLS)",
+   "active_power_kw": 500,
+   "existing_pf": 0.8,
+   "target_pf": 0.95,
+   "supply_voltage_v": 415,
+   "existing_reactive_kvar": 375,
+   "existing_apparent_kva": 625,
+   "existing_current_a": 869.5,
+   "required_correction_kvar": 210.66,
+   "standard_bank_kvar": 250,
+   "capacitor_current_a": 347.8,
+   "corrected_pf": 0.9701,
+   "corrected_apparent_kva": 515.39,
+   "corrected_current_a": 717.01,
+   "current_reduction_a": 152.49,
+   "current_reduction_pct": 17.5,
+   "apfc_steps": 25,
+   "apfc_step_kvar": 10,
+   "apfc_panel_kvar": 250,
+   "utility_min_pf": 0.9,
+   "compliant": true,
+   "tariff_note": "CEA: PF tối thiểu 0.90; MSEDCL/BESCOM có ưu đãi trên 0.95",
+   "loss_reduction_kw": 1.1,
+   "annual_saving_kwh": 6577,
+   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: IS 3961:2011 / IS 7098 Part 1 (XLPE FRLS)\nCông suất tác dụng (P): 500.0 kW\nPF hiện tại: 0.800 | PF mục tiêu: 0.950\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 375.0 kVAr\nCông suất biểu kiến (S1): 625.0 kVA\nDòng điện (I1): 869.5 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 210.7 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 250.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 25 × 10 kVAr mỗi bậc = tổng 250 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 0.9701\nS sau bù: 515.4 kVA\nDòng sau bù: 717.0 A\nMức giảm dòng: 152.5 A (17.5%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nCEA: PF tối thiểu 0.90; MSEDCL/BESCOM có ưu đãi trên 0.95\n\nGiảm tổn thất: ~1.10 kW  |  Tiết kiệm hàng năm: ~6577 kWh"
+  }
+ },
+ {
+  "tool": "pfCorrection",
+  "payload": {
+   "region": "india",
+   "active_power_kw": 37,
+   "existing_pf": 0.72,
+   "target_pf": 0.98,
+   "phases": 1,
+   "apply_harmonic_derating": true
+  },
+  "expected": {
+   "status": "success",
+   "region": "india",
+   "standard": "IS 3961:2011 / IS 7098 Part 1 (XLPE FRLS)",
+   "active_power_kw": 37,
+   "existing_pf": 0.72,
+   "target_pf": 0.98,
+   "supply_voltage_v": 240,
+   "existing_reactive_kvar": 35.66,
+   "existing_apparent_kva": 51.39,
+   "existing_current_a": 214.12,
+   "required_correction_kvar": 28.15,
+   "standard_bank_kvar": 40,
+   "capacitor_current_a": 166.67,
+   "corrected_pf": 1,
+   "corrected_apparent_kva": 37,
+   "corrected_current_a": 154.17,
+   "current_reduction_a": 59.95,
+   "current_reduction_pct": 28,
+   "apfc_steps": 4,
+   "apfc_step_kvar": 10,
+   "apfc_panel_kvar": 40,
+   "utility_min_pf": 0.9,
+   "compliant": true,
+   "tariff_note": "CEA: PF tối thiểu 0.90; MSEDCL/BESCOM có ưu đãi trên 0.95",
+   "loss_reduction_kw": 0.14,
+   "annual_saving_kwh": 863,
+   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: IS 3961:2011 / IS 7098 Part 1 (XLPE FRLS)\nCông suất tác dụng (P): 37.0 kW\nPF hiện tại: 0.720 | PF mục tiêu: 0.980\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 35.7 kVAr\nCông suất biểu kiến (S1): 51.4 kVA\nDòng điện (I1): 214.1 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 28.2 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 40.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 4 × 10 kVAr mỗi bậc = tổng 40 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 1.0000\nS sau bù: 37.0 kVA\nDòng sau bù: 154.2 A\nMức giảm dòng: 60.0 A (28.0%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nCEA: PF tối thiểu 0.90; MSEDCL/BESCOM có ưu đãi trên 0.95\n\nGiảm tổn thất: ~0.14 kW  |  Tiết kiệm hàng năm: ~863 kWh"
+  }
+ },
+ {
+  "tool": "generatorSizing",
+  "payload": {
+   "region": "india",
+   "site_altitude_m": 1500,
+   "ambient_temp_c": 45,
+   "rated_pf": 0.8,
+   "future_expansion_pct": 20,
+   "loads": [
+    {
+     "description": "Động lực chung",
+     "kw": 120,
+     "power_factor": 0.85,
+     "load_type": "general",
+     "starting_method": "VFD"
+    },
+    {
+     "description": "Chiller",
+     "kw": 90,
+     "power_factor": 0.85,
+     "load_type": "motor",
+     "starting_method": "STAR_DELTA"
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "india",
+   "standard": "IS 4722 / IS 3043 / CPWD Spec 2019",
+   "supply_system": "standby",
+   "total_demand_kw": 210,
+   "total_demand_kva": 247.06,
+   "weighted_pf": 0.85,
+   "site_altitude_m": 1500,
+   "site_ambient_c": 45,
+   "altitude_derating_pct": 5,
+   "temp_derating_pct": 4,
+   "total_derating_pct": 9,
+   "derated_demand_kva": 288.46,
+   "required_kva_running": 288.46,
+   "required_kva_starting": 405.88,
+   "design_kva": 507.35,
+   "standard_kva": 600,
+   "standard_kw": 480,
+   "largest_motor_kw": 90,
+   "largest_motor_start_kva": 264.71,
+   "motor_start_method": "STAR_DELTA",
+   "step_load_voltage_dip_pct": 5.3,
+   "step_load_ok": true,
+   "fuel_consumption_l_hr": 75.6,
+   "tank_capacity_24h_l": 1996,
+   "subtransient_fault_ka": 7.22,
+   "note": "Ấn Độ: IS 4722 cho máy phát. CPWD khuyến nghị công suất dự phòng 1.25× tải cho bộ máy phát dự phòng.",
+   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: IS 4722 / IS 3043 / CPWD Spec 2019\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 1500 m so với mực nước biển\nNhiệt độ hiện trường: 45°C\nGiảm định mức theo độ cao: 5.0%\nGiảm định mức theo nhiệt độ: 4.0%\nTổng giảm định mức: 9.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 210.0 kW\nTổng nhu cầu (kVA): 247.1 kVA\nPF bình quân: 0.850\nkVA chạy sau giảm định mức: 288.5 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 90.0 kW (STAR_DELTA)\nkVA khởi động: 264.7 kVA\nDọt áp khi mang tải bậc thang: 5.3% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 507.4 kVA\nMáy phát được chọn: 600 kVA / 480 kW @ PF 0.8\nDòng ngắn mạch quá độ: 7.22 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 75.6 L/h\nDung tích bình nhiên liệu 24 giờ: 1996 L (gồm dự trữ 10%)\n\nẤn Độ: IS 4722 cho máy phát. CPWD khuyến nghị công suất dự phòng 1.25× tải cho bộ máy phát dự phòng."
+  }
+ },
+ {
+  "tool": "generatorSizing",
+  "payload": {
+   "region": "india",
+   "loads": [
+    {
+     "description": "Bơm",
+     "kw": 30,
+     "power_factor": 0.8,
+     "load_type": "motor",
+     "starting_method": "DOL"
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "india",
+   "standard": "IS 4722 / IS 3043 / CPWD Spec 2019",
+   "supply_system": "standby",
+   "total_demand_kw": 30,
+   "total_demand_kva": 37.5,
+   "weighted_pf": 0.8,
+   "site_altitude_m": 0,
+   "site_ambient_c": 45,
+   "altitude_derating_pct": 0,
+   "temp_derating_pct": 4,
+   "total_derating_pct": 4,
+   "derated_demand_kva": 39.06,
+   "required_kva_running": 39.06,
+   "required_kva_starting": 213.97,
+   "design_kva": 267.46,
+   "standard_kva": 275,
+   "standard_kw": 220,
+   "largest_motor_kw": 30,
+   "largest_motor_start_kva": 211.76,
+   "motor_start_method": "DOL",
+   "step_load_voltage_dip_pct": 9.2,
+   "step_load_ok": true,
+   "fuel_consumption_l_hr": 34.65,
+   "tank_capacity_24h_l": 915,
+   "subtransient_fault_ka": 3.31,
+   "note": "Ấn Độ: IS 4722 cho máy phát. CPWD khuyến nghị công suất dự phòng 1.25× tải cho bộ máy phát dự phòng.",
+   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: IS 4722 / IS 3043 / CPWD Spec 2019\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 0 m so với mực nước biển\nNhiệt độ hiện trường: 45°C\nGiảm định mức theo độ cao: 0.0%\nGiảm định mức theo nhiệt độ: 4.0%\nTổng giảm định mức: 4.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 30.0 kW\nTổng nhu cầu (kVA): 37.5 kVA\nPF bình quân: 0.800\nkVA chạy sau giảm định mức: 39.1 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 30.0 kW (DOL)\nkVA khởi động: 211.8 kVA\nDọt áp khi mang tải bậc thang: 9.2% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 267.5 kVA\nMáy phát được chọn: 275 kVA / 220 kW @ PF 0.8\nDòng ngắn mạch quá độ: 3.31 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 34.6 L/h\nDung tích bình nhiên liệu 24 giờ: 915 L (gồm dự trữ 10%)\n\nẤn Độ: IS 4722 cho máy phát. CPWD khuyến nghị công suất dự phòng 1.25× tải cho bộ máy phát dự phòng."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "india",
+   "required_autonomy_min": 15,
+   "battery_technology": "VRLA_AGM",
+   "battery_voltage_dc": 240,
+   "redundancy": "N",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "india",
+   "standard": "IS 1885 / IEC 62040-1 / IS 16282",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 1,
+   "redundancy": "N",
+   "loading_pct": 70,
+   "battery_technology": "Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 103,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 120,
+   "battery_room_note": "120 × bình 2V mắc nối tiếp (chuỗi 240V)",
+   "charger_current_a": 10.25,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 30,
+   "compliant": false,
+   "note": "Ấn Độ: IS 16282 cho hệ thống UPS. NBC 2016 khuyến nghị thời gian cấp điện tối thiểu 30 phút cho tải y tế quan trọng.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: IS 1885 / IEC 62040-1 / IS 16282\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 30 phút\nĐạt yêu cầu: KHÔNG\nẤn Độ: IS 16282 cho hệ thống UPS. NBC 2016 khuyến nghị thời gian cấp điện tối thiểu 30 phút cho tải y tế quan trọng."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "india",
+   "required_autonomy_min": 15,
+   "battery_technology": "VRLA_GEL",
+   "battery_voltage_dc": 240,
+   "redundancy": "N",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "india",
+   "standard": "IS 1885 / IEC 62040-1 / IS 16282",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 1,
+   "redundancy": "N",
+   "loading_pct": 70,
+   "battery_technology": "Chì - axit điều tiết van — Gel",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 103,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 120,
+   "battery_room_note": "120 × bình 2V mắc nối tiếp (chuỗi 240V)",
+   "charger_current_a": 10.25,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 30,
+   "compliant": false,
+   "note": "Ấn Độ: IS 16282 cho hệ thống UPS. NBC 2016 khuyến nghị thời gian cấp điện tối thiểu 30 phút cho tải y tế quan trọng.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: IS 1885 / IEC 62040-1 / IS 16282\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — Gel\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 30 phút\nĐạt yêu cầu: KHÔNG\nẤn Độ: IS 16282 cho hệ thống UPS. NBC 2016 khuyến nghị thời gian cấp điện tối thiểu 30 phút cho tải y tế quan trọng."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "india",
+   "required_autonomy_min": 15,
+   "battery_technology": "LI_ION",
+   "battery_voltage_dc": 240,
+   "redundancy": "N+1",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "india",
+   "standard": "IS 1885 / IEC 62040-1 / IS 16282",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 2,
+   "redundancy": "N+1",
+   "loading_pct": 35,
+   "battery_technology": "Lithium Ion — LFP hoặc NMC",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 91,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 0,
+   "battery_room_note": "Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi",
+   "charger_current_a": 9.11,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 30,
+   "compliant": false,
+   "note": "Ấn Độ: IS 16282 cho hệ thống UPS. NBC 2016 khuyến nghị thời gian cấp điện tối thiểu 30 phút cho tải y tế quan trọng.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: IS 1885 / IEC 62040-1 / IS 16282\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N+1\nĐã chọn: 2 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 35.0%\n\n--- ẮC QUY ---\nCông nghệ: Lithium Ion — LFP hoặc NMC\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 91 Ah\nCấu hình chuỗi: Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 9.1 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 30 phút\nĐạt yêu cầu: KHÔNG\nẤn Độ: IS 16282 cho hệ thống UPS. NBC 2016 khuyến nghị thời gian cấp điện tối thiểu 30 phút cho tải y tế quan trọng."
+  }
+ },
+ {
+  "tool": "panelSchedule",
+  "payload": {
+   "region": "india",
+   "panel_name": "DB-01",
+   "supply_voltage_lv": 380,
+   "incoming_cable_size_mm2": 150,
+   "circuits": [
+    {
+     "circuit_no": "1",
+     "description": "Chiếu sáng L1",
+     "load_kw": 3,
+     "phases": 1,
+     "cable_length_m": 25,
+     "cable_type": "XLPE_FRLS_CU",
+     "installation_method": "B"
+    },
+    {
+     "circuit_no": "2",
+     "description": "Ổ cắm L1",
+     "load_kw": 5,
+     "phases": 1,
+     "cable_length_m": 30,
+     "cable_type": "XLPE_FRLS_CU",
+     "installation_method": "B"
+    },
+    {
+     "circuit_no": "3",
+     "description": "AHU",
+     "load_kw": 15,
+     "phases": 3,
+     "cable_length_m": 40,
+     "cable_type": "XLPE_FRLS_CU",
+     "installation_method": "B"
+    },
+    {
+     "circuit_no": "4",
+     "description": "Dự phòng",
+     "load_kw": 0,
+     "phases": 1,
+     "space_reserved": true
+    },
+    {
+     "circuit_no": "5",
+     "description": "Bơm xa",
+     "load_kw": 22,
+     "phases": 3,
+     "cable_length_m": 400
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "india",
+   "standard": "IS 732:2019 (Code of Practice for Electrical Wiring Installations)",
+   "panel_name": "DB-01",
+   "panel_reference": "DB-01",
+   "num_circuits": 4,
+   "num_ways": 5,
+   "total_connected_kw": 45,
+   "total_demand_kw": 45,
+   "total_demand_kva": 52.94,
+   "overall_pf": 0.85,
+   "incomer_current_a": 80.44,
+   "incomer_protection_a": 100,
+   "phase_a_kw": 15.33,
+   "phase_b_kw": 17.33,
+   "phase_c_kw": 12.33,
+   "phase_imbalance_pct": 17.8,
+   "phase_balanced": false,
+   "spare_pct": 20,
+   "compliant": true,
+   "circuits": [
+    {
+     "circuit_no": "1",
+     "description": "Chiếu sáng L1",
+     "load_kw": 3,
+     "demand_kw": 3,
+     "demand_kva": 3.529,
+     "current_a": 16.09,
+     "protection_a": 20,
+     "cable_size_mm2": 4,
+     "vd_percent": 3.48,
+     "phases": 1,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "2",
+     "description": "Ổ cắm L1",
+     "load_kw": 5,
+     "demand_kw": 5,
+     "demand_kva": 5.882,
+     "current_a": 26.81,
+     "protection_a": 32,
+     "cable_size_mm2": 6,
+     "vd_percent": 4.77,
+     "phases": 1,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "3",
+     "description": "AHU",
+     "load_kw": 15,
+     "demand_kw": 15,
+     "demand_kva": 17.647,
+     "current_a": 26.81,
+     "protection_a": 32,
+     "cable_size_mm2": 4,
+     "vd_percent": 3.1,
+     "phases": 3,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "4",
+     "description": "Dự phòng",
+     "load_kw": 0,
+     "demand_kw": 0,
+     "demand_kva": 0,
+     "current_a": 0,
+     "protection_a": 0,
+     "cable_size_mm2": 0,
+     "vd_percent": 0,
+     "phases": 1,
+     "space_reserved": true,
+     "compliant": true,
+     "notes": "Dành trống"
+    },
+    {
+     "circuit_no": "5",
+     "description": "Bơm xa",
+     "load_kw": 22,
+     "demand_kw": 22,
+     "demand_kva": 25.882,
+     "current_a": 39.32,
+     "protection_a": 40,
+     "cable_size_mm2": 50,
+     "vd_percent": 3.93,
+     "phases": 3,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    }
+   ],
+   "summary": "=== BẢNG LỊCH TỦ PHÂN ĐIỆN: DB-01 ===\nTiêu chuẩn: IS 732:2019 (Code of Practice for Electrical Wiring Installations)\nDự án:   |  Kỹ sư:   |  Số hiệu: \n\n--- ĐƯỜNG CẤP NGUỒN ---\nCấp từ: MLVDB\nTổng nhu cầu: 45.0 kW / 52.9 kVA\nPF tổng thể: 0.850\nDòng đường cấp nguồn: 80.4 A\nBảo vệ đường cấp nguồn: 100 A\n\n--- CÂN BẰNG PHA ---\nPha A: 15.3 kW\nPha B: 17.3 kW\nPha C: 12.3 kW\nMất cân bằng: 17.8%  (CẦN TÁI CÂN BẰNG PHA)\n\nMạch: 4 đang hoạt động + 1 dự phòng = 5 ngáng\nTuân thủ: ĐẠT"
+  }
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "region": "australia",
+   "conductor_size_mm2": 16,
+   "design_current_a": 80,
+   "cable_length_m": 100,
+   "phases": 3,
+   "cable_type": "XLPE_CU",
+   "circuit_type": "power"
+  },
+  "expected": {
+   "status": "success",
+   "conductor_size_mm2": 16,
+   "cable_length_m": 100,
+   "design_current_a": 80,
+   "supply_voltage_v": 400,
+   "vd_mv_am": 2.7,
+   "vd_total_mv": 21600,
+   "vd_total_v": 21.6,
+   "vd_percent": 5.4,
+   "vd_limit_percent": 5,
+   "receiving_end_voltage_v": 378.4,
+   "compliant": false,
+   "recommended_size_mm2": 25,
+   "recommended_vd_pct": 3.4,
+   "standard": "AS/NZS 3008.1.1:2017 (Electrical Installations — Selection of Cables)"
+  }
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "region": "australia",
+   "conductor_size_mm2": 4,
+   "design_current_a": 60,
+   "cable_length_m": 150,
+   "phases": 1,
+   "cable_type": "PVC_CU",
+   "circuit_type": "lighting"
+  },
+  "expected": {
+   "status": "success",
+   "conductor_size_mm2": 4,
+   "cable_length_m": 150,
+   "design_current_a": 60,
+   "supply_voltage_v": 230,
+   "vd_mv_am": 11.4,
+   "vd_total_mv": 102600,
+   "vd_total_v": 102.6,
+   "vd_percent": 44.61,
+   "vd_limit_percent": 5,
+   "receiving_end_voltage_v": 127.4,
+   "compliant": false,
+   "recommended_size_mm2": 50,
+   "recommended_vd_pct": 3.76,
+   "standard": "AS/NZS 3008.1.1:2017 (Electrical Installations — Selection of Cables)"
+  }
+ },
+ {
+  "tool": "maximumDemand",
+  "payload": {
+   "region": "australia",
+   "supply_voltage_lv": 380,
+   "diversity_factor": 0.9,
+   "future_expansion_pct": 20,
+   "loads": [
+    {
+     "description": "Chiếu sáng",
+     "quantity": 1,
+     "unit_kw": 12,
+     "power_factor": 0.95,
+     "demand_factor": 0.9
+    },
+    {
+     "description": "Động lực",
+     "quantity": 3,
+     "unit_kw": 20,
+     "power_factor": 0.85,
+     "demand_factor": 0.7
+    },
+    {
+     "description": "HVAC",
+     "quantity": 2,
+     "unit_kw": 30,
+     "power_factor": 0.85,
+     "demand_factor": 0.85
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "total_connected_kw": 132,
+   "total_connected_kva": 155.29,
+   "total_demand_kw": 112.1,
+   "total_demand_kva": 130.13,
+   "overall_power_factor": 0.861,
+   "total_demand_current_a": 197.7,
+   "main_protection_a": 250,
+   "transformer_kva_min": 160,
+   "transformer_kva_recommended": 160,
+   "breakdown_by_type": {
+    "power": 103.8
+   },
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TÍNH NHU CẦU ĐIỆN TỐI ĐA\n  Khu vực: AUSTRALIA  |  Nguồn: 380V 3 pha\n───────────────────────────────────────────────────────────\n  Tổng tải kết nối: 132 kW\n  Hệ số đồng thời:      0.9\n  Dự phòng mở rộng:     20%\n  Nhu cầu thiết kế:     112.1 kW / 130.13 kVA\n  PF tổng thể:          0.861\n  Dòng nhu cầu tối đa: 197.7 A\n───────────────────────────────────────────────────────────\n  Phân bổ tải theo loại:\n    Power          : 103.80 kW\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ chính: 250 A\n  Cỡ máy biến áp tối thiểu:  160 kVA\n  Máy biến áp đề xuất: 160 kVA\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "shortCircuit",
+  "payload": {
+   "region": "australia",
+   "transformer_kva": 1000,
+   "transformer_impedance_pct": 5.5,
+   "lv_voltage": 380,
+   "cable_size_mm2": 150,
+   "cable_length_m": 100,
+   "cable_type": "XLPE_CU"
+  },
+  "expected": {
+   "status": "success",
+   "transformer_kva": 1000,
+   "isc_tx_3ph_ka": 27.62,
+   "isc_tx_1ph_ka": 24.03,
+   "isc_end_3ph_ka": 14.51,
+   "isc_end_1ph_ka": 8.15,
+   "ief_min_ka": 5.567,
+   "max_fault_duration_s": 0.476,
+   "min_cpc_adiabatic_mm2": 64.2,
+   "summary": "═══════════════════════════════════════════════════════════\n  PHÂN TÍCH NGẮN MẠCH  (Phương pháp trở kháng IEC 60909)\n───────────────────────────────────────────────────────────\n  Máy biến áp: 1000 kVA, Z = 5.5%\n  Điện áp hạ áp:  380 V\n  Cáp: 150mm² × 100m  (ρ = 0.0193 Ω·mm²/m)\n───────────────────────────────────────────────────────────\n  TẠI CỔNG HẠ ÁP:\n    Isc (3 pha): 27.62 kA\n    Isc (1 pha): 24.03 kA\n  TẠI CUỐI CÁP:\n    Isc (3 pha): 14.51 kA\n    Isc (1 pha): 8.15 kA\n    Dòng sự cố tiếp đất tối thiểu: 5.567 kA\n───────────────────────────────────────────────────────────\n  Kiểm tra nhiệt CPC: Thời gian ngắn mạch tối đa = 0.476 s\n  CPC nhỏ nhất (đẳng nhiệt, t=0.4s): 64.2 mm²\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "shortCircuit",
+  "payload": {
+   "region": "australia",
+   "transformer_kva": 630,
+   "lv_voltage": 400,
+   "cable_size_mm2": 35,
+   "cable_length_m": 60,
+   "upstream_fault_level_ka": 20
+  },
+  "expected": {
+   "status": "success",
+   "transformer_kva": 630,
+   "isc_tx_3ph_ka": 9.05,
+   "isc_tx_1ph_ka": 7.87,
+   "isc_end_3ph_ka": 5.53,
+   "isc_end_1ph_ka": 3.26,
+   "ief_min_ka": 2.253,
+   "max_fault_duration_s": 0.171,
+   "min_cpc_adiabatic_mm2": 24.4,
+   "summary": "═══════════════════════════════════════════════════════════\n  PHÂN TÍCH NGẮN MẠCH  (Phương pháp trở kháng IEC 60909)\n───────────────────────────────────────────────────────────\n  Máy biến áp: 630 kVA, Z = 5.5%\n  Điện áp hạ áp:  400 V\n  Cáp: 35mm² × 60m  (ρ = 0.0193 Ω·mm²/m)\n───────────────────────────────────────────────────────────\n  TẠI CỔNG HẠ ÁP:\n    Isc (3 pha): 9.05 kA\n    Isc (1 pha): 7.87 kA\n  TẠI CUỐI CÁP:\n    Isc (3 pha): 5.53 kA\n    Isc (1 pha): 3.26 kA\n    Dòng sự cố tiếp đất tối thiểu: 2.253 kA\n───────────────────────────────────────────────────────────\n  Kiểm tra nhiệt CPC: Thời gian ngắn mạch tối đa = 0.171 s\n  CPC nhỏ nhất (đẳng nhiệt, t=0.4s): 24.4 mm²\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "australia",
+   "room_type": "office",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 9,
+   "lpd_compliant": false,
+   "standard_reference": "AS/NZS 1680 Interior Lighting / NCC Section J6",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: AS/NZS 1680 Interior Lighting / NCC Section J6\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 9 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "australia",
+   "room_type": "corridor",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.7,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 6,
+   "lpd_compliant": false,
+   "standard_reference": "AS/NZS 1680 Interior Lighting / NCC Section J6",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: AS/NZS 1680 Interior Lighting / NCC Section J6\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.7  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 6 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "australia",
+   "room_type": "warehouse",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 7,
+   "lpd_compliant": false,
+   "standard_reference": "AS/NZS 1680 Interior Lighting / NCC Section J6",
+   "recommendations": [
+    "LPD 10.00 W/m² vượt giới hạn 7 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: AS/NZS 1680 Interior Lighting / NCC Section J6\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 7 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 7 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "australia",
+   "room_type": "retail",
+   "length_m": 10,
+   "width_m": 8,
+   "height_m": 3,
+   "target_lux": 500,
+   "luminaire_lumens": 4000,
+   "luminaire_watts": 40
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 80,
+   "room_index_k": 2.07,
+   "uf_coefficient": 0.647,
+   "llf": 0.804,
+   "target_lux_em": 500,
+   "num_luminaires": 20,
+   "luminaires_per_row": 5,
+   "num_rows": 4,
+   "achieved_lux": 520,
+   "uniformity_achieved": 0.64,
+   "total_watts": 800,
+   "lux_per_watt": 0.65,
+   "lpd_w_per_m2": 10,
+   "lpd_limit_w_per_m2": 10,
+   "lpd_compliant": true,
+   "standard_reference": "AS/NZS 1680 Interior Lighting / NCC Section J6",
+   "recommendations": [],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: AS/NZS 1680 Interior Lighting / NCC Section J6\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ✅ (giới hạn 10 W/m²)\n═══════════════════════════════════════════════════════════"
+  }
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "region": "australia",
+   "room_type": "classroom",
+   "length_m": 7.3,
+   "width_m": 6.1,
+   "height_m": 3.2,
+   "luminaire_lumens": 3200,
+   "luminaire_watts": 36,
+   "ceiling_reflectance": 0.8,
+   "wall_reflectance": 0.6,
+   "floor_reflectance": 0.3
+  },
+  "expected": {
+   "status": "success",
+   "room_name": "Office",
+   "room_area_m2": 44.53,
+   "room_index_k": 1.41,
+   "uf_coefficient": 0.57,
+   "llf": 0.804,
+   "target_lux_em": 300,
+   "num_luminaires": 12,
+   "luminaires_per_row": 3,
+   "num_rows": 4,
+   "achieved_lux": 395,
+   "uniformity_achieved": 0.63,
+   "total_watts": 432,
+   "lux_per_watt": 0.92,
+   "lpd_w_per_m2": 9.7,
+   "lpd_limit_w_per_m2": 9,
+   "lpd_compliant": false,
+   "standard_reference": "AS/NZS 1680 Interior Lighting / NCC Section J6",
+   "recommendations": [
+    "LPD 9.70 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   ],
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: AS/NZS 1680 Interior Lighting / NCC Section J6\n───────────────────────────────────────────────────────────\n  Phòng: 7.3m × 6.1m × 3.2m H\n  Diện tích: 44.5 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  1.41\n  Hệ số sử dụng (UF): 0.57\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.8 / ρw=0.6 / ρf=0.3\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (36W / 3200 lm)\n  Độ rọi mục tiêu (Em): 300 lux\n  Số lượng đèn: 12  (4 hàng × 3 đèn/hàng)\n  Độ rọi đạt được: 395 lux  ✅\n  Độ đồng đều (U0): 0.63  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 432.0 W\n  Hiệu suất phát sáng (hệ thống): 0.9 lux/W\n  LPD: 9.70 W/m²  ❌ (giới hạn 9 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 9.70 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+  }
+ },
+ {
+  "tool": "pfCorrection",
+  "payload": {
+   "region": "australia",
+   "active_power_kw": 500,
+   "existing_pf": 0.8,
+   "target_pf": 0.95,
+   "phases": 3
+  },
+  "expected": {
+   "status": "success",
+   "region": "australia",
+   "standard": "AS/NZS 3008.1.1:2017 (Electrical Installations — Selection of Cables)",
+   "active_power_kw": 500,
+   "existing_pf": 0.8,
+   "target_pf": 0.95,
+   "supply_voltage_v": 400,
+   "existing_reactive_kvar": 375,
+   "existing_apparent_kva": 625,
+   "existing_current_a": 902.11,
+   "required_correction_kvar": 210.66,
+   "standard_bank_kvar": 250,
+   "capacitor_current_a": 360.84,
+   "corrected_pf": 0.9701,
+   "corrected_apparent_kva": 515.39,
+   "corrected_current_a": 743.9,
+   "current_reduction_a": 158.21,
+   "current_reduction_pct": 17.5,
+   "apfc_steps": 25,
+   "apfc_step_kvar": 10,
+   "apfc_panel_kvar": 250,
+   "utility_min_pf": 0.9,
+   "compliant": true,
+   "tariff_note": "AS/NZS 3000: điện lực yêu cầu PF ≥ 0.90",
+   "loss_reduction_kw": 1.1,
+   "annual_saving_kwh": 6577,
+   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: AS/NZS 3008.1.1:2017 (Electrical Installations — Selection of Cables)\nCông suất tác dụng (P): 500.0 kW\nPF hiện tại: 0.800 | PF mục tiêu: 0.950\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 375.0 kVAr\nCông suất biểu kiến (S1): 625.0 kVA\nDòng điện (I1): 902.1 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 210.7 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 250.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 25 × 10 kVAr mỗi bậc = tổng 250 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 0.9701\nS sau bù: 515.4 kVA\nDòng sau bù: 743.9 A\nMức giảm dòng: 158.2 A (17.5%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nAS/NZS 3000: điện lực yêu cầu PF ≥ 0.90\n\nGiảm tổn thất: ~1.10 kW  |  Tiết kiệm hàng năm: ~6577 kWh"
+  }
+ },
+ {
+  "tool": "pfCorrection",
+  "payload": {
+   "region": "australia",
+   "active_power_kw": 37,
+   "existing_pf": 0.72,
+   "target_pf": 0.98,
+   "phases": 1,
+   "apply_harmonic_derating": true
+  },
+  "expected": {
+   "status": "success",
+   "region": "australia",
+   "standard": "AS/NZS 3008.1.1:2017 (Electrical Installations — Selection of Cables)",
+   "active_power_kw": 37,
+   "existing_pf": 0.72,
+   "target_pf": 0.98,
+   "supply_voltage_v": 230,
+   "existing_reactive_kvar": 35.66,
+   "existing_apparent_kva": 51.39,
+   "existing_current_a": 223.43,
+   "required_correction_kvar": 28.15,
+   "standard_bank_kvar": 40,
+   "capacitor_current_a": 173.91,
+   "corrected_pf": 1,
+   "corrected_apparent_kva": 37,
+   "corrected_current_a": 160.87,
+   "current_reduction_a": 62.56,
+   "current_reduction_pct": 28,
+   "apfc_steps": 4,
+   "apfc_step_kvar": 10,
+   "apfc_panel_kvar": 40,
+   "utility_min_pf": 0.9,
+   "compliant": true,
+   "tariff_note": "AS/NZS 3000: điện lực yêu cầu PF ≥ 0.90",
+   "loss_reduction_kw": 0.14,
+   "annual_saving_kwh": 863,
+   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: AS/NZS 3008.1.1:2017 (Electrical Installations — Selection of Cables)\nCông suất tác dụng (P): 37.0 kW\nPF hiện tại: 0.720 | PF mục tiêu: 0.980\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 35.7 kVAr\nCông suất biểu kiến (S1): 51.4 kVA\nDòng điện (I1): 223.4 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 28.2 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 40.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 4 × 10 kVAr mỗi bậc = tổng 40 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 1.0000\nS sau bù: 37.0 kVA\nDòng sau bù: 160.9 A\nMức giảm dòng: 62.6 A (28.0%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nAS/NZS 3000: điện lực yêu cầu PF ≥ 0.90\n\nGiảm tổn thất: ~0.14 kW  |  Tiết kiệm hàng năm: ~863 kWh"
+  }
+ },
+ {
+  "tool": "generatorSizing",
+  "payload": {
+   "region": "australia",
+   "site_altitude_m": 1500,
+   "ambient_temp_c": 45,
+   "rated_pf": 0.8,
+   "future_expansion_pct": 20,
+   "loads": [
+    {
+     "description": "Động lực chung",
+     "kw": 120,
+     "power_factor": 0.85,
+     "load_type": "general",
+     "starting_method": "VFD"
+    },
+    {
+     "description": "Chiller",
+     "kw": 90,
+     "power_factor": 0.85,
+     "load_type": "motor",
+     "starting_method": "STAR_DELTA"
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "australia",
+   "standard": "ISO 8528 / AS 3010 / AS/NZS 4509",
+   "supply_system": "standby",
+   "total_demand_kw": 210,
+   "total_demand_kva": 247.06,
+   "weighted_pf": 0.85,
+   "site_altitude_m": 1500,
+   "site_ambient_c": 45,
+   "altitude_derating_pct": 5,
+   "temp_derating_pct": 4,
+   "total_derating_pct": 9,
+   "derated_demand_kva": 288.46,
+   "required_kva_running": 288.46,
+   "required_kva_starting": 405.88,
+   "design_kva": 487.06,
+   "standard_kva": 500,
+   "standard_kw": 400,
+   "largest_motor_kw": 90,
+   "largest_motor_start_kva": 264.71,
+   "motor_start_method": "STAR_DELTA",
+   "step_load_voltage_dip_pct": 6.4,
+   "step_load_ok": true,
+   "fuel_consumption_l_hr": 63,
+   "tank_capacity_24h_l": 1663,
+   "subtransient_fault_ka": 6.01,
+   "note": "Úc: Dây dẫn máy phát theo AS 3010. Yêu cầu năng lượng Mục J của NCC.",
+   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: ISO 8528 / AS 3010 / AS/NZS 4509\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 1500 m so với mực nước biển\nNhiệt độ hiện trường: 45°C\nGiảm định mức theo độ cao: 5.0%\nGiảm định mức theo nhiệt độ: 4.0%\nTổng giảm định mức: 9.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 210.0 kW\nTổng nhu cầu (kVA): 247.1 kVA\nPF bình quân: 0.850\nkVA chạy sau giảm định mức: 288.5 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 90.0 kW (STAR_DELTA)\nkVA khởi động: 264.7 kVA\nDọt áp khi mang tải bậc thang: 6.4% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 487.1 kVA\nMáy phát được chọn: 500 kVA / 400 kW @ PF 0.8\nDòng ngắn mạch quá độ: 6.01 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 63.0 L/h\nDung tích bình nhiên liệu 24 giờ: 1663 L (gồm dự trữ 10%)\n\nÚc: Dây dẫn máy phát theo AS 3010. Yêu cầu năng lượng Mục J của NCC."
+  }
+ },
+ {
+  "tool": "generatorSizing",
+  "payload": {
+   "region": "australia",
+   "loads": [
+    {
+     "description": "Bơm",
+     "kw": 30,
+     "power_factor": 0.8,
+     "load_type": "motor",
+     "starting_method": "DOL"
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "australia",
+   "standard": "ISO 8528 / AS 3010 / AS/NZS 4509",
+   "supply_system": "standby",
+   "total_demand_kw": 30,
+   "total_demand_kva": 37.5,
+   "weighted_pf": 0.8,
+   "site_altitude_m": 0,
+   "site_ambient_c": 40,
+   "altitude_derating_pct": 0,
+   "temp_derating_pct": 3,
+   "total_derating_pct": 3,
+   "derated_demand_kva": 38.66,
+   "required_kva_running": 38.66,
+   "required_kva_starting": 213.97,
+   "design_kva": 256.76,
+   "standard_kva": 275,
+   "standard_kw": 220,
+   "largest_motor_kw": 30,
+   "largest_motor_start_kva": 211.76,
+   "motor_start_method": "DOL",
+   "step_load_voltage_dip_pct": 9.2,
+   "step_load_ok": true,
+   "fuel_consumption_l_hr": 34.65,
+   "tank_capacity_24h_l": 915,
+   "subtransient_fault_ka": 3.31,
+   "note": "Úc: Dây dẫn máy phát theo AS 3010. Yêu cầu năng lượng Mục J của NCC.",
+   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: ISO 8528 / AS 3010 / AS/NZS 4509\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 0 m so với mực nước biển\nNhiệt độ hiện trường: 40°C\nGiảm định mức theo độ cao: 0.0%\nGiảm định mức theo nhiệt độ: 3.0%\nTổng giảm định mức: 3.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 30.0 kW\nTổng nhu cầu (kVA): 37.5 kVA\nPF bình quân: 0.800\nkVA chạy sau giảm định mức: 38.7 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 30.0 kW (DOL)\nkVA khởi động: 211.8 kVA\nDọt áp khi mang tải bậc thang: 9.2% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 256.8 kVA\nMáy phát được chọn: 275 kVA / 220 kW @ PF 0.8\nDòng ngắn mạch quá độ: 3.31 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 34.6 L/h\nDung tích bình nhiên liệu 24 giờ: 915 L (gồm dự trữ 10%)\n\nÚc: Dây dẫn máy phát theo AS 3010. Yêu cầu năng lượng Mục J của NCC."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "australia",
+   "required_autonomy_min": 15,
+   "battery_technology": "VRLA_AGM",
+   "battery_voltage_dc": 240,
+   "redundancy": "N",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "australia",
+   "standard": "AS/NZS 62040.1 / AS 3011",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 1,
+   "redundancy": "N",
+   "loading_pct": 70,
+   "battery_technology": "Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 103,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 120,
+   "battery_room_note": "120 × bình 2V mắc nối tiếp (chuỗi 240V)",
+   "charger_current_a": 10.25,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 10,
+   "compliant": true,
+   "note": "Úc: AS 3011 cho ắc quy thứ cấp. Tối thiểu 10 phút cho văn phòng, khuyến nghị 60 phút cho trung tâm dữ liệu.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: AS/NZS 62040.1 / AS 3011\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nÚc: AS 3011 cho ắc quy thứ cấp. Tối thiểu 10 phút cho văn phòng, khuyến nghị 60 phút cho trung tâm dữ liệu."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "australia",
+   "required_autonomy_min": 15,
+   "battery_technology": "VRLA_GEL",
+   "battery_voltage_dc": 240,
+   "redundancy": "N",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "australia",
+   "standard": "AS/NZS 62040.1 / AS 3011",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 1,
+   "redundancy": "N",
+   "loading_pct": 70,
+   "battery_technology": "Chì - axit điều tiết van — Gel",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 103,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 120,
+   "battery_room_note": "120 × bình 2V mắc nối tiếp (chuỗi 240V)",
+   "charger_current_a": 10.25,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 10,
+   "compliant": true,
+   "note": "Úc: AS 3011 cho ắc quy thứ cấp. Tối thiểu 10 phút cho văn phòng, khuyến nghị 60 phút cho trung tâm dữ liệu.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: AS/NZS 62040.1 / AS 3011\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — Gel\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nÚc: AS 3011 cho ắc quy thứ cấp. Tối thiểu 10 phút cho văn phòng, khuyến nghị 60 phút cho trung tâm dữ liệu."
+  }
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "region": "australia",
+   "required_autonomy_min": 15,
+   "battery_technology": "LI_ION",
+   "battery_voltage_dc": 240,
+   "redundancy": "N+1",
+   "loads": [
+    {
+     "description": "Máy chủ",
+     "kva": 40,
+     "power_factor": 0.9,
+     "quantity": 1
+    },
+    {
+     "description": "Mạng",
+     "kva": 15,
+     "power_factor": 0.9,
+     "quantity": 2
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "australia",
+   "standard": "AS/NZS 62040.1 / AS 3011",
+   "total_load_kva": 70,
+   "total_load_kw": 63,
+   "weighted_pf": 0.9,
+   "design_kva": 84,
+   "selected_kva": 100,
+   "selected_kw": 90,
+   "num_ups_units": 2,
+   "redundancy": "N+1",
+   "loading_pct": 35,
+   "battery_technology": "Lithium Ion — LFP hoặc NMC",
+   "battery_voltage_dc": 240,
+   "battery_capacity_ah": 91,
+   "num_battery_strings": 1,
+   "num_cells_per_string": 0,
+   "battery_room_note": "Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi",
+   "charger_current_a": 9.11,
+   "recharge_time_h": 10,
+   "required_autonomy_min": 15,
+   "achievable_autonomy_min": 17.2,
+   "autonomy_ok": true,
+   "regional_min_autonomy_min": 10,
+   "compliant": true,
+   "note": "Úc: AS 3011 cho ắc quy thứ cấp. Tối thiểu 10 phút cho văn phòng, khuyến nghị 60 phút cho trung tâm dữ liệu.",
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: AS/NZS 62040.1 / AS 3011\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N+1\nĐã chọn: 2 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 35.0%\n\n--- ẮC QUY ---\nCông nghệ: Lithium Ion — LFP hoặc NMC\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 91 Ah\nCấu hình chuỗi: Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 9.1 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nÚc: AS 3011 cho ắc quy thứ cấp. Tối thiểu 10 phút cho văn phòng, khuyến nghị 60 phút cho trung tâm dữ liệu."
+  }
+ },
+ {
+  "tool": "panelSchedule",
+  "payload": {
+   "region": "australia",
+   "panel_name": "DB-01",
+   "supply_voltage_lv": 380,
+   "incoming_cable_size_mm2": 150,
+   "circuits": [
+    {
+     "circuit_no": "1",
+     "description": "Chiếu sáng L1",
+     "load_kw": 3,
+     "phases": 1,
+     "cable_length_m": 25,
+     "cable_type": "XLPE_CU",
+     "installation_method": "col_23"
+    },
+    {
+     "circuit_no": "2",
+     "description": "Ổ cắm L1",
+     "load_kw": 5,
+     "phases": 1,
+     "cable_length_m": 30,
+     "cable_type": "XLPE_CU",
+     "installation_method": "col_23"
+    },
+    {
+     "circuit_no": "3",
+     "description": "AHU",
+     "load_kw": 15,
+     "phases": 3,
+     "cable_length_m": 40,
+     "cable_type": "XLPE_CU",
+     "installation_method": "col_23"
+    },
+    {
+     "circuit_no": "4",
+     "description": "Dự phòng",
+     "load_kw": 0,
+     "phases": 1,
+     "space_reserved": true
+    },
+    {
+     "circuit_no": "5",
+     "description": "Bơm xa",
+     "load_kw": 22,
+     "phases": 3,
+     "cable_length_m": 400
+    }
+   ]
+  },
+  "expected": {
+   "status": "success",
+   "region": "australia",
+   "standard": "AS/NZS 3000:2018 (Wiring Rules)",
+   "panel_name": "DB-01",
+   "panel_reference": "DB-01",
+   "num_circuits": 4,
+   "num_ways": 5,
+   "total_connected_kw": 45,
+   "total_demand_kw": 45,
+   "total_demand_kva": 52.94,
+   "overall_pf": 0.85,
+   "incomer_current_a": 80.44,
+   "incomer_protection_a": 100,
+   "phase_a_kw": 15.33,
+   "phase_b_kw": 17.33,
+   "phase_c_kw": 12.33,
+   "phase_imbalance_pct": 17.8,
+   "phase_balanced": false,
+   "spare_pct": 20,
+   "compliant": true,
+   "circuits": [
+    {
+     "circuit_no": "1",
+     "description": "Chiếu sáng L1",
+     "load_kw": 3,
+     "demand_kw": 3,
+     "demand_kva": 3.529,
+     "current_a": 16.09,
+     "protection_a": 20,
+     "cable_size_mm2": 4,
+     "vd_percent": 3.39,
+     "phases": 1,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "2",
+     "description": "Ổ cắm L1",
+     "load_kw": 5,
+     "demand_kw": 5,
+     "demand_kva": 5.882,
+     "current_a": 26.81,
+     "protection_a": 32,
+     "cable_size_mm2": 6,
+     "vd_percent": 4.55,
+     "phases": 1,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "3",
+     "description": "AHU",
+     "load_kw": 15,
+     "demand_kw": 15,
+     "demand_kva": 17.647,
+     "current_a": 26.81,
+     "protection_a": 32,
+     "cable_size_mm2": 2.5,
+     "vd_percent": 4.8,
+     "phases": 3,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    },
+    {
+     "circuit_no": "4",
+     "description": "Dự phòng",
+     "load_kw": 0,
+     "demand_kw": 0,
+     "demand_kva": 0,
+     "current_a": 0,
+     "protection_a": 0,
+     "cable_size_mm2": 0,
+     "vd_percent": 0,
+     "phases": 1,
+     "space_reserved": true,
+     "compliant": true,
+     "notes": "Dành trống"
+    },
+    {
+     "circuit_no": "5",
+     "description": "Bơm xa",
+     "load_kw": 22,
+     "demand_kw": 22,
+     "demand_kva": 25.882,
+     "current_a": 39.32,
+     "protection_a": 40,
+     "cable_size_mm2": 50,
+     "vd_percent": 3.73,
+     "phases": 3,
+     "space_reserved": false,
+     "compliant": true,
+     "notes": ""
+    }
+   ],
+   "summary": "=== BẢNG LỊCH TỦ PHÂN ĐIỆN: DB-01 ===\nTiêu chuẩn: AS/NZS 3000:2018 (Wiring Rules)\nDự án:   |  Kỹ sư:   |  Số hiệu: \n\n--- ĐƯỜNG CẤP NGUỒN ---\nCấp từ: MLVDB\nTổng nhu cầu: 45.0 kW / 52.9 kVA\nPF tổng thể: 0.850\nDòng đường cấp nguồn: 80.4 A\nBảo vệ đường cấp nguồn: 100 A\n\n--- CÂN BẰNG PHA ---\nPha A: 15.3 kW\nPha B: 17.3 kW\nPha C: 12.3 kW\nMất cân bằng: 17.8%  (CẦN TÁI CÂN BẰNG PHA)\n\nMạch: 4 đang hoạt động + 1 dự phòng = 5 ngáng\nTuân thủ: ĐẠT"
+  }
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "conductor_size_mm2": -1,
+   "design_current_a": 10,
+   "cable_length_m": 10
+  },
+  "error": "conductor_size_mm2: Giá trị phải lớn hơn 0"
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "design_current_a": 10,
+   "cable_length_m": 10
+  },
+  "error": "Trường 'conductor_size_mm2' bắt buộc"
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "conductor_size_mm2": 16,
+   "design_current_a": 10,
+   "cable_length_m": 10,
+   "phases": 2
+  },
+  "error": "phases: Giá trị phải là 1 hoặc 3"
+ },
+ {
+  "tool": "voltageDrop",
+  "payload": {
+   "region": "mars",
+   "conductor_size_mm2": 16,
+   "design_current_a": 10,
+   "cable_length_m": 10
+  },
+  "error": "region: Giá trị phải là 'vietnam', 'gcc', 'europe', 'india' hoặc 'australia'"
+ },
+ {
+  "tool": "shortCircuit",
+  "payload": {
+   "transformer_kva": 1000,
+   "transformer_impedance_pct": 50,
+   "cable_size_mm2": 150,
+   "cable_length_m": 10
+  },
+  "error": "transformer_impedance_pct: Giá trị phải nhỏ hơn hoặc bằng 20"
+ },
+ {
+  "tool": "lighting",
+  "payload": {
+   "length_m": 10,
+   "width_m": 8
+  },
+  "error": "Trường 'height_m' bắt buộc"
+ },
+ {
+  "tool": "maximumDemand",
+  "payload": {
+   "loads": [
+    {
+     "description": "x",
+     "quantity": 0,
+     "unit_kw": 1
+    }
+   ]
+  },
+  "error": "loads.0.quantity: Giá trị phải lớn hơn hoặc bằng 1"
+ },
+ {
+  "tool": "upsSizing",
+  "payload": {
+   "loads": [],
+   "required_autonomy_min": 0
+  },
+  "error": "required_autonomy_min: Giá trị phải lớn hơn hoặc bằng 1"
+ }
+]

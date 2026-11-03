@@ -55,7 +55,9 @@ object Tools {
         Tool("standpipe", "Hệ thống ống đứng PCCC", Discipline.FIRE, "NFPA 14 / BS 9990"),
     )
 
-    fun byId(id: String): Tool? = all.firstOrNull { it.id == id }
+    /** Opens calculators that exist in [readyIds] through the generic calculator route. */
+    fun withRoutes(readyIds: Set<String>): List<Tool> =
+        all.map { if (it.route == null && it.id in readyIds) it.copy(route = "calc/${it.id}") else it }
 
     /** Shown on Home until the user has opened something. */
     val featuredIds = listOf("voltage-drop", "pipe-sizing", "cooling-load", "sprinkler")
