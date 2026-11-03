@@ -308,10 +308,10 @@ class ElectricalEngine(data: StandardsData) {
         val lpdLimit = limits[roomType] ?: limits.getValue("default")
         val recommendations = mutableListOf<String>()
         if (achieved < target) {
-            recommendations += "Độ rọi đạt được ${toFixed(achieved, 0)} < Mục tiêu ${toFixed(target, 0)} lux. Cân nhắc dùng đèn có quang thông cao hơn hoặc giảm khoảng cách lắp đặt."
+            recommendations += "Độ rọi đạt được ${fixed(achieved, 0)} < Mục tiêu ${fixed(target, 0)} lux. Cân nhắc dùng đèn có quang thông cao hơn hoặc giảm khoảng cách lắp đặt."
         }
         if (!(lpd <= lpdLimit)) {
-            recommendations += "LPD ${toFixed(pyRound(lpd, 2), 2)} W/m² vượt giới hạn ${formatG(lpdLimit)} W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+            recommendations += "LPD ${fixed(pyRound(lpd, 2), 2)} W/m² vượt giới hạn ${formatG(lpdLimit)} W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
         }
         return result(
             "status" to "success", "room_name" to roomName, "room_area_m2" to pyRound(area, 2), "room_index_k" to pyRound(kIndex, 2),
@@ -505,7 +505,7 @@ class ElectricalEngine(data: StandardsData) {
         var roomNote = "Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi"
         if (technology == "VRLA_AGM" || technology == "VRLA_GEL") {
             cells = ceil(batteryV / tech.cell)
-            roomNote = "${formatG(cells)} × bình 2V mắc nối tiếp (chuỗi ${toFixed(batteryV, 0)}V)"
+            roomNote = "${formatG(cells)} × bình 2V mắc nối tiếp (chuỗi ${fixed(batteryV, 0)}V)"
         }
         val achievable = if (batteryW > 0) ((designAh * batteryV * tech.dod) / batteryW) * 60 else 0.0
         val charger = designAh / 10
@@ -596,7 +596,7 @@ class ElectricalEngine(data: StandardsData) {
                     }
                 }
                 selected = selected ?: adapter.sizes.last()
-                row["notes"] = "⚠️ Dòng tải ${toFixed(ib, 0)}A vượt cáp có định mức lớn nhất trong bảng; kiểm tra với các đường chạy song song."
+                row["notes"] = "⚠️ Dòng tải ${fixed(ib, 0)}A vượt cáp có định mức lớn nhất trong bảng; kiểm tra với các đường chạy song song."
             }
             var sel: Double = selected
             var mv = adapter.voltageDropMv(cable, sel, phases)
@@ -655,5 +655,173 @@ class ElectricalEngine(data: StandardsData) {
             "spare_pct" to (if (kvaLimit != null && kvaLimit != 0.0) pyRound((1 - totalKva / kvaLimit) * 100, 1) else pyRound(spare, 1)),
             "compliant" to active.all { it["compliant"] == true }, "circuits" to circuits,
         )
+    }
+
+    private fun adiabaticK(cableType: String): Double {
+        val ct = cableType.uppercase()
+        if (ct.contains("AL")) return if (ct.contains("XLPE") || ct.contains("X90")) 94.0 else 76.0
+        if (ct.contains("PVC")) return 115.0
+        return 143.0
+    }
+
+    fun cableSizing(map: Map<String, Any?>): Out = guarded {
+        val b = Body(map)
+        val region = b.regionEnum()
+        val subRegion = b.string("sub_region", "")
+        val loadKw = b.float("load_kw", Rng(gt = 0.0, le = 10000.0))
+        val powerFactor = b.float("power_factor", Rng(ge = 0.1, le = 1.0), 0.85)
+        val phases = b.literalInt("phases", listOf(1, 3), 3)
+        val voltageOverride = b.optFloat("voltage_v")
+        var cableType = b.string("cable_type", "XLPE_CU")
+        var methodIn = b.string("installation_method", "C")
+        val lengthM = b.float("cable_length_m", Rng(gt = 0.0, le = 10000.0))
+        val runs = b.int("number_of_runs", Rng(ge = 1.0, le = 10.0), 1)
+        val ambientIn = b.optFloat("ambient_temp_c")
+        val grouped = b.int("num_grouped_circuits", Rng(ge = 1.0, le = 50.0), 1)
+        val touching = b.bool("cables_touching", true)
+        val circuitType = b.literal("circuit_type", listOf("power", "lighting"), "power")
+        val demand = b.float("demand_factor", Rng(ge = 0.1, le = 1.0), 1.0)
+        val projectName = b.string("project_name", "")
+        val circuitFrom = b.string("circuit_from", "")
+        val circuitTo = b.string("circuit_to", "")
+        val faultKa = b.optFloat("fault_level_ka", Rng(ge = 0.0, le = 100.0))
+        val protectionTime = b.float("protection_time_s", Rng(ge = 0.001, le = 5.0), 0.4)
+        normaliseAustralia(region, methodIn, cableType).let { methodIn = it.first; cableType = it.second }
+
+        val adapter = adapters.forRegion(region, subRegion)
+        val method = resolveMethod(adapter, cableType, methodIn)
+        val voltage = voltageOverride ?: (if (phases == 3) adapter.voltageLv else adapter.voltagePhase)
+        val ib = if (phases == 3) (loadKw * 1000 * demand) / (sqrt(3.0) * voltage * powerFactor)
+        else (loadKw * 1000 * demand) / (voltage * powerFactor)
+        val ibPerRun = ib / max(runs, 1)
+        val ambient = ambientIn ?: adapter.designAmbientAir
+        val ca = adapter.ambient(cableType, ambient)
+        val cg = adapter.grouping(grouped.toDouble(), touching)
+        val warnings = mutableListOf<String>()
+
+        fun ratingOf(size: Double): Double? = try {
+            adapter.current(cableType, method, size)
+        } catch (_: RatingError) {
+            null
+        }
+
+        var selectedSize: Double? = null
+        var selectedIt: Double? = null
+        var selectedIz: Double? = null
+        for (size in adapter.sizes) {
+            val rating = ratingOf(size) ?: continue
+            val iz = rating * ca * cg
+            if (iz >= ibPerRun) {
+                selectedSize = size; selectedIt = rating; selectedIz = iz
+                break
+            }
+        }
+        if (selectedSize == null) {
+            for (i in adapter.sizes.indices.reversed()) {
+                val size = adapter.sizes[i]
+                val rating = ratingOf(size)
+                if (rating != null) {
+                    selectedSize = size; selectedIt = rating; selectedIz = rating * ca * cg
+                    break
+                }
+            }
+            warnings += "⚠️ Dòng thiết kế ${fixed(pyRound(ibPerRun, 1), 1)}A vượt định mức tối đa của cáp. Cân nhắc dùng nhiều đường cáp chạy song song hoặc hệ cáp có định mức cao hơn."
+        }
+        if (selectedSize == null || selectedIt == null || selectedIz == null) {
+            throw CalcError("Lỗi tính toán: không tìm được tiết diện cáp nào đạt định mức")
+        }
+        var size0: Double = selectedSize
+        var it0: Double = selectedIt
+        var iz0: Double = selectedIz
+
+        val vdLimit = adapter.voltageDropLimit(circuitType)
+        fun vdPercent(size: Double): Double {
+            val mv = adapter.voltageDropMv(cableType, size, phases)
+            val volts = (ibPerRun * lengthM * mv) / 1000
+            return (volts / voltage) * 100
+        }
+        var vdPct = vdPercent(size0)
+        if (vdPct > vdLimit) {
+            var upsized = false
+            for (size in adapter.sizes) {
+                if (!(size > size0)) continue
+                val itNew = ratingOf(size) ?: continue
+                val vdNew = vdPercent(size)
+                if (vdNew <= vdLimit) {
+                    warnings += "⚠️ Cáp được nâng lên ${formatG(size)}mm² để đạt giới hạn sụt áp ${pyFloatText(vdLimit)}% (${formatG(size0)}mm² cho ${fixed(pyRound(vdPct, 2), 2)}%, ${formatG(size)}mm² cho ${fixed(pyRound(vdNew, 2), 2)}%)."
+                    size0 = size; it0 = itNew; iz0 = itNew * ca * cg; vdPct = vdNew; upsized = true
+                    break
+                }
+            }
+            if (!upsized) {
+                warnings += "⚠️ Sụt áp ${fixed(pyRound(vdPct, 2), 2)}% vượt giới hạn ${pyFloatText(vdLimit)}% ngay cả với cáp lớn nhất. Cân nhắc tăng số đường cáp chạy song song."
+            }
+        }
+
+        val currentPass = iz0 >= ibPerRun
+        val vdMv = (vdPct / 100) * voltage
+        val vdPass = vdPct <= vdLimit
+        val protectionA = adapter.protection(ib)
+        val earth = adapter.earth(size0)
+        var faultLevel: Double? = null
+        var minCpc: Double? = null
+        var faultPass: Boolean? = null
+        if (faultKa != null && faultKa != 0.0) {
+            faultLevel = faultKa
+            val k = adiabaticK(cableType)
+            val iFault = faultKa * 1000
+            val sMin = sqrt(iFault * iFault * protectionTime) / k
+            minCpc = pyRound(sMin, 1)
+            faultPass = earth >= sMin
+        }
+        var overall = currentPass && vdPass
+        if (faultPass != null) overall = overall && faultPass
+        val derated = pyRound(iz0, 1)
+        val ibRounded = pyRound(ib, 2)
+        val vdPctRounded = pyRound(vdPct, 2)
+        val vdMvRounded = pyRound(vdMv * 1000, 1)
+        val statements = listOf(
+            adapter.compliance(
+                "Khả năng dẫn dòng", currentPass,
+                "Iz = ${pyFloatText(derated)}A ≥ Ib = ${pyFloatText(ibRounded)}A (Ca=${fixed(pyRound(ca, 3), 3)} × Cg=${fixed(pyRound(cg, 3), 3)} × It=${fixed(pyRound(it0, 1), 1)}A)",
+            ),
+            adapter.compliance(
+                "Sụt áp", vdPass,
+                "VD = ${pyFloatText(vdPctRounded)}% ${if (vdPass) "≤" else ">"} ${pyFloatText(vdLimit)}% (${fixed(vdMvRounded, 0)}mV trên ${pyFloatText(lengthM)}m)",
+            ),
+        )
+        result(
+            "status" to "success", "region" to region, "standard" to adapter.cableSizingStandard, "authority" to adapter.authority,
+            "project_name" to projectName, "circuit_from" to circuitFrom, "circuit_to" to circuitTo,
+            "load_kw" to loadKw, "power_factor" to powerFactor, "phases" to phases.toDouble(), "supply_voltage_v" to voltage,
+            "design_current_ib_a" to ibRounded, "cable_type" to cableType,
+            "cable_type_description" to (adapter.cableTypes[cableType] ?: cableType),
+            "installation_method" to method, "installation_method_description" to (adapter.methods[method] ?: method),
+            "selected_size_mm2" to size0, "tabulated_rating_it_a" to pyRound(it0, 1), "ambient_temp_c" to ambient,
+            "ca_factor" to pyRound(ca, 3), "num_grouped_circuits" to grouped.toDouble(), "cg_factor" to pyRound(cg, 3),
+            "derated_rating_iz_a" to derated, "cable_length_m" to lengthM, "voltage_drop_mv" to vdMvRounded,
+            "voltage_drop_pct" to vdPctRounded, "voltage_drop_limit_pct" to vdLimit, "voltage_drop_pass" to vdPass,
+            "protection_device_a" to protectionA, "protection_standard" to adapter.protectionStandard,
+            "earth_conductor_mm2" to earth, "earthing_standard" to adapter.wiringStandard,
+            "fault_level_ka" to faultLevel, "min_cpc_adiabatic_mm2" to minCpc, "fault_protection_pass" to faultPass,
+            "current_check_pass" to currentPass, "overall_compliant" to overall,
+            "compliance_statements" to statements, "warnings" to warnings,
+        )
+    }
+
+    /** Python-style float text for whole numbers (5 -> "5.0"). */
+    private fun pyFloatText(n: Double): String = if (n == Math.floor(n) && !n.isInfinite()) "${n.toLong()}.0" else formatG(n)
+
+    /** Installation methods that have a rating column for the chosen region and cable. */
+    fun installationMethods(region: String, cableType: String): List<Pair<String, String>> {
+        val adapter = adapters.forRegion(region)
+        val effective = normaliseAustralia(region, "C", cableType).second
+        return adapter.methods.entries.filter {
+            try {
+                adapter.current(effective, it.key, adapter.sizes[0]) > 0
+            } catch (_: Exception) {
+                false
+            }
+        }.map { it.key to "${it.key} — ${it.value}" }
     }
 }

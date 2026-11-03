@@ -61,6 +61,9 @@ import com.mamepf.app.data.Tool
 import com.mamepf.app.data.Tools
 import com.mamepf.app.data.CalculatorRegistry
 import com.mamepf.app.engine.ElectricalEngine
+import com.mamepf.app.engine.FireEngine
+import com.mamepf.app.engine.MechanicalEngine
+import com.mamepf.app.engine.PlumbingEngine
 import com.mamepf.app.engine.StandardsData
 import com.mamepf.app.engine.VietnamEngine
 
@@ -76,7 +79,7 @@ fun MaMEPFApp() {
     val recent = remember { RecentTools(context) }
     val standards = remember { StandardsData { path -> context.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() } } }
     val engine = remember { VietnamEngine(standards) }
-    val registry = remember { CalculatorRegistry(ElectricalEngine(standards)) }
+    val registry = remember { CalculatorRegistry(ElectricalEngine(standards), MechanicalEngine(), PlumbingEngine(), FireEngine()) }
     val tools = remember { Tools.withRoutes(Tools.all.map { it.id }.filter(registry::has).toSet()) }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route

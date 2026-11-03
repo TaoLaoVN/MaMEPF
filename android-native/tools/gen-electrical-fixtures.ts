@@ -4,7 +4,7 @@
  */
 import { writeFileSync } from "node:fs";
 import {
-  generatorSizing, lighting, maximumDemand, panelSchedule, pfCorrection, shortCircuit, upsSizing, voltageDrop,
+  cableSizing, generatorSizing, lighting, maximumDemand, panelSchedule, pfCorrection, shortCircuit, upsSizing, voltageDrop,
 } from "../../frontend/src/engines/electrical.ts";
 
 type Body = Record<string, unknown>;
@@ -12,7 +12,7 @@ const regions = ["vietnam", "gcc", "europe", "india", "australia"];
 const cases: { tool: string; payload: Body; expected?: unknown; error?: string }[] = [];
 
 const tools: Record<string, (b: Body) => unknown> = {
-  voltageDrop, maximumDemand, shortCircuit, lighting, pfCorrection, generatorSizing, upsSizing, panelSchedule,
+  cableSizing, voltageDrop, maximumDemand, shortCircuit, lighting, pfCorrection, generatorSizing, upsSizing, panelSchedule,
 };
 
 function add(tool: string, payload: Body) {
@@ -25,6 +25,13 @@ function add(tool: string, payload: Body) {
 
 for (const region of regions) {
   const cable = region === "india" ? "XLPE_FRLS_CU" : "XLPE_CU";
+  const methods = region === "india" ? ["A", "B", "C", "D"] : region === "australia" ? ["col_6", "col_9", "col_22", "col_23"] : ["A1", "C", "D2", "E", "F"];
+  for (const m of methods) {
+    add("cableSizing", { region, load_kw: 45, power_factor: 0.85, phases: 3, cable_type: cable, installation_method: m, cable_length_m: 80, ambient_temp_c: 35, num_grouped_circuits: 3 });
+  }
+  add("cableSizing", { region, load_kw: 7.5, phases: 1, cable_type: "PVC_CU", installation_method: "C", cable_length_m: 120, circuit_type: "lighting", fault_level_ka: 10, protection_time_s: 0.2, cables_touching: false });
+  add("cableSizing", { region, load_kw: 900, phases: 3, cable_type: cable, installation_method: "C", cable_length_m: 300, number_of_runs: 2, demand_factor: 0.8, project_name: "P", circuit_from: "A", circuit_to: "B" });
+  add("cableSizing", { region, load_kw: 400, phases: 3, cable_type: cable, installation_method: "E", cable_length_m: 900 });
   add("voltageDrop", { region, conductor_size_mm2: 16, design_current_a: 80, cable_length_m: 100, phases: 3, cable_type: cable, circuit_type: "power" });
   add("voltageDrop", { region, conductor_size_mm2: 4, design_current_a: 60, cable_length_m: 150, phases: 1, cable_type: "PVC_CU", circuit_type: "lighting" });
   add("maximumDemand", {
@@ -71,6 +78,9 @@ for (const region of regions) {
 }
 
 // Validation behaviour.
+add("cableSizing", { load_kw: 0, cable_length_m: 10 });
+add("cableSizing", { load_kw: 10 });
+add("cableSizing", { load_kw: 10, cable_length_m: 10, installation_method: "ZZ" });
 add("voltageDrop", { conductor_size_mm2: -1, design_current_a: 10, cable_length_m: 10 });
 add("voltageDrop", { design_current_a: 10, cable_length_m: 10 });
 add("voltageDrop", { conductor_size_mm2: 16, design_current_a: 10, cable_length_m: 10, phases: 2 });

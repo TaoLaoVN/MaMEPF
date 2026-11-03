@@ -30,6 +30,7 @@ import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedButton
@@ -39,6 +40,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -133,7 +135,11 @@ fun CalculatorScreen(spec: CalcSpec, onBack: () -> Unit) {
         ) {
             Text(spec.blurb, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(spec.standard, fontSize = 12.sp, color = MaterialTheme.colorScheme.outline)
-            Section("Thông số", initiallyOpen = true) { spec.fields.forEach { FieldInput(it, values[it.name].orEmpty()) { v -> values[it.name] = v } } }
+            Section("Thông số", initiallyOpen = true) {
+                spec.fields.forEach { f ->
+                    FieldInput(f, values[f.name].orEmpty(), f.optionsFor?.invoke(values)) { v -> values[f.name] = v }
+                }
+            }
             spec.rows?.let { rs -> RowsEditor(rs, rows) }
             Button(onClick = ::calculate, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)) {
                 Text("Tính toán", fontWeight = FontWeight.Bold)
@@ -159,7 +165,7 @@ private fun RowsEditor(rs: RowsSpec, rows: MutableList<SnapshotStateMap<String, 
                         Text("${rs.label} ${index + 1}", fontWeight = FontWeight.SemiBold, fontSize = 13.sp, modifier = Modifier.weight(1f))
                         IconButton(onClick = { rows.removeAt(index) }) { Icon(Icons.Outlined.Delete, "Xóa dòng") }
                     }
-                    rs.itemFields.forEach { f -> FieldInput(f, row[f.name].orEmpty()) { v -> row[f.name] = v } }
+                    rs.itemFields.forEach { f -> FieldInput(f, row[f.name].orEmpty(), null) { v -> row[f.name] = v } }
                 }
             }
         }
@@ -178,9 +184,17 @@ private fun RowsEditor(rs: RowsSpec, rows: MutableList<SnapshotStateMap<String, 
 }
 
 @Composable
-private fun FieldInput(field: FieldSpec, value: String, onChange: (String) -> Unit) {
+private fun FieldInput(field: FieldSpec, value: String, dynamicOptions: List<Opt>?, onChange: (String) -> Unit) {
     when (field.type) {
-        FieldType.SELECT -> Dropdown(field.label, field.options, value, onChange)
+        FieldType.SELECT -> {
+            val options = dynamicOptions ?: field.options
+            LaunchedEffect(options, value) {
+                if (options.isNotEmpty() && options.none { it.value == value }) {
+                    onChange((options.firstOrNull { it.value == field.default } ?: options.first()).value)
+                }
+            }
+            Dropdown(field.label, options, value, onChange)
+        }
         else -> OutlinedTextField(
             value = value,
             onValueChange = onChange,
@@ -243,6 +257,32 @@ private fun ResultCards(view: ResultView) {
             }
         }
         view.stats.forEach { s -> Metric(s.label, if (s.unit != null) "${s.value} ${s.unit}" else s.value) }
+        if (view.breakdown.isNotEmpty()) {
+            val total = view.breakdown.sumOf { maxOf(it.second, 0.0) }.takeIf { it > 0 } ?: 1.0
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(view.breakdownTitle ?: "Phân tích", fontWeight = FontWeight.SemiBold)
+                    view.breakdown.forEach { (label, value) ->
+                        Column {
+                            Row(Modifier.fillMaxWidth()) {
+                                Text(label, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                                Text("${Math.round(value)} W", fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                            }
+                            LinearProgressIndicator(
+                                progress = { (maxOf(value, 0.0) / total).toFloat().coerceIn(0f, 1f) },
+                                modifier = Modifier.fillMaxWidth().padding(top = 4.dp).height(6.dp),
+                                trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                drawStopIndicator = {},
+                            )
+                        }
+                    }
+                }
+            }
+        }
         view.warnings.forEach { w ->
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                 Icon(Icons.Outlined.WarningAmber, null, tint = WarningColor, modifier = Modifier.size(20.dp))

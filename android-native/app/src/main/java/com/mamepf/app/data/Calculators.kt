@@ -1,6 +1,9 @@
 package com.mamepf.app.data
 
 import com.mamepf.app.engine.ElectricalEngine
+import com.mamepf.app.engine.FireEngine
+import com.mamepf.app.engine.MechanicalEngine
+import com.mamepf.app.engine.PlumbingEngine
 import com.mamepf.app.engine.formatG
 
 enum class FieldType { NUMBER, TEXT, SELECT }
@@ -14,6 +17,8 @@ data class FieldSpec(
     val default: String,
     val options: List<Opt> = emptyList(),
     val hint: String? = null,
+    /** Options that depend on other fields (for example installation methods by region). */
+    val optionsFor: ((Map<String, String>) -> List<Opt>)? = null,
 )
 
 data class RowsSpec(
@@ -34,6 +39,9 @@ data class ResultView(
     val stats: List<Stat> = emptyList(),
     val warnings: List<String> = emptyList(),
     val note: String? = null,
+    /** Labelled magnitudes shown as bars (for example a cooling load breakdown). */
+    val breakdown: List<Pair<String, Double>> = emptyList(),
+    val breakdownTitle: String? = null,
 )
 
 /** Config-driven calculator, the Kotlin twin of `frontend/src/data/calculators.tsx`. */
@@ -48,16 +56,16 @@ class CalcSpec(
     val view: (Map<String, Any?>) -> ResultView,
 )
 
-private fun num(d: Map<String, Any?>, key: String): Double = (d[key] as? Number)?.toDouble() ?: 0.0
-private fun fmt(d: Map<String, Any?>, key: String): String = formatG(num(d, key))
-private fun flag(d: Map<String, Any?>, key: String): Boolean = d[key] == true
+internal fun num(d: Map<String, Any?>, key: String): Double = (d[key] as? Number)?.toDouble() ?: 0.0
+internal fun fmt(d: Map<String, Any?>, key: String): String = formatG(num(d, key))
+internal fun flag(d: Map<String, Any?>, key: String): Boolean = d[key] == true
 
-private fun number(name: String, label: String, default: String, hint: String? = null) = FieldSpec(name, label, FieldType.NUMBER, default, hint = hint)
-private fun text(name: String, label: String, default: String) = FieldSpec(name, label, FieldType.TEXT, default)
-private fun select(name: String, label: String, default: String, vararg options: Pair<String, String>) =
+internal fun number(name: String, label: String, default: String, hint: String? = null) = FieldSpec(name, label, FieldType.NUMBER, default, hint = hint)
+internal fun text(name: String, label: String, default: String) = FieldSpec(name, label, FieldType.TEXT, default)
+internal fun select(name: String, label: String, default: String, vararg options: Pair<String, String>) =
     FieldSpec(name, label, FieldType.SELECT, default, options.map { Opt(it.first, it.second) })
 
-private val REGION_FIELD = select(
+internal val REGION_FIELD = select(
     "region", "Khu vực", "vietnam",
     "vietnam" to "Việt Nam — Cơ sở tính toán Việt Nam",
     "gcc" to "GCC (UAE · Ả Rập Xê Út · Qatar · Kuwait) — BS 7671 / IEC 60364",
@@ -66,10 +74,10 @@ private val REGION_FIELD = select(
     "australia" to "Úc / New Zealand — AS/NZS 3008 / 3000",
 )
 
-private val PHASES_FIELD = select("phases", "Số pha", "3", "3" to "3 pha", "1" to "1 pha")
-private val CU_CABLE = select("cable_type", "Loại cáp", "XLPE_CU", "XLPE_CU" to "Cáp đồng XLPE", "PVC_CU" to "Cáp đồng PVC")
+internal val PHASES_FIELD = select("phases", "Số pha", "3", "3" to "3 pha", "1" to "1 pha")
+internal val CU_CABLE = select("cable_type", "Loại cáp", "XLPE_CU", "XLPE_CU" to "Cáp đồng XLPE", "PVC_CU" to "Cáp đồng PVC")
 
-private fun row(vararg pairs: Pair<String, String>) = mapOf(*pairs)
+internal fun row(vararg pairs: Pair<String, String>) = mapOf(*pairs)
 
 fun electricalSpecs(engine: ElectricalEngine): List<CalcSpec> = listOf(
     CalcSpec(
@@ -311,8 +319,9 @@ fun electricalSpecs(engine: ElectricalEngine): List<CalcSpec> = listOf(
 )
 
 /** Resolves a calculator by tool id once all engines are available. */
-class CalculatorRegistry(electrical: ElectricalEngine) {
-    private val specs: Map<String, CalcSpec> = electricalSpecs(electrical).associateBy { it.id }
+class CalculatorRegistry(electrical: ElectricalEngine, mechanical: MechanicalEngine, plumbing: PlumbingEngine, fire: FireEngine) {
+    private val specs: Map<String, CalcSpec> =
+        (electricalSpecs(electrical) + cableSizingSpec(electrical) + mechanicalSpecs(mechanical) + plumbingSpecs(plumbing) + fireSpecs(fire)).associateBy { it.id }
     fun find(id: String): CalcSpec? = specs[id]
     fun has(id: String) = specs.containsKey(id)
 }

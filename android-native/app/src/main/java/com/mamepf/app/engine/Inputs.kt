@@ -201,3 +201,6 @@ class Body(val map: Map<String, Any?>) {
         val REGIONS = listOf("vietnam", "gcc", "europe", "india", "australia")
     }
 }
+
+/** TypeScript `formatFixed`: Python round-half-even, then fixed digits. */
+fun fixed(value: Double, digits: Int): String = toFixed(pyRound(value, digits), digits)

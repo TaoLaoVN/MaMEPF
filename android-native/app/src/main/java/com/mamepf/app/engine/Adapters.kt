@@ -24,6 +24,10 @@ private fun JSONObject.numList(key: String): List<Double>? {
     return out
 }
 
+private fun statusText(passed: Boolean) = if (passed) "✅ TUÂN THỦ" else "❌ KHÔNG TUÂN THỦ"
+
+private fun pyTitle(v: String) = Regex("[A-Za-z]+").replace(v) { m -> m.value.substring(0, 1).uppercase() + m.value.substring(1).lowercase() }
+
 private fun pyList(items: Collection<String>) = "[" + items.joinToString(", ") { "'$it'" } + "]"
 
 private fun indexOfSize(size: Double): Int = SIZES.indexOf(size)
@@ -41,6 +45,8 @@ data class Adapter(
     val cableSizingStandard: String,
     val wiringStandard: String,
     val authority: String,
+    val protectionStandard: String,
+    val cableTypes: Map<String, String>,
     val sizes: List<Double>,
     val methods: Map<String, String>,
     val current: (cableType: String, method: String, size: Double) -> Double,
@@ -50,6 +56,7 @@ data class Adapter(
     val voltageDropLimit: (circuitType: String) -> Double,
     val earth: (phaseMm2: Double) -> Double,
     val protection: (minA: Double) -> Double,
+    val compliance: (checkName: String, passed: Boolean, details: String) -> String,
 )
 
 private val MCB = dl(6.0, 10.0, 13.0, 16.0, 20.0, 25.0, 32.0, 40.0, 50.0, 63.0)
@@ -136,11 +143,14 @@ class Adapters(private val d: StandardsData) {
                 authority = "Việt Nam — tính sơ bộ theo BS 7671 / IEC",
                 cableSizingStandard = "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
                 wiringStandard = "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+                compliance = { name, passed, details ->
+                    "${if (passed) "ĐẠT" else "KHÔNG ĐẠT"} kiểm tra sơ bộ | $name | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | $details"
+                },
             )
             "gcc" -> gccAdapter(sub.ifEmpty { "general" })
             "europe" -> europeAdapter(sub.ifEmpty { "uk" })
-            "india" -> indiaAdapter()
-            "australia" -> australiaAdapter()
+            "india" -> indiaAdapter(sub.ifEmpty { "maharashtra" })
+            "australia" -> australiaAdapter(sub.ifEmpty { "nsw" })
             else -> throw CalcError("Khu vực không hợp lệ '$region'. Khu vực hỗ trợ: 'vietnam', 'gcc', 'europe', 'india', 'australia'")
         }
     }
@@ -163,6 +173,12 @@ class Adapters(private val d: StandardsData) {
             cableSizingStandard = "BS 7671:2018+A2:2022 Table 4D5A (XLPE) / 4D2A (PVC)",
             wiringStandard = "BS 7671:2018 (IEE Wiring Regulations 18th Edition)",
             authority = names[sub] ?: "Cơ quan GCC",
+            protectionStandard = "BS EN 60898 (MCB) / BS EN 60947-2 (MCCB) / IEC 60947",
+            cableTypes = linkedMapOf(
+                "XLPE_CU" to "Đồng XLPE/SWA/PVC — BS 5467 (ưu tiên cho khu vực GCC, cáp bọc giáp)",
+                "PVC_CU" to "Đồng PVC/SWA/PVC — BS 6346",
+                "XLPE_AL" to "Nhôm XLPE/SWA/PVC — BS 5467 (chỉ dùng cho đường cấp nguồn trung thế)",
+            ),
             sizes = gcc.rec("current_ratings_xlpe_cu_multicore").numList("sizes_mm2") ?: SIZES,
             methods = methods,
             current = { cableType, method, size ->
@@ -215,13 +231,16 @@ class Adapters(private val d: StandardsData) {
                 interp(p, block.numList("line_conductor_mm2") ?: CPC_LINE, block.numList("min_cpc_mm2") ?: EU_CPC_MIN)
             },
             protection = { nextOf(MCB + MCCB, it) },
+            compliance = { name, passed, details ->
+                "${statusText(passed)} | $name\n  Tiêu chuẩn: BS 7671:2018 (IEE Wiring Regulations 18th Edition)\n  Cơ quan quản lý: ${names[sub] ?: "Cơ quan GCC"}\n  Chi tiết: $details"
+            },
         )
     }
 
     private fun europeXlpeRow(method: String): List<Double>? =
         europe.rec("current_ratings_xlpe_cu_multicore").numList("method_$method") ?: EUROPE_XLPE_EXTRA[method]
 
-    private fun europeAdapter(@Suppress("UNUSED_PARAMETER") country: String): Adapter {
+    private fun europeAdapter(country: String): Adapter {
         val methods = linkedMapOf(
             "A1" to "Trong ống đặt trong tường cách nhiệt (trường hợp xấu nhất)", "A2" to "Trong ống đặt trong tường gạch/xây",
             "B1" to "Trong ống gắn trên tường / trần (ống nổi)", "B2" to "Trong máng cáp gắn trên tường",
@@ -233,6 +252,12 @@ class Adapters(private val d: StandardsData) {
             cableSizingStandard = "BS 7671:2018+A2:2022 Appendix 4 (Table 4D5A XLPE / 4D2A PVC)",
             wiringStandard = "BS 7671:2018+A2:2022 (IEE Wiring Regulations 18th Edition)",
             authority = "BS 7671:2018+A2:2022 (18th Edition)",
+            protectionStandard = "BS EN 60898 (MCB) / BS EN 60947-2 (MCCB)",
+            cableTypes = linkedMapOf(
+                "XLPE_CU" to "Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846",
+                "PVC_CU" to "Đồng PVC/SWA/PVC — BS 6346",
+                "FP200" to "Cáp chống cháy — BS 7629-1 / BS EN 50200",
+            ),
             sizes = SIZES, methods = methods,
             current = { cableType, method, size ->
                 val key = method.uppercase()
@@ -261,10 +286,13 @@ class Adapters(private val d: StandardsData) {
             voltageDropLimit = { if (it.lowercase() == "lighting") 3.0 else 5.0 },
             earth = { interp(it, CPC_LINE, EU_CPC_MIN) },
             protection = { nextOf(MCB + MCCB, it) },
+            compliance = { name, passed, details ->
+                "${statusText(passed)} | $name\n  Tiêu chuẩn: BS 7671:2018+A2:2022 (IEE Wiring Regulations 18th Edition)\n  Quốc gia: ${country.lowercase().uppercase()}\n  Chi tiết: $details"
+            },
         )
     }
 
-    private fun indiaAdapter(): Adapter {
+    private fun indiaAdapter(state: String): Adapter {
         val methods = linkedMapOf(
             "A" to "Bọc trong ống (âm hoặc nổi)", "B" to "Trên khay cáp có đục lỗ hoặc giá thang",
             "C" to "Kẹp trực tiếp lên tường/kết cấu", "D" to "Chôn dưới đất (trực tiếp) hoặc trong cống",
@@ -275,6 +303,12 @@ class Adapters(private val d: StandardsData) {
             cableSizingStandard = "IS 3961:2011 / IS 7098 Part 1 (XLPE FRLS)",
             wiringStandard = "IS 732:2019 (Code of Practice for Electrical Wiring Installations)",
             authority = "IS 3961:2011 / IS 732:2019 / IS 7098 (XLPE)",
+            protectionStandard = "IS 8828 (MCB) / IS 13947-2 (MCCB) / IS 2516 (ACB)",
+            cableTypes = linkedMapOf(
+                "XLPE_FRLS_CU" to "Đồng XLPE/FRLS/SWA (3.5 ruột) — IS 7098 Phần 1 [BẮT BUỘC trong công trình]",
+                "PVC_FRLS_CU" to "Đồng PVC/FRLS/SWA (3.5 ruột) — IS 1554 Phần 1",
+                "XLPE_AL" to "Nhôm XLPE/FRLS/SWA — IS 7098 Phần 2",
+            ),
             sizes = SIZES, methods = methods,
             current = { cableType, method, size ->
                 val key = method.uppercase()
@@ -295,10 +329,13 @@ class Adapters(private val d: StandardsData) {
             voltageDropLimit = { if (it.lowercase() == "lighting") 2.5 else 5.0 },
             earth = { interp(it, CPC_LINE, IN_CPC_MIN) },
             protection = { nextOf(IN_MCB + IN_MCCB, it) },
+            compliance = { name, passed, details ->
+                "${statusText(passed)} | $name\n  Tiêu chuẩn: IS 732:2019 (Code of Practice for Electrical Wiring Installations)\n  DISCOM: MSEDCL | Bang: ${pyTitle(state)}\n  Chi tiết: $details\n  Ghi chú: Cáp FRLS là bắt buộc theo NBC 2016 Phần 4 Điều 4.12.1"
+            },
         )
     }
 
-    private fun australiaAdapter(): Adapter {
+    private fun australiaAdapter(state: String): Adapter {
         val methods = linkedMapOf(
             "col_6" to "Trong ống trong tường/trần (Bảng 1, Cột 6)", "col_9" to "Chôn trực tiếp xuống đất (Bảng 3, Cột 9)",
             "col_13" to "Chôn trong ống (Bảng 3, Cột 13)", "col_22" to "Kẹp lên bề mặt phẳng, nằm ngang (Bảng 7, Cột 22)",
@@ -314,6 +351,12 @@ class Adapters(private val d: StandardsData) {
             cableSizingStandard = "AS/NZS 3008.1.1:2017 (Electrical Installations — Selection of Cables)",
             wiringStandard = "AS/NZS 3000:2018 (Wiring Rules)",
             authority = "AS/NZS 3008.1.1:2017 / AS/NZS 3000:2018",
+            protectionStandard = "AS/NZS 3111 (MCB) / AS 60947-2 (MCCB)",
+            cableTypes = linkedMapOf(
+                "X90_CU" to "Đồng nhiều ruột X-90 XLPE — AS/NZS 5000.1 (ưu tiên cho phân phối hạ áp)",
+                "V75_CU" to "Đồng nhiều ruột V-75 PVC — AS/NZS 5000.1",
+                "X90_AL" to "Nhôm X-90 XLPE — AS/NZS 5000.1",
+            ),
             sizes = SIZES, methods = methods,
             current = { cableType, method, size ->
                 val key = method.lowercase()
@@ -350,6 +393,10 @@ class Adapters(private val d: StandardsData) {
             voltageDropLimit = { 5.0 },
             earth = { interp(it, CPC_LINE, AU_CPC_MIN) },
             protection = { nextOf(AU_MCB + AU_MCCB, it) },
+            compliance = { name, passed, details ->
+                val states = mapOf("nsw" to "NSW", "vic" to "VIC", "qld" to "QLD", "sa" to "SA", "wa" to "WA", "tas" to "TAS")
+                "${statusText(passed)} | $name\n  Tiêu chuẩn: AS/NZS 3000:2018 (Wiring Rules)\n  Lựa chọn cáp: AS/NZS 3008.1.1:2017 (Electrical Installations — Selection of Cables)\n  Bang: ${states[state.lowercase()] ?: state.uppercase()}\n  Chi tiết: $details"
+            },
         )
     }
 }

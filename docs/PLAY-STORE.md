@@ -2,24 +2,27 @@
 
 ## 1. Build bản phát hành
 
+App phát hành là bản Kotlin + Jetpack Compose trong `android-native/` (bản Capacitor trong `frontend/android/` chỉ còn để tham khảo).
+
 ```powershell
-cd frontend
-npm ci
-npm run android:sync
-cd android
+cd android-native
 $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
-$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"   # cần JDK 21 trở lên
-.\gradlew.bat bundleRelease
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot"   # JDK 17-21; JDK 25 chưa dùng được với Kotlin
+.\gradlew.bat testDebugUnitTest bundleRelease
 ```
 
-Kết quả: `frontend/android/app/build/outputs/bundle/release/app-release.aab`.
+Kết quả: `android-native/app/build/outputs/bundle/release/app-release.aab`.
 
-Mỗi lần tải bản mới lên Play phải tăng `versionCode` trong `frontend/android/app/build.gradle`
-(và `versionName`, `package.json` cho khớp).
+Mỗi lần tải bản mới lên Play phải tăng `versionCode` trong `android-native/app/build.gradle.kts`
+(hiện là 2 / 2.0.0; bản Capacitor cũ là 1).
+
+Bảng tra tiêu chuẩn lấy từ `backend/standards_data` (dùng chung với bản web). Muốn kiểm tra bộ tính
+khi sửa công thức TypeScript, sinh lại dữ liệu đối chiếu: `cd frontend && npx vite-node ../android-native/tools/gen-electrical-fixtures.ts`
+và `gen-other-fixtures.ts`, rồi chạy lại test.
 
 ## 2. Khóa ký (upload key)
 
-- Tệp `frontend/android/app/mamepf-upload.jks` và `keystore.properties` nằm cạnh nó
+- Tệp `frontend/android/app/mamepf-upload.jks` và `keystore.properties` nằm cạnh nó (bản native đọc khóa từ đây)
   đã được `.gitignore`; **không commit**.
 - **Sao lưu cả hai tệp** ra nơi an toàn (trình quản lý mật khẩu, ổ ngoài). Mất khóa thì
   phải xin Google đặt lại upload key.

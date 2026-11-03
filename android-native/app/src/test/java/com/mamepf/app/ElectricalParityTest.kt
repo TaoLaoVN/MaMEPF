@@ -23,6 +23,7 @@ class ElectricalParityTest {
     }
 
     private fun run(tool: String, payload: Map<String, Any?>): Map<String, Any?> = when (tool) {
+        "cableSizing" -> engine.cableSizing(payload)
         "voltageDrop" -> engine.voltageDrop(payload)
         "maximumDemand" -> engine.maximumDemand(payload)
         "shortCircuit" -> engine.shortCircuit(payload)
@@ -84,6 +85,6 @@ class ElectricalParityTest {
                 same(label, toKotlin(case.get("expected")), run(tool, payload))
             }
         }
-        assertEquals(8, errors)
+        assertEquals(10, errors)
     }
 }
