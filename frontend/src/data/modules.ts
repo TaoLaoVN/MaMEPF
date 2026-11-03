@@ -7,10 +7,13 @@
   standard: string;
   /** Route path if the calculator is live in this web app, else undefined. */
   path?: string;
+  /** Công cụ theo tiêu chuẩn Việt Nam (TCVN). */
+  tcvn?: boolean;
 }
 
 export const MODULES: ModuleDef[] = [
-  { id: 1, name: "Cable Sizing", nameVi: "Tính chọn tiết diện cáp", discipline: "Electrical", standard: "BS 7671 / IEC 60364 / IS 3961 / AS 3008", path: "/calc/cable-sizing" },
+  { id: 0, name: "Vietnam Wire & CB Sizing", nameVi: "Chọn dây dẫn & CB", discipline: "Electrical", standard: "TCVN 7447", path: "/calc/vietnam-electrical", tcvn: true },
+  { id: 1, name: "Cable Sizing", nameVi: "Tiết diện cáp (quốc tế)", discipline: "Electrical", standard: "BS 7671 / IEC 60364 / IS 3961 / AS 3008", path: "/calc/cable-sizing" },
   { id: 2, name: "Voltage Drop", nameVi: "Sụt áp", discipline: "Electrical", standard: "IEC 60364-5-52", path: "/calc/voltage-drop" },
   { id: 3, name: "Maximum Demand", nameVi: "Nhu cầu điện tối đa", discipline: "Electrical", standard: "IEE / DEWA / IS 18-1", path: "/calc/maximum-demand" },
   { id: 4, name: "Short Circuit", nameVi: "Ngắn mạch", discipline: "Electrical", standard: "IEC 60909", path: "/calc/short-circuit" },
@@ -48,7 +51,7 @@ export const DISCIPLINE_LABELS: Record<string, string> = {
 };
 
 export const DISCIPLINE_META: Record<string, { icon: string; count: number }> = {
-  Electrical: { icon: "⚡", count: 9 },
+  Electrical: { icon: "⚡", count: 10 },
   Mechanical: { icon: "❄️", count: 4 },
   Plumbing: { icon: "🚰", count: 6 },
   Fire: { icon: "🔥", count: 4 },

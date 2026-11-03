@@ -1,9 +1,11 @@
-import { ArrowRight, Calculator, CheckCircle2, FileText, Globe2, LayoutGrid, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronRight, FileText, Globe2, ShieldCheck, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Badge, Button, Card } from "../components/ui.tsx";
-import { DISCIPLINE_LABELS, DISCIPLINE_META, DISCIPLINES } from "../data/modules.ts";
+import { DISCIPLINE_ICONS } from "../data/disciplineIcons.ts";
+import { DISCIPLINE_LABELS, DISCIPLINE_META, DISCIPLINES, MODULES } from "../data/modules.ts";
 import { OFFLINE } from "../lib/offline.ts";
+import { getRecent } from "../lib/recent.ts";
 import { REGIONS } from "../lib/regions.ts";
 
 const FEATURES = [
@@ -142,22 +144,19 @@ export default function Home() {
   );
 }
 
-function AndroidHome() {
-  return (
-    <div className="container-page android-home py-6">
-      <header className="mb-6">
-        <Badge tone="brand" className="mb-3">
-          <CheckCircle2 size={14} /> Sẵn sàng ngoại tuyến
-        </Badge>
-        <h1 className="text-3xl font-extrabold leading-tight tracking-tight">
-          Tính toán MEP<br />
-          <span className="text-gradient">ngay trên thiết bị.</span>
-        </h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
-          Chọn công cụ để bắt đầu. Dữ liệu tính toán hoạt động ngay cả khi không có kết nối mạng.
-        </p>
-      </header>
+const FEATURED_PATHS = ["/calc/voltage-drop", "/calc/pipe-sizing", "/calc/cooling-load", "/calc/sprinkler"];
 
+type ModuleItem = (typeof MODULES)[number];
+
+function AndroidHome() {
+  const recent = getRecent()
+    .map((path) => MODULES.find((m) => m.path === path))
+    .filter((m): m is ModuleItem => Boolean(m));
+  const featured = FEATURED_PATHS.map((path) => MODULES.find((m) => m.path === path)).filter((m): m is ModuleItem => Boolean(m));
+  const list = recent.length > 0 ? recent : featured;
+
+  return (
+    <div className="container-page android-home py-5">
       <Link to="/calc/vietnam-electrical" className="block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
         <Card className="relative overflow-hidden border-transparent bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-5 text-white shadow-lg">
           <div className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
@@ -166,44 +165,44 @@ function AndroidHome() {
               <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white/15">
                 <Zap size={23} />
               </span>
-              <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">TCVN</span>
+              <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">TCVN · Ngoại tuyến</span>
             </div>
-            <h2 className="mt-5 text-xl font-bold">Chọn dây dẫn & CB</h2>
+            <h1 className="mt-4 text-xl font-bold">Chọn dây dẫn & CB</h1>
             <p className="mt-1 max-w-sm text-sm leading-relaxed text-blue-50">
               Tính chọn cáp điện theo điều kiện lắp đặt và tiêu chuẩn Việt Nam.
             </p>
-            <span className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-blue-800">
+            <span className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-blue-800">
               Bắt đầu tính toán <ArrowRight size={17} />
             </span>
           </div>
         </Card>
       </Link>
 
-      <section className="mt-7" aria-labelledby="quick-access-title">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 id="quick-access-title" className="text-lg font-bold">Truy cập nhanh</h2>
-          <span className="text-xs text-muted">23 máy tính</span>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          <Link to="/calc/cable-sizing" className="block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-            <Card className="h-full p-4 transition active:scale-[0.98]">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand">
-                <Calculator size={20} />
-              </span>
-              <h3 className="mt-3 text-sm font-bold">Tính tiết diện cáp</h3>
-              <p className="mt-1 text-xs text-muted">Chọn cáp theo khu vực</p>
-            </Card>
-          </Link>
-          <Link to="/modules" className="block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-            <Card className="h-full p-4 transition active:scale-[0.98]">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand">
-                <LayoutGrid size={20} />
-              </span>
-              <h3 className="mt-3 text-sm font-bold">Tất cả công cụ</h3>
-              <p className="mt-1 text-xs text-muted">Điện, HVAC, nước, PCCC</p>
-            </Card>
-          </Link>
-        </div>
+      <section className="mt-6" aria-labelledby="home-list-title">
+        <h2 id="home-list-title" className="mb-2 text-lg font-bold">
+          {recent.length > 0 ? "Dùng gần đây" : "Công cụ nổi bật"}
+        </h2>
+        <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
+          {list.map((m) => {
+            const Icon = DISCIPLINE_ICONS[m.discipline];
+            return (
+              <li key={m.id}>
+                <Link to={m.path!} className="flex min-h-[4.25rem] items-center gap-3 px-3 py-2 active:bg-surface-2">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand">
+                    <Icon size={20} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold">{m.nameVi}</span>
+                    <span className="mt-0.5 block truncate text-xs text-muted">
+                      {DISCIPLINE_LABELS[m.discipline]} · {m.standard}
+                    </span>
+                  </span>
+                  <ChevronRight size={18} className="shrink-0 text-muted" />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
     </div>
   );

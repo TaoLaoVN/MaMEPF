@@ -1,9 +1,10 @@
 import { Droplets, Flame, House, Menu, Wind, X, Zap } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
 import { MODULES } from "../data/modules.ts";
 import { OFFLINE } from "../lib/offline.ts";
+import { pushRecent } from "../lib/recent.ts";
 import ThemeToggle from "./ThemeToggle.tsx";
 
 const LINKS = [
@@ -25,6 +26,9 @@ const ANDROID_TABS = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
+  useEffect(() => {
+    if (loc.pathname.startsWith("/calc/")) pushRecent(loc.pathname);
+  }, [loc.pathname]);
   const links = LINKS.filter((l) => !(OFFLINE && l.onlineOnly));
   const activeTab = loc.pathname === "/"
     ? "home"
