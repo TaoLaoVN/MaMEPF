@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1128"/>
+      <stop offset="50%" stop-color="#070c1d"/>
+      <stop offset="100%" stop-color="#02040a"/>
+    </linearGradient>
+
+    <!-- Water Pipe (Metallic Blue & Steel) -->
+    <linearGradient id="pipeMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="30%" stop-color="#38bdf8"/>
+      <stop offset="65%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+
+    <!-- Air Duct (Galvanized Steel / Zinc) -->
+    <linearGradient id="ductMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="35%" stop-color="#cbd5e1"/>
+      <stop offset="70%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+
+    <!-- Electrical Cable (Insulated Rubber + Copper Core) -->
+    <linearGradient id="cableGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="40%" stop-color="#3f3f46"/>
+      <stop offset="80%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="copperCore" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+
+    <!-- Fire / Sprinkler Pipe (Crimson to Bright Orange) -->
+    <linearGradient id="firePipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="40%" stop-color="#ef4444"/>
+      <stop offset="70%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+
+    <!-- Water Glow & Splash -->
+    <linearGradient id="waterFlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.6"/>
+    </linearGradient>
+
+    <!-- Fire Flame Gradient -->
+    <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="40%" stop-color="#ea580c"/>
+      <stop offset="80%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+
+    <!-- Lightning / Spark Glow -->
+    <filter id="electricGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <!-- Soft Ambient Halo -->
+    <radialGradient id="ambientGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#ea580c" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- App Icon Base Squircle -->
+  <rect width="512" height="512" rx="112" fill="url(#bgDeep)"/>
+  <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.25"/>
+
+  <!-- Radial Aura -->
+  <circle cx="256" cy="256" r="220" fill="url(#ambientGlow)"/>
+
+  <!-- ================= ELEMENT: LUỒNG GIÓ (WIND GUSTS) ================= -->
+  <g opacity="0.75" fill="none" stroke="#7dd3fc" stroke-linecap="round">
+    <!-- Curved Wind Stream around top left and central duct -->
+    <path d="M 60 210 Q 120 160, 200 175 T 260 120" stroke-width="4" stroke-dasharray="8 6"/>
+    <path d="M 90 170 Q 150 120, 230 140 T 300 90" stroke-width="2.5" opacity="0.6"/>
+    <path d="M 120 250 Q 180 200, 240 220" stroke-width="3" stroke-dasharray="12 8"/>
+    <!-- Small aerodynamic vortex spirals -->
+    <path d="M 230 110 Q 245 100, 255 108 T 250 118" stroke-width="2"/>
+    <path d="M 100 140 Q 115 130, 125 138 T 120 148" stroke-width="1.8"/>
+  </g>
+
+  <!-- ================= ELEMENT: NƯỚC (WATER SPLASH & DROPS) ================= -->
+  <g fill="url(#waterFlow)">
+    <!-- Water swirl curling up around the left pipe -->
+    <path d="M 80 370 Q 65 310, 85 260 Q 105 210, 95 160 Q 80 180, 75 240 Q 70 300, 80 370 Z" opacity="0.8"/>
+    <!-- Droplets -->
+    <circle cx="68" cy="230" r="7" fill="#38bdf8"/>
+    <circle cx="56" cy="280" r="5" fill="#60a5fa"/>
+    <circle cx="74" cy="180" r="6" fill="#38bdf8"/>
+    <circle cx="92" cy="130" r="4" fill="#93c5fd"/>
+    <circle cx="115" cy="380" r="5" fill="#38bdf8"/>
+    <circle cx="60" cy="340" r="4" fill="#60a5fa"/>
+    <path d="M 85 215 C 80 205, 90 195, 90 205 C 90 215, 85 220, 85 215 Z" fill="#93c5fd"/>
+  </g>
+
+  <!-- ================= ELEMENT: NGỌN LỬA (FLAMES & EMBERS) ================= -->
+  <g opacity="0.9">
+    <!-- Main flame rising on the right side of Fire pipe -->
+    <path d="M 400 370 Q 440 310, 410 240 Q 435 220, 420 160 Q 400 200, 395 240 Q 380 220, 390 180 Q 375 220, 385 270 Q 365 310, 400 370 Z" fill="url(#flameGrad)"/>
+    <!-- Secondary internal flame lick -->
+    <path d="M 402 360 Q 425 310, 408 260 Q 418 240, 410 200 Q 396 230, 395 270 Z" fill="#fef08a" opacity="0.85"/>
+    <!-- Rising Fire Embers / Sparkles -->
+    <circle cx="430" cy="170" r="3.5" fill="#fde047"/>
+    <circle cx="415" cy="130" r="2.5" fill="#f97316"/>
+    <circle cx="440" cy="220" r="4" fill="#fbbf24"/>
+    <circle cx="395" cy="135" r="3" fill="#facc15"/>
+    <circle cx="425" cy="95" r="2" fill="#ef4444"/>
+  </g>
+
+  <!-- ================= CHỮ 'M' CẤU TẠO TỪ MEP ELEMENTS ================= -->
+
+  <!-- 1. CỘT TRÁI: ỐNG NƯỚC (WATER PIPE WITH FLANGES & VALVE) -->
+  <g id="water-pipe">
+    <!-- Main Pipe Body -->
+    <rect x="110" y="140" width="52" height="240" rx="4" fill="url(#pipeMetal)"/>
+    <!-- Pipe Highlight Line (Reflection) -->
+    <rect x="122" y="140" width="8" height="240" fill="#ffffff" opacity="0.35"/>
+    
+    <!-- Top Pipe Flange (Vành nối ống) -->
+    <rect x="102" y="140" width="68" height="18" rx="3" fill="#1e40af" stroke="#60a5fa" stroke-width="1.5"/>
+    <circle cx="112" cy="149" r="2.5" fill="#93c5fd"/>
+    <circle cx="160" cy="149" r="2.5" fill="#93c5fd"/>
+
+    <!-- Middle Pipe Coupling Flange -->
+    <rect x="104" y="250" width="64" height="16" rx="3" fill="#1e40af" stroke="#60a5fa" stroke-width="1.5"/>
+    <circle cx="114" cy="258" r="2.5" fill="#93c5fd"/>
+    <circle cx="158" cy="258" r="2.5" fill="#93c5fd"/>
+
+    <!-- Bottom Pipe Flange -->
+    <rect x="102" y="362" width="68" height="18" rx="3" fill="#1e40af" stroke="#60a5fa" stroke-width="1.5"/>
+    <circle cx="112" cy="371" r="2.5" fill="#93c5fd"/>
+    <circle cx="160" cy="371" r="2.5" fill="#93c5fd"/>
+
+    <!-- Pipe Pressure Gauge / Valve Wheel Detail -->
+    <circle cx="88" cy="258" r="14" fill="#0284c7" stroke="#e0f2fe" stroke-width="2"/>
+    <circle cx="88" cy="258" r="4" fill="#ffffff"/>
+    <line x1="88" y1="246" x2="88" y2="270" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="76" y1="258" x2="100" y2="258" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="102" y1="258" x2="110" y2="258" stroke="#0284c7" stroke-width="4"/>
+  </g>
+
+  <!-- 2. NHÁNH CHÉO TRÁI: ỐNG GIÓ HVAC (VENTILATION AIR DUCT WITH TRANSVERSE SEAMS) -->
+  <g id="hvac-duct">
+    <!-- Duct Trunk going down to center -->
+    <polygon points="152,140 200,140 280,286 232,286" fill="url(#ductMetal)"/>
+    <!-- Metallic Specular Edge -->
+    <line x1="176" y1="140" x2="256" y2="286" stroke="#ffffff" stroke-width="2" opacity="0.4"/>
+
+    <!-- Transverse Sheet Metal Seams (Mối ghép bích ống gió) -->
+    <line x1="168" y1="172" x2="216" y2="172" stroke="#334155" stroke-width="3.5"/>
+    <line x1="168" y1="172" x2="216" y2="172" stroke="#f1f5f9" stroke-width="1" opacity="0.8"/>
+    
+    <line x1="188" y1="210" x2="236" y2="210" stroke="#334155" stroke-width="3.5"/>
+    <line x1="188" y1="210" x2="236" y2="210" stroke="#f1f5f9" stroke-width="1" opacity="0.8"/>
+
+    <line x1="208" y1="248" x2="256" y2="248" stroke="#334155" stroke-width="3.5"/>
+    <line x1="208" y1="248" x2="256" y2="248" stroke="#f1f5f9" stroke-width="1" opacity="0.8"/>
+  </g>
+
+  <!-- 3. NHÁNH CHÉO PHẢI: CÁP ĐIỆN & LÕI ĐỒNG (ELECTRICAL CABLE & COPPER STRANDS) -->
+  <g id="electrical-cable">
+    <!-- Insulated Cable Body rising from center -->
+    <polygon points="232,286 280,286 360,140 312,140" fill="url(#cableGrad)"/>
+
+    <!-- Cable Ribbed Sheath Bands (Gân vỏ bọc cách điện) -->
+    <line x1="256" y1="248" x2="304" y2="248" stroke="#18181b" stroke-width="3"/>
+    <line x1="276" y1="210" x2="324" y2="210" stroke="#18181b" stroke-width="3"/>
+    <line x1="296" y1="172" x2="344" y2="172" stroke="#18181b" stroke-width="3"/>
+
+    <!-- Exposed Twisted Copper Cores at the Top Angle -->
+    <path d="M 320 145 Q 336 125, 350 135 T 362 145" fill="none" stroke="url(#copperCore)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 328 142 Q 340 120, 355 130" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 4. CỘT PHẢI: ỐNG PCCC & ĐẦU PHUN SPRINKLER (FIRE SYSTEM PIPE & SPRINKLER) -->
+  <g id="fire-pipe">
+    <!-- Red Fire Pipe Body -->
+    <rect x="350" y="140" width="52" height="240" rx="4" fill="url(#firePipeGrad)"/>
+    <!-- Specular Reflection -->
+    <rect x="362" y="140" width="8" height="240" fill="#ffffff" opacity="0.3"/>
+
+    <!-- Top Flange -->
+    <rect x="342" y="140" width="68" height="18" rx="3" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+    <circle cx="352" cy="149" r="2.5" fill="#fca5a5"/>
+    <circle cx="400" cy="149" r="2.5" fill="#fca5a5"/>
+
+    <!-- Sprinkler Branch Tee (Tê nhánh Sprinkler) -->
+    <rect x="344" y="250" width="64" height="16" rx="3" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+    <circle cx="354" cy="258" r="2.5" fill="#fca5a5"/>
+    <circle cx="398" cy="258" r="2.5" fill="#fca5a5"/>
+
+    <!-- Bottom Flange -->
+    <rect x="342" y="362" width="68" height="18" rx="3" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+    <circle cx="352" cy="371" r="2.5" fill="#fca5a5"/>
+    <circle cx="400" cy="371" r="2.5" fill="#fca5a5"/>
+
+    <!-- Brass Sprinkler Head on Right Side -->
+    <g transform="translate(402, 252)">
+      <!-- Arm & Nozzle -->
+      <path d="M 0 6 L 14 6 L 18 0 L 22 6 L 18 12 Z" fill="#eab308" stroke="#ca8a04" stroke-width="1"/>
+      <!-- Red Glass Bulb (Bóng thủy tinh cảm nhiệt) -->
+      <line x1="8" y1="6" x2="16" y2="6" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+      <!-- Deflector Plate (Đĩa phân phối nước) -->
+      <line x1="22" y1="-2" x2="22" y2="14" stroke="#ca8a04" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- ================= ELEMENT: TIA ĐIỆN & TIA SÉT (LIGHTNING ARCS & SPARKS) ================= -->
+  <g filter="url(#electricGlow)">
+    <!-- Electric Arc flashing from central V apex -->
+    <path d="M 256 290 L 268 250 L 248 240 L 266 195 L 252 195 L 272 150" 
+          fill="none" stroke="#fde047" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 256 290 L 268 250 L 248 240 L 266 195 L 252 195 L 272 150" 
+          fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+
+    <!-- Secondary Sparks -->
+    <path d="M 290 220 L 305 205 L 300 200 L 315 185" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="274,146 280,154 274,162 268,154" fill="#ffffff"/>
+    <polygon points="248,238 252,244 248,250 244,244" fill="#fef08a"/>
+    <circle cx="316" cy="184" r="3" fill="#ffffff"/>
+  </g>
+
+  <!-- Central Union Node (Khớp nối trung tâm kết nối 4 hệ) -->
+  <circle cx="256" cy="286" r="12" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+  <circle cx="256" cy="286" r="5" fill="#fef08a"/>
+
+  <!-- Subtitle Tag / Technical Label at Bottom -->
+  <g transform="translate(256, 436)" text-anchor="middle">
+    <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="900" letter-spacing="6" fill="#94a3b8">
+      MECHANICAL • ELECTRICAL • PLUMBING • FIRE
+    </text>
+  </g>
+</svg>

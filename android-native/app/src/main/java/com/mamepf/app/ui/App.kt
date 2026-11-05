@@ -8,11 +8,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -68,7 +70,6 @@ import com.mamepf.app.engine.StandardsData
 import com.mamepf.app.engine.VietnamEngine
 
 private const val HOME = "home"
-private const val LIST = "list/{discipline}"
 private const val CALC = "calc/{id}"
 private fun listRoute(d: Discipline) = "list/${d.name}"
 
@@ -83,17 +84,18 @@ fun MaMEPFApp() {
     val tools = remember { Tools.withRoutes(Tools.all.map { it.id }.filter(registry::has).toSet()) }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
-    val showBar = route == HOME || route == LIST
+    val showBar = route == HOME || route?.startsWith("list/") == true
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        bottomBar = { if (showBar) BottomTabs(nav, route, entry?.arguments?.getString("discipline")) },
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        bottomBar = { if (showBar) BottomTabs(nav, route) },
     ) { padding ->
         NavHost(nav, startDestination = HOME, modifier = Modifier.padding(padding)) {
             composable(HOME) { HomeScreen(tools, recent) { openTool(nav, recent, it) } }
-            composable(LIST) { back ->
-                val discipline = Discipline.valueOf(back.arguments!!.getString("discipline")!!)
-                ToolListScreen(tools, discipline) { openTool(nav, recent, it) }
+            // One destination per discipline: tabs sharing a route pattern would be treated as the same screen.
+            Discipline.entries.forEach { discipline ->
+                composable(listRoute(discipline)) { ToolListScreen(tools, discipline) { openTool(nav, recent, it) } }
             }
             composable(Tools.VIETNAM_ROUTE) { VietnamScreen(engine) { nav.popBackStack() } }
             composable(CALC) { back ->
@@ -111,7 +113,7 @@ private fun openTool(nav: NavHostController, recent: RecentTools, tool: Tool) {
 }
 
 @Composable
-private fun BottomTabs(nav: NavHostController, route: String?, discipline: String?) {
+private fun BottomTabs(nav: NavHostController, route: String?) {
     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
         val itemColors = NavigationBarItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.primaryContainer)
         NavigationBarItem(
@@ -123,7 +125,7 @@ private fun BottomTabs(nav: NavHostController, route: String?, discipline: Strin
         )
         Discipline.entries.forEach { d ->
             NavigationBarItem(
-                selected = route == LIST && discipline == d.name,
+                selected = route == listRoute(d),
                 onClick = { switchTab(nav, listRoute(d)) },
                 colors = itemColors,
                 icon = { Icon(d.icon, null) },
@@ -143,7 +145,13 @@ private fun switchTab(nav: NavHostController, route: String) {
 
 @Composable
 private fun Header() {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Box(
             Modifier.size(34.dp).background(MaterialTheme.colorScheme.primary, RoundedCornerShape(10.dp)),
             contentAlignment = Alignment.Center,

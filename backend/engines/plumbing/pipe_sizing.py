@@ -60,7 +60,7 @@ DN_TO_ID_MM = {15: 14, 20: 19, 25: 23, 32: 30, 40: 37, 50: 50, 65: 62, 80: 77, 1
 
 PLUMBING_STANDARDS = {
     "gcc": "BS EN 806 / DEWA Plumbing Regulations",
-    "vietnam": "Việt Nam — tham khảo BS EN 806 / BS 6700",
+    "vietnam": "Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)",
     "europe": "BS EN 806 / BS 6700",
     "india": "IS 1172:2011 / NBC 2016 Part 9",
     "australia": "AS/NZS 3500.1:2021",

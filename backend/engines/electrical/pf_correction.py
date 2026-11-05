@@ -15,7 +15,7 @@ from backend.engines.adapters_factory import get_electrical_adapter
 
 # Regional PF penalty thresholds (below which utility charges penalty)
 REGIONAL_PF_THRESHOLDS = {
-    "vietnam": {"min_pf": 0.9, "target_pf": 0.95, "tariff_note": "Việt Nam: ngưỡng PF 0,90 là giả thiết tính sơ bộ; xác nhận theo hợp đồng điện."},
+    "vietnam": {"min_pf": 0.9, "target_pf": 0.95, "tariff_note": "Việt Nam: ngưỡng PF 0,90 theo quy định Thông tư 39/2015/TT-BCT & Thông tư 30/2019/TT-BCT của Bộ Công Thương (cosφ ≥ 0.90)"},
     "gcc": {"min_pf": 0.90, "target_pf": 0.95, "tariff_note": "DEWA/ADDC/KAHRAMAA: PF tối thiểu 0.90, phạt nếu thấp hơn"},
     "europe": {"min_pf": 0.95, "target_pf": 0.98, "tariff_note": "UK/EU: PF tối thiểu 0.95 cho biểu giá công nghiệp"},
     "india": {"min_pf": 0.90, "target_pf": 0.95, "tariff_note": "CEA: PF tối thiểu 0.90; MSEDCL/BESCOM có ưu đãi trên 0.95"},

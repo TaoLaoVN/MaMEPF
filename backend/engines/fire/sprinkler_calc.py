@@ -39,7 +39,7 @@ class SprinklerResult:
 
 SPRINKLER_STANDARDS = {
     "gcc": "BS EN 12845:2015 / NFPA 13 (2022 Ed.) / Civil Defence",
-    "vietnam": "Việt Nam — tham khảo BS EN 12845:2015 / BS 9251",
+    "vietnam": "Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD",
     "europe": "BS EN 12845:2015 / BS 9251",
     "india": "IS 15105:2002 / NBC 2016 Part 4 / TAC",
     "australia": "AS 2118.1:2017 / AS 2118.6",

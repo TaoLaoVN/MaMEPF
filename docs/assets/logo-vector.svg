@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="50%" stop-color="#0d1b3e"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+
+    <!-- M Left Leg: Mechanical / Plumbing (Cyan to Deep Blue) -->
+    <linearGradient id="leftLegGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+
+    <!-- M Left Diagonal / Lightning: Electrical (Cyan to Electric Amber) -->
+    <linearGradient id="leftDiagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="60%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+
+    <!-- M Right Diagonal: Fire & Energy (Amber to Fire Red) -->
+    <linearGradient id="rightDiagGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="45%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+
+    <!-- M Right Leg: Conduit & Enclosure (Fire Red to Indigo) -->
+    <linearGradient id="rightLegGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="50%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+
+    <!-- Subtle Glow Filter -->
+    <filter id="mGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <radialGradient id="centerAura" cx="50%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Squircle Icon Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  
+  <!-- Outer subtle tech border -->
+  <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.2"/>
+
+  <!-- Radial Glow Behind Logo -->
+  <circle cx="256" cy="240" r="210" fill="url(#centerAura)"/>
+
+  <!-- Technical Engineering Compass & Circuit Grid (Fine aesthetic lines) -->
+  <g opacity="0.12" stroke="#38bdf8" stroke-width="1.5" fill="none">
+    <circle cx="256" cy="245" r="165" stroke-dasharray="4 8"/>
+    <circle cx="256" cy="245" r="195"/>
+    <line x1="256" y1="36" x2="256" y2="456" stroke-dasharray="6 6"/>
+    <line x1="48" y1="245" x2="464" y2="245" stroke-dasharray="6 6"/>
+  </g>
+
+  <!-- Central Emblem: Stylized Geometric Letter M with MEP Integration -->
+  <g filter="url(#mGlow)">
+    <!-- Left Pillar (Mechanical & Plumbing Trunk) -->
+    <path d="M 104 368 L 104 156 C 104 142 115 132 129 132 L 151 132 C 165 132 176 142 176 156 L 176 368 C 176 376 168 382 160 382 L 120 382 C 111 382 104 376 104 368 Z" 
+          fill="url(#leftLegGrad)"/>
+
+    <!-- Left Diagonal to Center V (Electrical Power Bolt) -->
+    <path d="M 166 142 L 256 296 L 256 348 L 140 156 C 134 146 142 134 154 134 L 166 142 Z" 
+          fill="url(#leftDiagGrad)"/>
+
+    <!-- Right Diagonal from Center V (Thermal & Energy Chevron) -->
+    <path d="M 256 296 L 346 142 L 358 134 C 370 134 378 146 372 156 L 256 348 Z" 
+          fill="url(#rightDiagGrad)"/>
+
+    <!-- Right Pillar (Structural & Fire Protection Trunk) -->
+    <path d="M 336 156 C 336 142 347 132 361 132 L 383 132 C 397 132 408 142 408 156 L 408 368 C 408 376 401 382 392 382 L 352 382 C 343 382 336 376 336 368 Z" 
+          fill="url(#rightLegGrad)"/>
+
+    <!-- Electrical Spark / Conduit Core Accent at Central Apex -->
+    <polygon points="256,220 270,258 256,282 242,258" fill="#fef08a"/>
+    <circle cx="256" cy="258" r="4" fill="#ffffff"/>
+  </g>
+
+  <!-- 4 Discipline Core Dots (M - E - P - F) at Base -->
+  <g transform="translate(0, 420)">
+    <!-- Mechanical (HVAC): Cyan -->
+    <circle cx="166" cy="0" r="7" fill="#38bdf8"/>
+    <!-- Electrical: Amber -->
+    <circle cx="226" cy="0" r="7" fill="#f59e0b"/>
+    <!-- Plumbing: Blue -->
+    <circle cx="286" cy="0" r="7" fill="#3b82f6"/>
+    <!-- Fire: Red -->
+    <circle cx="346" cy="0" r="7" fill="#ef4444"/>
+    
+    <!-- Fine Connector Line linking the disciplines -->
+    <line x1="166" y1="0" x2="346" y2="0" stroke="#64748b" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="2 4"/>
+  </g>
+</svg>

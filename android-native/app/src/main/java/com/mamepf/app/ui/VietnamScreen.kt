@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.RemoveCircleOutline
+import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -53,8 +54,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -122,8 +125,10 @@ fun VietnamScreen(engine: VietnamEngine, onBack: () -> Unit) {
     var error by remember { mutableStateOf<String?>(null) }
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
 
     fun calculate() {
+        focusManager.clearFocus()
         val body = mutableMapOf<String, Any?>()
         for (f in ALL_NUMBERS) {
             val raw = values[f.key].orEmpty().trim().replace(',', '.')
@@ -154,6 +159,23 @@ fun VietnamScreen(engine: VietnamEngine, onBack: () -> Unit) {
             TopAppBar(
                 title = { Text("Chọn dây dẫn & CB", fontWeight = FontWeight.Bold, fontSize = 18.sp) },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Quay lại") } },
+                actions = {
+                    IconButton(onClick = {
+                        values.clear()
+                        ALL_NUMBERS.forEach { values[it.key] = it.default }
+                        choices["phases"] = "3"
+                        choices["cable_type"] = "XLPE_CU"
+                        choices["installation_method"] = "C"
+                        choices["circuit_type"] = "power"
+                        choices["earthing_system"] = ""
+                        choices["circuit_role"] = "final"
+                        result = null
+                        error = null
+                        focusManager.clearFocus()
+                    }) {
+                        Icon(Icons.Outlined.RestartAlt, "Đặt lại mặc định")
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             )
         },
@@ -183,7 +205,11 @@ fun VietnamScreen(engine: VietnamEngine, onBack: () -> Unit) {
                 Choice("Vai trò mạch", listOf("final" to "Mạch cuối", "distribution" to "Mạch phân phối"), choices, "circuit_role")
                 EARTHING.forEach { NumberInput(it, values) }
             }
-            Section("Giả thiết tính toán") { ASSUMPTIONS.forEach { NumberInput(it, values) } }
+            Section("Giả thiết tính toán") {
+                ASSUMPTIONS.forEachIndexed { i, numField ->
+                    NumberInput(numField, values, imeAction = if (i == ASSUMPTIONS.lastIndex) ImeAction.Done else ImeAction.Next)
+                }
+            }
 
             Button(onClick = ::calculate, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)) {
                 Text("Tính dây & CB", fontWeight = FontWeight.Bold)
@@ -223,14 +249,14 @@ internal fun Section(title: String, initiallyOpen: Boolean = false, content: @Co
 }
 
 @Composable
-private fun NumberInput(field: NumField, values: MutableMap<String, String>) {
+private fun NumberInput(field: NumField, values: MutableMap<String, String>, imeAction: ImeAction = ImeAction.Next) {
     OutlinedTextField(
         value = values[field.key].orEmpty(),
         onValueChange = { values[field.key] = it },
         label = { Text(field.label) },
         supportingText = field.hint?.let { { Text(it) } },
         singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = imeAction),
         shape = RoundedCornerShape(14.dp),
         modifier = Modifier.fillMaxWidth(),
     )

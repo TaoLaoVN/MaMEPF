@@ -93,7 +93,7 @@ SOLAR_GAIN_W_M2 = {
 }
 
 DESIGN_CONDITIONS = {
-    "vietnam": {"db": 35, "wb": 28, "indoor_db": 24, "indoor_rh": 50, "standard": "Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới"},
+    "vietnam": {"db": 35, "wb": 28, "indoor_db": 24, "indoor_rh": 50, "standard": "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới"},
     "gcc":       {"db": 46, "wb": 28, "indoor_db": 24, "indoor_rh": 50, "standard": "ASHRAE 55 / CIBSE A / DEWA"},
     "europe":    {"db": 32, "wb": 23, "indoor_db": 24, "indoor_rh": 50, "standard": "EN 15251 / CIBSE Guide A"},
     "india":     {"db": 42, "wb": 28, "indoor_db": 24, "indoor_rh": 55, "standard": "NBC 2016 Part 8 / ASHRAE 55"},

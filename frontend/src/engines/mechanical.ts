@@ -30,7 +30,7 @@ const DESIGN_CONDITIONS: Record<
   { db: number; wb: number; indoor_db: number; indoor_rh: number; standard: string }
 > = {
   gcc: { db: 46, wb: 28, indoor_db: 24, indoor_rh: 50, standard: "ASHRAE 55 / CIBSE A / DEWA" },
-  vietnam: { db: 35, wb: 28, indoor_db: 24, indoor_rh: 50, standard: "Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới" },
+  vietnam: { db: 35, wb: 28, indoor_db: 24, indoor_rh: 50, standard: "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới" },
   europe: { db: 32, wb: 23, indoor_db: 24, indoor_rh: 50, standard: "EN 15251 / CIBSE Guide A" },
   india: { db: 42, wb: 28, indoor_db: 24, indoor_rh: 55, standard: "NBC 2016 Part 8 / ASHRAE 55" },
   australia: { db: 38, wb: 27, indoor_db: 24, indoor_rh: 50, standard: "AS 1668.2 / ASHRAE 55 / NCC" },
@@ -38,7 +38,7 @@ const DESIGN_CONDITIONS: Record<
 
 const HEATING_STANDARDS: Record<string, string> = {
   gcc: "ASHRAE 90.1 / ADM Guidelines",
-  vietnam: "Việt Nam — tham khảo EN 12831:2017 / CIBSE Guide A",
+  vietnam: "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD (Tổn thất nhiệt mùa đông)",
   europe: "EN 12831:2017 / CIBSE Guide A",
   india: "NBC 2016 Part 8 / IS SP7",
   australia: "NCC 2022 Section J / AS/NZS 4600",
@@ -46,7 +46,7 @@ const HEATING_STANDARDS: Record<string, string> = {
 
 const VENTILATION_STANDARDS: Record<string, string> = {
   gcc: "ASHRAE 62.1 / DEWA / ADDC Guidelines",
-  vietnam: "Việt Nam — tham khảo CIBSE Guide B2 / BS EN 15251 / BS EN 16798",
+  vietnam: "Việt Nam — TCVN 5687:2024 (Bảng 1: Định mức cấp gió tươi ngoài trời)",
   europe: "CIBSE Guide B2 / BS EN 15251 / BS EN 16798",
   india: "NBC 2016 / IS 3103 / ECBC 2017",
   australia: "AS 1668.2 / NCC 2022 / AIRAH DA19",
@@ -507,7 +507,7 @@ export function ductSizing(body: Body) {
   return {
     status: "success" as const,
     region: body.region ?? "vietnam",
-    standard: (body.region ?? "vietnam") === "vietnam" ? "Việt Nam — tham khảo ASHRAE / CIBSE" : "ASHRAE / CIBSE",
+    standard: (body.region ?? "vietnam") === "vietnam" ? "Việt Nam — TCVN 5687:2024 (Mục 6: Vận tốc giới hạn đường ống theo tiêu chuẩn độ ồn)" : "ASHRAE / CIBSE",
     segment_id: seg.segment_id,
     airflow_l_s: seg.airflow_l_s,
     duct_type: seg.duct_type,

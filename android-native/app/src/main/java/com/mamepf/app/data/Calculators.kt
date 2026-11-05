@@ -67,7 +67,7 @@ internal fun select(name: String, label: String, default: String, vararg options
 
 internal val REGION_FIELD = select(
     "region", "Khu vực", "vietnam",
-    "vietnam" to "Việt Nam — Cơ sở tính toán Việt Nam",
+    "vietnam" to "Việt Nam — Tiêu chuẩn Việt Nam (TCVN / QCVN)",
     "gcc" to "GCC (UAE · Ả Rập Xê Út · Qatar · Kuwait) — BS 7671 / IEC 60364",
     "europe" to "Châu Âu / Vương quốc Anh — BS 7671:2018+A2:2022",
     "india" to "Ấn Độ — IS 3961 / IS 732",
@@ -81,7 +81,7 @@ internal fun row(vararg pairs: Pair<String, String>) = mapOf(*pairs)
 
 fun electricalSpecs(engine: ElectricalEngine): List<CalcSpec> = listOf(
     CalcSpec(
-        id = "voltage-drop", title = "Sụt áp", standard = "IEC 60364-5-52 / BS 7671 Phụ lục 4",
+        id = "voltage-drop", title = "Sụt áp", standard = "TCVN 7447-5-52 / IEC 60364-5-52",
         blurb = "Sụt áp cho tiết diện cáp đã biết, kèm khuyến nghị nâng cỡ nếu vượt giới hạn theo khu vực.",
         fields = listOf(
             REGION_FIELD,
@@ -107,7 +107,7 @@ fun electricalSpecs(engine: ElectricalEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "maximum-demand", title = "Nhu cầu điện tối đa", standard = "IEE / DEWA / IS 18-1",
+        id = "maximum-demand", title = "Nhu cầu điện tối đa", standard = "TCVN / IEE / DEWA / IS 18-1",
         blurb = "Nhu cầu điện tối đa và công suất máy biến áp khuyến nghị từ bảng tải có tính hệ số đồng thời.",
         fields = listOf(
             REGION_FIELD,
@@ -140,7 +140,7 @@ fun electricalSpecs(engine: ElectricalEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "short-circuit", title = "Ngắn mạch", standard = "IEC 60909",
+        id = "short-circuit", title = "Ngắn mạch", standard = "TCVN 7447-4-43 / IEC 60909",
         blurb = "Dòng ngắn mạch dự kiến theo phương pháp tổng trở, kèm kiểm tra nhiệt CPC (adiabatic).",
         fields = listOf(
             REGION_FIELD,
@@ -164,7 +164,7 @@ fun electricalSpecs(engine: ElectricalEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "lighting", title = "Thiết kế chiếu sáng", standard = "EN 12464-1 / CIBSE",
+        id = "lighting", title = "Thiết kế chiếu sáng", standard = "TCVN 7114 / QCVN 09 / EN 12464-1",
         blurb = "Số lượng đèn theo phương pháp thông lượng và mật độ công suất chiếu sáng đối chiếu giới hạn LPD theo khu vực.",
         fields = listOf(
             REGION_FIELD,
@@ -193,7 +193,7 @@ fun electricalSpecs(engine: ElectricalEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "pf-correction", title = "Bù công suất phản kháng", standard = "IEC 60831",
+        id = "pf-correction", title = "Bù công suất phản kháng", standard = "TT 39/2015/TT-BCT / IEC 60831",
         blurb = "Công suất tụ bù kVAr để đạt hệ số công suất mục tiêu, kèm mức giảm dòng và tiết kiệm.",
         fields = listOf(
             REGION_FIELD,
@@ -216,7 +216,7 @@ fun electricalSpecs(engine: ElectricalEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "generator-sizing", title = "Chọn công suất máy phát", standard = "ISO 8528",
+        id = "generator-sizing", title = "Chọn công suất máy phát", standard = "TCVN 9729 / ISO 8528",
         blurb = "Công suất máy phát dự phòng/liên tục từ bảng tải, có tính hệ số giảm định mức theo độ cao và nhiệt độ.",
         fields = listOf(
             REGION_FIELD,
@@ -252,7 +252,7 @@ fun electricalSpecs(engine: ElectricalEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "ups-sizing", title = "Chọn công suất UPS", standard = "IEC 62040",
+        id = "ups-sizing", title = "Chọn công suất UPS", standard = "TCVN 11324 / IEC 62040",
         blurb = "Công suất UPS, phương án dự phòng và thời gian tự vận hành của pin từ bảng tải quan trọng.",
         fields = listOf(
             REGION_FIELD,
@@ -283,7 +283,7 @@ fun electricalSpecs(engine: ElectricalEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "panel-schedule", title = "Bảng tủ phân phối", standard = "BS 7671 / IS 732 / AS 3000",
+        id = "panel-schedule", title = "Bảng tủ phân phối", standard = "TCVN 7447 / BS 7671 / AS 3000",
         blurb = "Bảng tính tổng với tính chọn tiết diện cáp từng mạch và cân bằng pha.",
         fields = listOf(
             REGION_FIELD,

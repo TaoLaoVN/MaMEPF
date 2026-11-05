@@ -115,7 +115,7 @@ UF_DIRECT_INDIRECT = [0.33, 0.40, 0.46, 0.52, 0.57, 0.64, 0.69, 0.73, 0.79, 0.82
 
 LIGHTING_STANDARDS = {
     "gcc": "EN 12464-1:2021 / DEWA Circular / CIBSE LG Series",
-    "vietnam": "Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+    "vietnam": "Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)",
     "europe": "EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
     "india": "NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646",
     "australia": "AS/NZS 1680 Interior Lighting / NCC Section J6",

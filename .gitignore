@@ -82,6 +82,10 @@ out/
 *.key
 *.cert
 secrets.toml
+*.jks
+keystore.properties
+*keystore*.txt
+*KEYSTORE*.txt
 
 # Internal workspace scripts
 scripts/package.json

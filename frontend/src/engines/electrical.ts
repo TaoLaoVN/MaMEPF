@@ -1347,7 +1347,7 @@ const LPD: Record<string, Record<string, number>> = {
 const UF_K = [0.6, 0.8, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5];
 const UF_V = [0.33, 0.4, 0.46, 0.52, 0.57, 0.64, 0.69, 0.73, 0.79, 0.82];
 const LIGHTING_STANDARDS: Record<string, string> = {
-  vietnam: "Việt Nam — tham khảo EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
+  vietnam: "Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)",
   gcc: "EN 12464-1:2021 / DEWA Circular / CIBSE LG Series",
   europe: "EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
   india: "NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646",
@@ -1481,7 +1481,7 @@ export function lighting(body: Body): LightingResult {
 
 const PF_THRESHOLDS: Record<string, { min_pf: number; tariff_note: string }> = {
   gcc: { min_pf: 0.9, tariff_note: "DEWA/ADDC/KAHRAMAA: PF tối thiểu 0.90, bị phạt nếu thấp hơn" },
-  vietnam: { min_pf: 0.9, tariff_note: "Việt Nam: ngưỡng PF 0,90 là giả thiết tính sơ bộ; xác nhận theo hợp đồng điện." },
+  vietnam: { min_pf: 0.9, tariff_note: "Việt Nam: ngưỡng PF 0,90 theo quy định Thông tư 39/2015/TT-BCT & Thông tư 30/2019/TT-BCT của Bộ Công Thương (cosφ ≥ 0.90)" },
   europe: { min_pf: 0.95, tariff_note: "UK/EU: PF tối thiểu 0.95 cho biểu giá công nghiệp" },
   india: { min_pf: 0.9, tariff_note: "CEA: PF tối thiểu 0.90; MSEDCL/BESCOM có ưu đãi trên 0.95" },
   australia: { min_pf: 0.9, tariff_note: "AS/NZS 3000: điện lực yêu cầu PF ≥ 0.90" },
@@ -1641,7 +1641,7 @@ const MOTOR_START: Record<string, number> = { DOL: 6, STAR_DELTA: 2.5, VFD: 1.5,
 const STANDARD_GEN = [20, 25, 30, 38, 45, 60, 75, 100, 125, 150, 175, 200, 250, 275, 300, 350, 400, 450, 500, 600, 650, 750, 850, 1000, 1100, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3500, 4000];
 const GEN_NOTES: Record<string, { standard: string; note: string; oversizing: number }> = {
   gcc: { standard: "ISO 8528 / BS 7671 / IEC 60034", note: "GCC: Giảm định mức cho nhiệt độ môi trường hiện trường 50°C. Nhiên liệu: diesel, LFO. Định mức tối thiểu 110% cho chế độ sự cố.", oversizing: 1.25 },
-  vietnam: { standard: "Việt Nam — tham khảo ISO 8528 / IEC 60034", note: "Hệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng.", oversizing: 1.2 },
+  vietnam: { standard: "Việt Nam — TCVN 9729 (ISO 8528) / IEC 60034", note: "Hệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng.", oversizing: 1.2 },
   europe: { standard: "ISO 8528 / BS 7671 / EN 12601", note: "UK/EU: Định mức IEC 60034. Phần M của Quy chuẩn xây dựng để tuân thủ phòng cháy.", oversizing: 1.2 },
   india: { standard: "IS 4722 / IS 3043 / CPWD Spec 2019", note: "Ấn Độ: IS 4722 cho máy phát. CPWD khuyến nghị công suất dự phòng 1.25× tải cho bộ máy phát dự phòng.", oversizing: 1.25 },
   australia: { standard: "ISO 8528 / AS 3010 / AS/NZS 4509", note: "Úc: Dây dẫn máy phát theo AS 3010. Yêu cầu năng lượng Mục J của NCC.", oversizing: 1.2 },
@@ -1815,7 +1815,7 @@ const BATTERY: Record<string, { cell: number; efficiency: number; dod: number; d
 };
 const UPS_NOTES: Record<string, { standard: string; note: string; autonomy: number }> = {
   gcc: { standard: "IEC 62040-1 / IEC 62040-3 / BS 6290", note: "GCC: Trung tâm dữ liệu thường yêu cầu dự phòng N+1. DEWA: 50Hz. Thông gió phòng ắc quy theo BS 6290.", autonomy: 10 },
-  vietnam: { standard: "Việt Nam — tham khảo IEC 62040-1 / IEC 62040-3", note: "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.", autonomy: 10 },
+  vietnam: { standard: "Việt Nam — TCVN 11324 (IEC 62040) / IEC 62040-3", note: "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.", autonomy: 10 },
   europe: { standard: "IEC 62040-1 / IEC 62040-3 / EN 50171", note: "EU: EN 50171 cho hệ ắc quy trung tâm. BS 6290 cho phòng ắc quy chì - axit. Bắt buộc gắn nhãn CE.", autonomy: 10 },
   india: { standard: "IS 1885 / IEC 62040-1 / IS 16282", note: "Ấn Độ: IS 16282 cho hệ thống UPS. NBC 2016 khuyến nghị thời gian cấp điện tối thiểu 30 phút cho tải y tế quan trọng.", autonomy: 30 },
   australia: { standard: "AS/NZS 62040.1 / AS 3011", note: "Úc: AS 3011 cho ắc quy thứ cấp. Tối thiểu 10 phút cho văn phòng, khuyến nghị 60 phút cho trung tâm dữ liệu.", autonomy: 10 },

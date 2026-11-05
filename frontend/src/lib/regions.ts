@@ -8,7 +8,7 @@ export interface Region {
 }
 
 export const REGIONS: Region[] = [
-  { code: "vietnam", name: "Vietnam", short: "Vietnam", shortVi: "Việt Nam", standard: "Cơ sở tính toán Việt Nam", flag: "🇻🇳" },
+  { code: "vietnam", name: "Vietnam", short: "Vietnam", shortVi: "Việt Nam", standard: "Tiêu chuẩn Việt Nam (TCVN / QCVN)", flag: "🇻🇳" },
   { code: "gcc", name: "GCC (UAE · KSA · Qatar · Kuwait)", short: "GCC", shortVi: "GCC (UAE · Ả Rập Xê Út · Qatar · Kuwait)", standard: "BS 7671 / IEC 60364", flag: "🇦🇪" },
   { code: "europe", name: "Europe / United Kingdom", short: "Europe", shortVi: "Châu Âu / Vương quốc Anh", standard: "BS 7671:2018+A2:2022", flag: "🇪🇺" },
   { code: "india", name: "India", short: "India", shortVi: "Ấn Độ", standard: "IS 3961 / IS 732", flag: "🇮🇳" },

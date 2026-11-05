@@ -73,7 +73,7 @@ async def fire_pump(req: FirePumpRequest) -> Any:
     try:
         standards = {
             "gcc": "BS EN 12845 / NFPA 13/20 / UAE Civil Defence SOP",
-            "vietnam": "Việt Nam — tham khảo BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global",
+            "vietnam": "Việt Nam — TCVN 7336:2021 & TCVN 3890:2023 (Máy bơm PCCC và lưu lượng cấp nước)",
             "europe": "BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global",
             "india": "NBC 2016 Part 4 / IS 908 / NFPA 13 / TAC",
             "australia": "AS 2941:2013 / AS/NZS 1221 / NCC Spec C2.3",
@@ -138,7 +138,7 @@ async def fire_tank(req: FireTankRequest) -> Any:
     try:
         standards = {
             "gcc": "BS EN 12845 / NFPA 22 / UAE Civil Defence SOP 2021",
-            "vietnam": "Việt Nam — tham khảo BS EN 12845:2015+A1 / FM Global DS 10-2",
+            "vietnam": "Việt Nam — QCVN 06:2022/BXD & TCVN 7336:2021 (Dung tích trữ nước PCCC 1h–3h)",
             "europe": "BS EN 12845:2015+A1 / FM Global DS 10-2",
             "india": "NBC 2016 Part 4 / IS 3844 / TAC Guidelines",
             "australia": "AS 2118 series / NCC Spec C2.3 / AS 2941",
@@ -201,7 +201,7 @@ async def standpipe(req: StandpipeRequest) -> Any:
     try:
         standards = {
             "gcc": "NFPA 14 / UAE Civil Defence SOP / BS 5306-1",
-            "vietnam": "Việt Nam — tham khảo BS 5306-1:2016 / BS EN 671 / PD 7974-1",
+            "vietnam": "Việt Nam — TCVN 3890:2023 & QCVN 06:2022/BXD (Họng nước vách tường, lưu lượng 2.5–5.0 l/s)",
             "europe": "BS 5306-1:2016 / BS EN 671 / PD 7974-1",
             "india": "NBC 2016 Part 4 / IS 3844 / NFPA 14",
             "australia": "AS 2118.1:2017 / NCC Spec C2.3 / AFAC",

@@ -20,6 +20,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -51,7 +52,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -100,8 +103,10 @@ fun CalculatorScreen(spec: CalcSpec, onBack: () -> Unit) {
     var error by remember(spec.id) { mutableStateOf<String?>(null) }
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
 
     fun calculate() {
+        focusManager.clearFocus()
         try {
             val body = LinkedHashMap<String, Any?>()
             spec.fields.forEach { body[it.name] = payloadValue(it, values[it.name].orEmpty(), it.label) }
@@ -125,6 +130,19 @@ fun CalculatorScreen(spec: CalcSpec, onBack: () -> Unit) {
             TopAppBar(
                 title = { Text(spec.title, fontWeight = FontWeight.Bold, fontSize = 18.sp) },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Quay lại") } },
+                actions = {
+                    IconButton(onClick = {
+                        values.clear()
+                        spec.fields.forEach { values[it.name] = it.default }
+                        rows.clear()
+                        spec.rows?.default?.forEach { rows.add(mutableStateMapOf<String, String>().apply { putAll(it) }) }
+                        result = null
+                        error = null
+                        focusManager.clearFocus()
+                    }) {
+                        Icon(Icons.Outlined.RestartAlt, "Đặt lại mặc định")
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             )
         },
@@ -136,8 +154,14 @@ fun CalculatorScreen(spec: CalcSpec, onBack: () -> Unit) {
             Text(spec.blurb, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(spec.standard, fontSize = 12.sp, color = MaterialTheme.colorScheme.outline)
             Section("Thông số", initiallyOpen = true) {
-                spec.fields.forEach { f ->
-                    FieldInput(f, values[f.name].orEmpty(), f.optionsFor?.invoke(values)) { v -> values[f.name] = v }
+                spec.fields.forEachIndexed { index, f ->
+                    val isLast = index == spec.fields.lastIndex && spec.rows == null
+                    FieldInput(
+                        f,
+                        values[f.name].orEmpty(),
+                        f.optionsFor?.invoke(values),
+                        imeAction = if (isLast) ImeAction.Done else ImeAction.Next,
+                    ) { v -> values[f.name] = v }
                 }
             }
             spec.rows?.let { rs -> RowsEditor(rs, rows) }
@@ -163,9 +187,19 @@ private fun RowsEditor(rs: RowsSpec, rows: MutableList<SnapshotStateMap<String, 
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("${rs.label} ${index + 1}", fontWeight = FontWeight.SemiBold, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                        IconButton(onClick = { rows.removeAt(index) }) { Icon(Icons.Outlined.Delete, "Xóa dòng") }
+                        if (rows.size > 1) {
+                            IconButton(onClick = { rows.removeAt(index) }) { Icon(Icons.Outlined.Delete, "Xóa dòng") }
+                        }
                     }
-                    rs.itemFields.forEach { f -> FieldInput(f, row[f.name].orEmpty(), null) { v -> row[f.name] = v } }
+                    rs.itemFields.forEachIndexed { fieldIndex, f ->
+                        val isLast = fieldIndex == rs.itemFields.lastIndex && index == rows.lastIndex
+                        FieldInput(
+                            f,
+                            row[f.name].orEmpty(),
+                            null,
+                            imeAction = if (isLast) ImeAction.Done else ImeAction.Next,
+                        ) { v -> row[f.name] = v }
+                    }
                 }
             }
         }
@@ -184,7 +218,13 @@ private fun RowsEditor(rs: RowsSpec, rows: MutableList<SnapshotStateMap<String, 
 }
 
 @Composable
-private fun FieldInput(field: FieldSpec, value: String, dynamicOptions: List<Opt>?, onChange: (String) -> Unit) {
+private fun FieldInput(
+    field: FieldSpec,
+    value: String,
+    dynamicOptions: List<Opt>?,
+    imeAction: ImeAction = ImeAction.Next,
+    onChange: (String) -> Unit,
+) {
     when (field.type) {
         FieldType.SELECT -> {
             val options = dynamicOptions ?: field.options
@@ -201,7 +241,10 @@ private fun FieldInput(field: FieldSpec, value: String, dynamicOptions: List<Opt
             label = { Text(field.label) },
             supportingText = field.hint?.let { { Text(it) } },
             singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = if (field.type == FieldType.NUMBER) KeyboardType.Decimal else KeyboardType.Text),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = if (field.type == FieldType.NUMBER) KeyboardType.Decimal else KeyboardType.Text,
+                imeAction = imeAction,
+            ),
             shape = RoundedCornerShape(14.dp),
             modifier = Modifier.fillMaxWidth(),
         )

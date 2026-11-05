@@ -36,19 +36,19 @@ private class Cond(val db: Double, val wb: Double, val indoorDb: Double, val ind
 
 private val DESIGN = mapOf(
     "gcc" to Cond(46.0, 28.0, 24.0, 50.0, "ASHRAE 55 / CIBSE A / DEWA"),
-    "vietnam" to Cond(35.0, 28.0, 24.0, 50.0, "Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới"),
+    "vietnam" to Cond(35.0, 28.0, 24.0, 50.0, "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới"),
     "europe" to Cond(32.0, 23.0, 24.0, 50.0, "EN 15251 / CIBSE Guide A"),
     "india" to Cond(42.0, 28.0, 24.0, 55.0, "NBC 2016 Part 8 / ASHRAE 55"),
     "australia" to Cond(38.0, 27.0, 24.0, 50.0, "AS 1668.2 / ASHRAE 55 / NCC"),
 )
 
 private val HEATING_STANDARDS = mapOf(
-    "gcc" to "ASHRAE 90.1 / ADM Guidelines", "vietnam" to "Việt Nam — tham khảo EN 12831:2017 / CIBSE Guide A",
+    "gcc" to "ASHRAE 90.1 / ADM Guidelines", "vietnam" to "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD (Tổn thất nhiệt mùa đông)",
     "europe" to "EN 12831:2017 / CIBSE Guide A", "india" to "NBC 2016 Part 8 / IS SP7", "australia" to "NCC 2022 Section J / AS/NZS 4600",
 )
 
 private val VENTILATION_STANDARDS = mapOf(
-    "gcc" to "ASHRAE 62.1 / DEWA / ADDC Guidelines", "vietnam" to "Việt Nam — tham khảo CIBSE Guide B2 / BS EN 15251 / BS EN 16798",
+    "gcc" to "ASHRAE 62.1 / DEWA / ADDC Guidelines", "vietnam" to "Việt Nam — TCVN 5687:2024 (Bảng 1: Định mức cấp gió tươi ngoài trời)",
     "europe" to "CIBSE Guide B2 / BS EN 15251 / BS EN 16798", "india" to "NBC 2016 / IS 3103 / ECBC 2017",
     "australia" to "AS 1668.2 / NCC 2022 / AIRAH DA19",
 )
@@ -290,7 +290,7 @@ class MechanicalEngine {
         val region = (map["region"] as? String) ?: "vietnam"
         return linkedMapOf(
             "status" to "success", "region" to region,
-            "standard" to (if (region == "vietnam") "Việt Nam — tham khảo ASHRAE / CIBSE" else "ASHRAE / CIBSE"),
+            "standard" to (if (region == "vietnam") "Việt Nam — TCVN 5687:2024 (Mục 6: Vận tốc giới hạn đường ống theo tiêu chuẩn độ ồn)" else "ASHRAE / CIBSE"),
             "segment_id" to segmentId, "airflow_l_s" to airflow, "duct_type" to ductType, "velocity_m_s" to velocity,
             "diameter_mm" to diameterMm, "width_mm" to widthMm, "height_mm" to heightMm, "hydraulic_diameter_mm" to hydraulicMm,
             "pressure_drop_pa_m" to pressure, "duct_area_m2" to ductArea,

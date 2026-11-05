@@ -10,28 +10,28 @@ private val DN_TO_ID_MM = mapOf(15 to 14, 20 to 19, 25 to 23, 32 to 30, 40 to 37
 private val DRAIN_DN = listOf(50, 75, 100, 150, 200, 250, 300)
 
 private val PLUMBING_STANDARDS = mapOf(
-    "gcc" to "BS EN 806 / DEWA Plumbing Regulations", "vietnam" to "Việt Nam — tham khảo BS EN 806 / BS 6700",
+    "gcc" to "BS EN 806 / DEWA Plumbing Regulations", "vietnam" to "Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)",
     "europe" to "BS EN 806 / BS 6700", "india" to "IS 1172:2011 / NBC 2016 Part 9", "australia" to "AS/NZS 3500.1:2021",
 )
 private val DRAIN_STANDARDS = mapOf(
-    "gcc" to "BS EN 12056 / UAE Civil Defence Regs", "vietnam" to "Việt Nam — tham khảo BS EN 12056-2:2000 / EN 12056-3",
+    "gcc" to "BS EN 12056 / UAE Civil Defence Regs", "vietnam" to "Việt Nam — TCVN 4474:1987 (Thoát nước bên trong - Độ dốc tối thiểu và độ đầy giới hạn)",
     "europe" to "BS EN 12056-2:2000 / EN 12056-3", "india" to "IS 1742:1983 / NBC 2016 Part 9", "australia" to "AS/NZS 3500.2:2021 / NCC",
 )
 private val PUMP_STANDARDS = mapOf(
-    "gcc" to "CIBSE Guide C / ASHRAE Applications / BS EN 806", "vietnam" to "Việt Nam — tham khảo CIBSE Guide C / BS EN 806-3 / BREEAM",
+    "gcc" to "CIBSE Guide C / ASHRAE Applications / BS EN 806", "vietnam" to "Việt Nam — TCVN 4513:1988 (Mục 6: Trạm bơm và áp lực tự do cấp nước)",
     "europe" to "CIBSE Guide C / BS EN 806-3 / BREEAM", "india" to "IS 1011 / NBC 2016 / BIS Standards",
     "australia" to "AS 2941:2013 / AS/NZS 3500 / AIRAH DA",
 )
 private val STD_MOTORS = listOf(0.18, 0.25, 0.37, 0.55, 0.75, 1.1, 1.5, 2.2, 3.0, 4.0, 5.5, 7.5, 11.0, 15.0, 18.5, 22.0, 30.0, 37.0, 45.0, 55.0, 75.0, 90.0, 110.0)
 private val HW_STANDARDS = mapOf(
-    "gcc" to "CIBSE TM13 / Dubai Municipality / BS 6700", "vietnam" to "Việt Nam — tham khảo CIBSE Guide W / BS EN 806-2 / L8 Legionella",
+    "gcc" to "CIBSE TM13 / Dubai Municipality / BS 6700", "vietnam" to "Việt Nam — TCVN 4513:1988 (Chương 7: Cấp nước nóng sinh hoạt 50–60 °C)",
     "europe" to "CIBSE Guide W / BS EN 806-2 / L8 Legionella", "india" to "IS 2065:1983 / NBC 2016 Part 9 / BEE Star Rating",
     "australia" to "AS/NZS 3500.4:2021 / NCC Volume One / WELS",
 )
 private val HW_TANKS = listOf(100.0, 150.0, 200.0, 300.0, 400.0, 500.0, 750.0, 1000.0, 1500.0, 2000.0, 3000.0)
 private val RAIN_STANDARDS = mapOf(
     "gcc" to "BS 8515:2009+A1:2013 / Dubai Green Building Regulations / Estidama Pearl",
-    "vietnam" to "Việt Nam — tham khảo BS 8515:2009+A1:2013 / BS EN 16941-1:2018 / CIRIA C626",
+    "vietnam" to "Việt Nam — TCVN 4474:1987 / QCVN 02:2022/BXD (Cường độ mưa và thu gom nước mưa)",
     "europe" to "BS 8515:2009+A1:2013 / BS EN 16941-1:2018 / CIRIA C626",
     "india" to "NBC 2016 Part 9 / IS 15797 / CGWB Rainwater Harvesting Manual",
     "australia" to "AS/NZS 3500.1 / NCC Volume One / BASIX / AS 4020",
@@ -46,7 +46,7 @@ private val RAIN_REQUIREMENTS = mapOf(
 private val RAIN_TANKS = listOf(2.0, 3.0, 5.0, 7.5, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 75.0, 100.0)
 private val TANK_STANDARDS = mapOf(
     "gcc" to "BS EN 806-2 / Dubai Municipality Guidelines / NFPA 22 / CIBSE Guide G",
-    "vietnam" to "Việt Nam — tham khảo BS EN 806-2:2005 / BS 6700 / WRAS / BS EN 12845",
+    "vietnam" to "Việt Nam — TCVN 4513:1988 (Mục 5: Bể chứa nước ngầm và két nước mái sinh hoạt)",
     "europe" to "BS EN 806-2:2005 / BS 6700 / WRAS / BS EN 12845",
     "india" to "IS 1172:1993 / NBC 2016 Part 9 / IS 9668 / CPWD Plumbing Manual",
     "australia" to "AS/NZS 3500.1:2018 / NCC Volume One / AS 2118.1",

@@ -1,6 +1,6 @@
 {
   "name": "mamepf",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "MaMEPF — MEP calculations for electrical, HVAC, plumbing and fire protection",

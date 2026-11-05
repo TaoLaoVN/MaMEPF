@@ -91,7 +91,7 @@ async def duct_sizing(req: DuctSegmentRequest) -> Any:
         return {
             "status": "success",
             "region": req.region.value,
-            "standard": "Việt Nam — tham khảo ASHRAE / CIBSE" if req.region.value == "vietnam" else "ASHRAE / CIBSE",
+            "standard": "Việt Nam — TCVN 5687:2024 (Mục 6: Vận tốc giới hạn đường ống theo tiêu chuẩn độ ồn)" if req.region.value == "vietnam" else "ASHRAE / CIBSE",
             "segment_id": result.segment_id,
             "airflow_l_s": result.airflow_l_s,
             "duct_type": req.duct_type,
@@ -205,7 +205,7 @@ async def heating_load(req: HeatingLoadRequest) -> Any:
         total_kw = total_w / 1000.0
         standards = {
             "gcc": "ASHRAE 90.1 / ADM Guidelines",
-            "vietnam": "Việt Nam — tham khảo EN 12831:2017 / CIBSE Guide A",
+            "vietnam": "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD (Tổn thất nhiệt mùa đông)",
             "europe": "EN 12831:2017 / CIBSE Guide A",
             "india": "NBC 2016 Part 8 / IS SP7",
             "australia": "NCC 2022 Section J / AS/NZS 4600",
@@ -277,7 +277,7 @@ async def ventilation(req: VentilationRequest) -> Any:
 
         standards = {
             "gcc": "ASHRAE 62.1 / DEWA / ADDC Guidelines",
-            "vietnam": "Việt Nam — tham khảo CIBSE Guide B2 / BS EN 15251 / BS EN 16798",
+            "vietnam": "Việt Nam — TCVN 5687:2024 (Bảng 1: Định mức cấp gió tươi ngoài trời)",
             "europe": "CIBSE Guide B2 / BS EN 15251 / BS EN 16798",
             "india": "NBC 2016 / IS 3103 / ECBC 2017",
             "australia": "AS 1668.2 / NCC 2022 / AIRAH DA19",

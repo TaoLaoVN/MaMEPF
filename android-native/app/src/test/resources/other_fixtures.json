@@ -12,7 +12,7 @@
   "expected": {
    "status": "success",
    "zone_name": "Zone 1",
-   "standard_reference": "Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới",
+   "standard_reference": "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới",
    "outdoor_db_c": 35,
    "outdoor_wb_c": 28,
    "indoor_db_c": 24,
@@ -39,7 +39,7 @@
    "fresh_air_l_s": 140,
    "room_air_changes_per_hour": 8.3,
    "chiller_power_kw": 4.33,
-   "summary": "═══════════════════════════════════════════════════════════\n  TẢI LẠNH THIẾT KẾ — Zone 1\n  Tiêu chuẩn: Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới\n───────────────────────────────────────────────────────────\n  Điều kiện thiết kế: ODB 35°C / OWB 28°C\n  Trong nhà: 24°C / 50% RH\n  Diện tích sàn: 120.0m²  |  Chiều cao: 3.0m\n───────────────────────────────────────────────────────────\n  PHÂN TÍCH TẢI:\n    Tích nhiệt (kính):              576 W\n    Truyền nhiệt (kính):            554 W\n    Truyền nhiệt (tường):           208 W\n    Truyền nhiệt (mái):               0 W\n    Người sử dụng (cảm nhiệt):      1,260 W\n    Chiếu sáng:                   1,200 W\n    Thiết bị:                     2,400 W\n    Thông gió:                    5,641 W\n    Hệ số an toàn (1.1):   đã áp dụng\n───────────────────────────────────────────────────────────\n  Tổng cảm nhiệt:       8,057 W\n  Tổng ẩn nhiệt:        4,552 W\n  TỔNG TẢI LẠNH:       13,870 W  =  13.87 kW  =  3.94 TR\n  Cường độ lạnh:   115.6 W/m²  (3.29 TR/100m²)\n───────────────────────────────────────────────────────────\n  Lưu lượng gió cấp: 834.3 L/s  (8.3 ACH)\n  Không khí tươi:  140.0 L/s\n  Công suất chiller: 4.33 kW  (COP = 3.2)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  TẢI LẠNH THIẾT KẾ — Zone 1\n  Tiêu chuẩn: Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới\n───────────────────────────────────────────────────────────\n  Điều kiện thiết kế: ODB 35°C / OWB 28°C\n  Trong nhà: 24°C / 50% RH\n  Diện tích sàn: 120.0m²  |  Chiều cao: 3.0m\n───────────────────────────────────────────────────────────\n  PHÂN TÍCH TẢI:\n    Tích nhiệt (kính):              576 W\n    Truyền nhiệt (kính):            554 W\n    Truyền nhiệt (tường):           208 W\n    Truyền nhiệt (mái):               0 W\n    Người sử dụng (cảm nhiệt):      1,260 W\n    Chiếu sáng:                   1,200 W\n    Thiết bị:                     2,400 W\n    Thông gió:                    5,641 W\n    Hệ số an toàn (1.1):   đã áp dụng\n───────────────────────────────────────────────────────────\n  Tổng cảm nhiệt:       8,057 W\n  Tổng ẩn nhiệt:        4,552 W\n  TỔNG TẢI LẠNH:       13,870 W  =  13.87 kW  =  3.94 TR\n  Cường độ lạnh:   115.6 W/m²  (3.29 TR/100m²)\n───────────────────────────────────────────────────────────\n  Lưu lượng gió cấp: 834.3 L/s  (8.3 ACH)\n  Không khí tươi:  140.0 L/s\n  Công suất chiller: 4.33 kW  (COP = 3.2)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -55,7 +55,7 @@
   "expected": {
    "status": "success",
    "zone_name": "Zone 1",
-   "standard_reference": "Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới",
+   "standard_reference": "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới",
    "outdoor_db_c": 35,
    "outdoor_wb_c": 28,
    "indoor_db_c": 24,
@@ -82,7 +82,7 @@
    "fresh_air_l_s": 140,
    "room_air_changes_per_hour": 11.1,
    "chiller_power_kw": 5.25,
-   "summary": "═══════════════════════════════════════════════════════════\n  TẢI LẠNH THIẾT KẾ — Zone 1\n  Tiêu chuẩn: Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới\n───────────────────────────────────────────────────────────\n  Điều kiện thiết kế: ODB 35°C / OWB 28°C\n  Trong nhà: 24°C / 50% RH\n  Diện tích sàn: 120.0m²  |  Chiều cao: 3.0m\n───────────────────────────────────────────────────────────\n  PHÂN TÍCH TẢI:\n    Tích nhiệt (kính):            3,240 W\n    Truyền nhiệt (kính):            554 W\n    Truyền nhiệt (tường):           208 W\n    Truyền nhiệt (mái):               0 W\n    Người sử dụng (cảm nhiệt):      1,260 W\n    Chiếu sáng:                   1,200 W\n    Thiết bị:                     2,400 W\n    Thông gió:                    5,641 W\n    Hệ số an toàn (1.1):   đã áp dụng\n───────────────────────────────────────────────────────────\n  Tổng cảm nhiệt:      10,721 W\n  Tổng ẩn nhiệt:        4,552 W\n  TỔNG TẢI LẠNH:       16,800 W  =  16.80 kW  =  4.78 TR\n  Cường độ lạnh:   140.0 W/m²  (3.98 TR/100m²)\n───────────────────────────────────────────────────────────\n  Lưu lượng gió cấp: 1110.2 L/s  (11.1 ACH)\n  Không khí tươi:  140.0 L/s\n  Công suất chiller: 5.25 kW  (COP = 3.2)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  TẢI LẠNH THIẾT KẾ — Zone 1\n  Tiêu chuẩn: Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới\n───────────────────────────────────────────────────────────\n  Điều kiện thiết kế: ODB 35°C / OWB 28°C\n  Trong nhà: 24°C / 50% RH\n  Diện tích sàn: 120.0m²  |  Chiều cao: 3.0m\n───────────────────────────────────────────────────────────\n  PHÂN TÍCH TẢI:\n    Tích nhiệt (kính):            3,240 W\n    Truyền nhiệt (kính):            554 W\n    Truyền nhiệt (tường):           208 W\n    Truyền nhiệt (mái):               0 W\n    Người sử dụng (cảm nhiệt):      1,260 W\n    Chiếu sáng:                   1,200 W\n    Thiết bị:                     2,400 W\n    Thông gió:                    5,641 W\n    Hệ số an toàn (1.1):   đã áp dụng\n───────────────────────────────────────────────────────────\n  Tổng cảm nhiệt:      10,721 W\n  Tổng ẩn nhiệt:        4,552 W\n  TỔNG TẢI LẠNH:       16,800 W  =  16.80 kW  =  4.78 TR\n  Cường độ lạnh:   140.0 W/m²  (3.98 TR/100m²)\n───────────────────────────────────────────────────────────\n  Lưu lượng gió cấp: 1110.2 L/s  (11.1 ACH)\n  Không khí tươi:  140.0 L/s\n  Công suất chiller: 5.25 kW  (COP = 3.2)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -98,7 +98,7 @@
   "expected": {
    "status": "success",
    "zone_name": "Zone 1",
-   "standard_reference": "Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới",
+   "standard_reference": "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới",
    "outdoor_db_c": 35,
    "outdoor_wb_c": 28,
    "indoor_db_c": 24,
@@ -125,7 +125,7 @@
    "fresh_air_l_s": 140,
    "room_air_changes_per_hour": 9.6,
    "chiller_power_kw": 4.76,
-   "summary": "═══════════════════════════════════════════════════════════\n  TẢI LẠNH THIẾT KẾ — Zone 1\n  Tiêu chuẩn: Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới\n───────────────────────────────────────────────────────────\n  Điều kiện thiết kế: ODB 35°C / OWB 28°C\n  Trong nhà: 24°C / 50% RH\n  Diện tích sàn: 120.0m²  |  Chiều cao: 3.0m\n───────────────────────────────────────────────────────────\n  PHÂN TÍCH TẢI:\n    Tích nhiệt (kính):            1,800 W\n    Truyền nhiệt (kính):            554 W\n    Truyền nhiệt (tường):           208 W\n    Truyền nhiệt (mái):               0 W\n    Người sử dụng (cảm nhiệt):      1,260 W\n    Chiếu sáng:                   1,200 W\n    Thiết bị:                     2,400 W\n    Thông gió:                    5,641 W\n    Hệ số an toàn (1.1):   đã áp dụng\n───────────────────────────────────────────────────────────\n  Tổng cảm nhiệt:       9,281 W\n  Tổng ẩn nhiệt:        4,552 W\n  TỔNG TẢI LẠNH:       15,216 W  =  15.22 kW  =  4.33 TR\n  Cường độ lạnh:   126.8 W/m²  (3.61 TR/100m²)\n───────────────────────────────────────────────────────────\n  Lưu lượng gió cấp: 961.0 L/s  (9.6 ACH)\n  Không khí tươi:  140.0 L/s\n  Công suất chiller: 4.76 kW  (COP = 3.2)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  TẢI LẠNH THIẾT KẾ — Zone 1\n  Tiêu chuẩn: Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới\n───────────────────────────────────────────────────────────\n  Điều kiện thiết kế: ODB 35°C / OWB 28°C\n  Trong nhà: 24°C / 50% RH\n  Diện tích sàn: 120.0m²  |  Chiều cao: 3.0m\n───────────────────────────────────────────────────────────\n  PHÂN TÍCH TẢI:\n    Tích nhiệt (kính):            1,800 W\n    Truyền nhiệt (kính):            554 W\n    Truyền nhiệt (tường):           208 W\n    Truyền nhiệt (mái):               0 W\n    Người sử dụng (cảm nhiệt):      1,260 W\n    Chiếu sáng:                   1,200 W\n    Thiết bị:                     2,400 W\n    Thông gió:                    5,641 W\n    Hệ số an toàn (1.1):   đã áp dụng\n───────────────────────────────────────────────────────────\n  Tổng cảm nhiệt:       9,281 W\n  Tổng ẩn nhiệt:        4,552 W\n  TỔNG TẢI LẠNH:       15,216 W  =  15.22 kW  =  4.33 TR\n  Cường độ lạnh:   126.8 W/m²  (3.61 TR/100m²)\n───────────────────────────────────────────────────────────\n  Lưu lượng gió cấp: 961.0 L/s  (9.6 ACH)\n  Không khí tươi:  140.0 L/s\n  Công suất chiller: 4.76 kW  (COP = 3.2)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -141,7 +141,7 @@
   "expected": {
    "status": "success",
    "zone_name": "Zone 1",
-   "standard_reference": "Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới",
+   "standard_reference": "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới",
    "outdoor_db_c": 35,
    "outdoor_wb_c": 28,
    "indoor_db_c": 24,
@@ -168,7 +168,7 @@
    "fresh_air_l_s": 140,
    "room_air_changes_per_hour": 11.1,
    "chiller_power_kw": 5.25,
-   "summary": "═══════════════════════════════════════════════════════════\n  TẢI LẠNH THIẾT KẾ — Zone 1\n  Tiêu chuẩn: Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới\n───────────────────────────────────────────────────────────\n  Điều kiện thiết kế: ODB 35°C / OWB 28°C\n  Trong nhà: 24°C / 50% RH\n  Diện tích sàn: 120.0m²  |  Chiều cao: 3.0m\n───────────────────────────────────────────────────────────\n  PHÂN TÍCH TẢI:\n    Tích nhiệt (kính):            3,240 W\n    Truyền nhiệt (kính):            554 W\n    Truyền nhiệt (tường):           208 W\n    Truyền nhiệt (mái):               0 W\n    Người sử dụng (cảm nhiệt):      1,260 W\n    Chiếu sáng:                   1,200 W\n    Thiết bị:                     2,400 W\n    Thông gió:                    5,641 W\n    Hệ số an toàn (1.1):   đã áp dụng\n───────────────────────────────────────────────────────────\n  Tổng cảm nhiệt:      10,721 W\n  Tổng ẩn nhiệt:        4,552 W\n  TỔNG TẢI LẠNH:       16,800 W  =  16.80 kW  =  4.78 TR\n  Cường độ lạnh:   140.0 W/m²  (3.98 TR/100m²)\n───────────────────────────────────────────────────────────\n  Lưu lượng gió cấp: 1110.2 L/s  (11.1 ACH)\n  Không khí tươi:  140.0 L/s\n  Công suất chiller: 5.25 kW  (COP = 3.2)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  TẢI LẠNH THIẾT KẾ — Zone 1\n  Tiêu chuẩn: Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới\n───────────────────────────────────────────────────────────\n  Điều kiện thiết kế: ODB 35°C / OWB 28°C\n  Trong nhà: 24°C / 50% RH\n  Diện tích sàn: 120.0m²  |  Chiều cao: 3.0m\n───────────────────────────────────────────────────────────\n  PHÂN TÍCH TẢI:\n    Tích nhiệt (kính):            3,240 W\n    Truyền nhiệt (kính):            554 W\n    Truyền nhiệt (tường):           208 W\n    Truyền nhiệt (mái):               0 W\n    Người sử dụng (cảm nhiệt):      1,260 W\n    Chiếu sáng:                   1,200 W\n    Thiết bị:                     2,400 W\n    Thông gió:                    5,641 W\n    Hệ số an toàn (1.1):   đã áp dụng\n───────────────────────────────────────────────────────────\n  Tổng cảm nhiệt:      10,721 W\n  Tổng ẩn nhiệt:        4,552 W\n  TỔNG TẢI LẠNH:       16,800 W  =  16.80 kW  =  4.78 TR\n  Cường độ lạnh:   140.0 W/m²  (3.98 TR/100m²)\n───────────────────────────────────────────────────────────\n  Lưu lượng gió cấp: 1110.2 L/s  (11.1 ACH)\n  Không khí tươi:  140.0 L/s\n  Công suất chiller: 5.25 kW  (COP = 3.2)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -184,7 +184,7 @@
   "expected": {
    "status": "success",
    "zone_name": "Zone 1",
-   "standard_reference": "Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới",
+   "standard_reference": "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới",
    "outdoor_db_c": 35,
    "outdoor_wb_c": 28,
    "indoor_db_c": 24,
@@ -211,7 +211,7 @@
    "fresh_air_l_s": 140,
    "room_air_changes_per_hour": 13.3,
    "chiller_power_kw": 5.99,
-   "summary": "═══════════════════════════════════════════════════════════\n  TẢI LẠNH THIẾT KẾ — Zone 1\n  Tiêu chuẩn: Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới\n───────────────────────────────────────────────────────────\n  Điều kiện thiết kế: ODB 35°C / OWB 28°C\n  Trong nhà: 24°C / 50% RH\n  Diện tích sàn: 120.0m²  |  Chiều cao: 3.0m\n───────────────────────────────────────────────────────────\n  PHÂN TÍCH TẢI:\n    Tích nhiệt (kính):            5,400 W\n    Truyền nhiệt (kính):            554 W\n    Truyền nhiệt (tường):           208 W\n    Truyền nhiệt (mái):               0 W\n    Người sử dụng (cảm nhiệt):      1,260 W\n    Chiếu sáng:                   1,200 W\n    Thiết bị:                     2,400 W\n    Thông gió:                    5,641 W\n    Hệ số an toàn (1.1):   đã áp dụng\n───────────────────────────────────────────────────────────\n  Tổng cảm nhiệt:      12,881 W\n  Tổng ẩn nhiệt:        4,552 W\n  TỔNG TẢI LẠNH:       19,176 W  =  19.18 kW  =  5.45 TR\n  Cường độ lạnh:   159.8 W/m²  (4.54 TR/100m²)\n───────────────────────────────────────────────────────────\n  Lưu lượng gió cấp: 1333.8 L/s  (13.3 ACH)\n  Không khí tươi:  140.0 L/s\n  Công suất chiller: 5.99 kW  (COP = 3.2)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  TẢI LẠNH THIẾT KẾ — Zone 1\n  Tiêu chuẩn: Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới\n───────────────────────────────────────────────────────────\n  Điều kiện thiết kế: ODB 35°C / OWB 28°C\n  Trong nhà: 24°C / 50% RH\n  Diện tích sàn: 120.0m²  |  Chiều cao: 3.0m\n───────────────────────────────────────────────────────────\n  PHÂN TÍCH TẢI:\n    Tích nhiệt (kính):            5,400 W\n    Truyền nhiệt (kính):            554 W\n    Truyền nhiệt (tường):           208 W\n    Truyền nhiệt (mái):               0 W\n    Người sử dụng (cảm nhiệt):      1,260 W\n    Chiếu sáng:                   1,200 W\n    Thiết bị:                     2,400 W\n    Thông gió:                    5,641 W\n    Hệ số an toàn (1.1):   đã áp dụng\n───────────────────────────────────────────────────────────\n  Tổng cảm nhiệt:      12,881 W\n  Tổng ẩn nhiệt:        4,552 W\n  TỔNG TẢI LẠNH:       19,176 W  =  19.18 kW  =  5.45 TR\n  Cường độ lạnh:   159.8 W/m²  (4.54 TR/100m²)\n───────────────────────────────────────────────────────────\n  Lưu lượng gió cấp: 1333.8 L/s  (13.3 ACH)\n  Không khí tươi:  140.0 L/s\n  Công suất chiller: 5.99 kW  (COP = 3.2)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -228,7 +228,7 @@
   "expected": {
    "status": "success",
    "zone_name": "Zone 1",
-   "standard_reference": "Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới",
+   "standard_reference": "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới",
    "outdoor_db_c": 35,
    "outdoor_wb_c": 28,
    "indoor_db_c": 24,
@@ -255,7 +255,7 @@
    "fresh_air_l_s": 100,
    "room_air_changes_per_hour": 16.6,
    "chiller_power_kw": 3.48,
-   "summary": "═══════════════════════════════════════════════════════════\n  TẢI LẠNH THIẾT KẾ — Zone 1\n  Tiêu chuẩn: Việt Nam — ASHRAE/CIBSE; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới\n───────────────────────────────────────────────────────────\n  Điều kiện thiết kế: ODB 35°C / OWB 28°C\n  Trong nhà: 24°C / 50% RH\n  Diện tích sàn: 45.5m²  |  Chiều cao: 2.7m\n───────────────────────────────────────────────────────────\n  PHÂN TÍCH TẢI:\n    Tích nhiệt (kính):            1,125 W\n    Truyền nhiệt (kính):            308 W\n    Truyền nhiệt (tường):            99 W\n    Truyền nhiệt (mái):             334 W\n    Người sử dụng (cảm nhiệt):        900 W\n    Chiếu sáng:                     455 W\n    Thiết bị:                       910 W\n    Thông gió:                    4,029 W\n    Hệ số an toàn (1.2):   đã áp dụng\n───────────────────────────────────────────────────────────\n  Tổng cảm nhiệt:       5,459 W\n  Tổng ẩn nhiệt:        3,251 W\n  TỔNG TẢI LẠNH:       10,453 W  =  10.45 kW  =  2.97 TR\n  Cường độ lạnh:   229.7 W/m²  (6.53 TR/100m²)\n───────────────────────────────────────────────────────────\n  Lưu lượng gió cấp: 565.3 L/s  (16.6 ACH)\n  Không khí tươi:  100.0 L/s\n  Công suất chiller: 3.48 kW  (COP = 3.0)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  TẢI LẠNH THIẾT KẾ — Zone 1\n  Tiêu chuẩn: Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới\n───────────────────────────────────────────────────────────\n  Điều kiện thiết kế: ODB 35°C / OWB 28°C\n  Trong nhà: 24°C / 50% RH\n  Diện tích sàn: 45.5m²  |  Chiều cao: 2.7m\n───────────────────────────────────────────────────────────\n  PHÂN TÍCH TẢI:\n    Tích nhiệt (kính):            1,125 W\n    Truyền nhiệt (kính):            308 W\n    Truyền nhiệt (tường):            99 W\n    Truyền nhiệt (mái):             334 W\n    Người sử dụng (cảm nhiệt):        900 W\n    Chiếu sáng:                     455 W\n    Thiết bị:                       910 W\n    Thông gió:                    4,029 W\n    Hệ số an toàn (1.2):   đã áp dụng\n───────────────────────────────────────────────────────────\n  Tổng cảm nhiệt:       5,459 W\n  Tổng ẩn nhiệt:        3,251 W\n  TỔNG TẢI LẠNH:       10,453 W  =  10.45 kW  =  2.97 TR\n  Cường độ lạnh:   229.7 W/m²  (6.53 TR/100m²)\n───────────────────────────────────────────────────────────\n  Lưu lượng gió cấp: 565.3 L/s  (16.6 ACH)\n  Không khí tươi:  100.0 L/s\n  Công suất chiller: 3.48 kW  (COP = 3.0)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -270,7 +270,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo ASHRAE / CIBSE",
+   "standard": "Việt Nam — TCVN 5687:2024 (Mục 6: Vận tốc giới hạn đường ống theo tiêu chuẩn độ ồn)",
    "segment_id": "S1",
    "airflow_l_s": 500,
    "duct_type": "rectangular",
@@ -296,7 +296,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo ASHRAE / CIBSE",
+   "standard": "Việt Nam — TCVN 5687:2024 (Mục 6: Vận tốc giới hạn đường ống theo tiêu chuẩn độ ồn)",
    "segment_id": "S1",
    "airflow_l_s": 1500,
    "duct_type": "circular",
@@ -322,7 +322,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo ASHRAE / CIBSE",
+   "standard": "Việt Nam — TCVN 5687:2024 (Mục 6: Vận tốc giới hạn đường ống theo tiêu chuẩn độ ồn)",
    "segment_id": "S1",
    "airflow_l_s": 75,
    "duct_type": "rectangular",
@@ -353,7 +353,7 @@
    "zone_name": "Zone 1",
    "zone_type": "office",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo EN 12831:2017 / CIBSE Guide A",
+   "standard": "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD (Tổn thất nhiệt mùa đông)",
    "outdoor_design_temp_c": -5,
    "indoor_design_temp_c": 21,
    "delta_t_k": 26,
@@ -363,7 +363,7 @@
    "total_heat_loss_kw": 3.63,
    "heat_load_w_per_m2": 36.3,
    "safety_factor": 1.15,
-   "summary": "Tải sưởi: 3.63 kW (36 W/m²) | Kết cấu: 1872 W | Thông gió tự nhiên: 1287 W | ΔT = 26.0 K | Việt Nam — tham khảo EN 12831:2017 / CIBSE Guide A"
+   "summary": "Tải sưởi: 3.63 kW (36 W/m²) | Kết cấu: 1872 W | Thông gió tự nhiên: 1287 W | ΔT = 26.0 K | Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD (Tổn thất nhiệt mùa đông)"
   }
  },
  {
@@ -380,7 +380,7 @@
    "zone_name": "Zone 1",
    "zone_type": "office",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo EN 12831:2017 / CIBSE Guide A",
+   "standard": "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD (Tổn thất nhiệt mùa đông)",
    "outdoor_design_temp_c": 10,
    "indoor_design_temp_c": 21,
    "delta_t_k": 11,
@@ -390,7 +390,7 @@
    "total_heat_loss_kw": 1.38,
    "heat_load_w_per_m2": 41.3,
    "safety_factor": 1.15,
-   "summary": "Tải sưởi: 1.38 kW (41 W/m²) | Kết cấu: 1016 W | Thông gió tự nhiên: 181 W | ΔT = 11.0 K | Việt Nam — tham khảo EN 12831:2017 / CIBSE Guide A"
+   "summary": "Tải sưởi: 1.38 kW (41 W/m²) | Kết cấu: 1016 W | Thông gió tự nhiên: 181 W | ΔT = 11.0 K | Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD (Tổn thất nhiệt mùa đông)"
   }
  },
  {
@@ -408,7 +408,7 @@
    "status": "success",
    "zone_name": "Zone 1",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo CIBSE Guide B2 / BS EN 15251 / BS EN 16798",
+   "standard": "Việt Nam — TCVN 5687:2024 (Bảng 1: Định mức cấp gió tươi ngoài trời)",
    "fresh_air_method": "occupancy",
    "method_description": "20 người × 10.0 L/s·người",
    "fresh_air_l_s": 200,
@@ -419,7 +419,7 @@
    "total_supply_air_m3_h": 7463,
    "fresh_air_l_s_person": 10,
    "fresh_air_l_s_m2": 1,
-   "summary": "Không khí tươi: 720 m³/h (200 L/s) theo số người | ACH: 1.2 | Gió cấp: 7463 m³/h | Việt Nam — tham khảo CIBSE Guide B2 / BS EN 15251 / BS EN 16798"
+   "summary": "Không khí tươi: 720 m³/h (200 L/s) theo số người | ACH: 1.2 | Gió cấp: 7463 m³/h | Việt Nam — TCVN 5687:2024 (Bảng 1: Định mức cấp gió tươi ngoài trời)"
   }
  },
  {
@@ -437,7 +437,7 @@
    "status": "success",
    "zone_name": "Zone 1",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo CIBSE Guide B2 / BS EN 15251 / BS EN 16798",
+   "standard": "Việt Nam — TCVN 5687:2024 (Bảng 1: Định mức cấp gió tươi ngoài trời)",
    "fresh_air_method": "ach",
    "method_description": "6.0 ACH × 600 m³",
    "fresh_air_l_s": 1000,
@@ -448,7 +448,7 @@
    "total_supply_air_m3_h": 7463,
    "fresh_air_l_s_person": 50,
    "fresh_air_l_s_m2": 5,
-   "summary": "Không khí tươi: 3600 m³/h (1000 L/s) theo số lần trao đổi gió | ACH: 6.0 | Gió cấp: 7463 m³/h | Việt Nam — tham khảo CIBSE Guide B2 / BS EN 15251 / BS EN 16798"
+   "summary": "Không khí tươi: 3600 m³/h (1000 L/s) theo số lần trao đổi gió | ACH: 6.0 | Gió cấp: 7463 m³/h | Việt Nam — TCVN 5687:2024 (Bảng 1: Định mức cấp gió tươi ngoài trời)"
   }
  },
  {
@@ -466,7 +466,7 @@
    "status": "success",
    "zone_name": "Zone 1",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo CIBSE Guide B2 / BS EN 15251 / BS EN 16798",
+   "standard": "Việt Nam — TCVN 5687:2024 (Bảng 1: Định mức cấp gió tươi ngoài trời)",
    "fresh_air_method": "area",
    "method_description": "1.5 L/s·m² × 200 m²",
    "fresh_air_l_s": 300,
@@ -477,7 +477,7 @@
    "total_supply_air_m3_h": 7463,
    "fresh_air_l_s_person": 15,
    "fresh_air_l_s_m2": 1.5,
-   "summary": "Không khí tươi: 1080 m³/h (300 L/s) theo diện tích | ACH: 1.8 | Gió cấp: 7463 m³/h | Việt Nam — tham khảo CIBSE Guide B2 / BS EN 15251 / BS EN 16798"
+   "summary": "Không khí tươi: 1080 m³/h (300 L/s) theo diện tích | ACH: 1.8 | Gió cấp: 7463 m³/h | Việt Nam — TCVN 5687:2024 (Bảng 1: Định mức cấp gió tươi ngoài trời)"
   }
  },
  {
@@ -491,14 +491,14 @@
   },
   "expected": {
    "status": "success",
-   "standard": "Việt Nam — tham khảo BS EN 806 / BS 6700",
+   "standard": "Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)",
    "flow_rate_l_s": 4.313,
    "pipe_nominal_dn": 65,
    "pipe_diameter_mm": 62,
    "pipe_material": "copper",
    "velocity_m_s": 1.43,
    "pressure_drop_kpa_m": 0.3515,
-   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 806 / BS 6700\n  Đơn vị phụ tải: 40.0 DU → Lưu lượng: 4.313 L/s\n  Ống: DN65 COPPER\n  Vận tốc: 1.43 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 0.3515 kPa/m"
+   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)\n  Đơn vị phụ tải: 40.0 DU → Lưu lượng: 4.313 L/s\n  Ống: DN65 COPPER\n  Vận tốc: 1.43 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 0.3515 kPa/m"
   }
  },
  {
@@ -512,14 +512,14 @@
   },
   "expected": {
    "status": "success",
-   "standard": "Việt Nam — tham khảo BS EN 806 / BS 6700",
+   "standard": "Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)",
    "flow_rate_l_s": 4.313,
    "pipe_nominal_dn": 65,
    "pipe_diameter_mm": 62,
    "pipe_material": "pvc",
    "velocity_m_s": 1.43,
    "pressure_drop_kpa_m": 0.3093,
-   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 806 / BS 6700\n  Đơn vị phụ tải: 40.0 DU → Lưu lượng: 4.313 L/s\n  Ống: DN65 PVC\n  Vận tốc: 1.43 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 0.3093 kPa/m"
+   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)\n  Đơn vị phụ tải: 40.0 DU → Lưu lượng: 4.313 L/s\n  Ống: DN65 PVC\n  Vận tốc: 1.43 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 0.3093 kPa/m"
   }
  },
  {
@@ -533,14 +533,14 @@
   },
   "expected": {
    "status": "success",
-   "standard": "Việt Nam — tham khảo BS EN 806 / BS 6700",
+   "standard": "Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)",
    "flow_rate_l_s": 4.313,
    "pipe_nominal_dn": 65,
    "pipe_diameter_mm": 62,
    "pipe_material": "ppr",
    "velocity_m_s": 1.43,
    "pressure_drop_kpa_m": 0.3515,
-   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 806 / BS 6700\n  Đơn vị phụ tải: 40.0 DU → Lưu lượng: 4.313 L/s\n  Ống: DN65 PPR\n  Vận tốc: 1.43 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 0.3515 kPa/m"
+   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)\n  Đơn vị phụ tải: 40.0 DU → Lưu lượng: 4.313 L/s\n  Ống: DN65 PPR\n  Vận tốc: 1.43 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 0.3515 kPa/m"
   }
  },
  {
@@ -554,14 +554,14 @@
   },
   "expected": {
    "status": "success",
-   "standard": "Việt Nam — tham khảo BS EN 806 / BS 6700",
+   "standard": "Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)",
    "flow_rate_l_s": 4.313,
    "pipe_nominal_dn": 65,
    "pipe_diameter_mm": 62,
    "pipe_material": "gi",
    "velocity_m_s": 1.43,
    "pressure_drop_kpa_m": 0.6555,
-   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 806 / BS 6700\n  Đơn vị phụ tải: 40.0 DU → Lưu lượng: 4.313 L/s\n  Ống: DN65 GI\n  Vận tốc: 1.43 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 0.6555 kPa/m"
+   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)\n  Đơn vị phụ tải: 40.0 DU → Lưu lượng: 4.313 L/s\n  Ống: DN65 GI\n  Vận tốc: 1.43 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 0.6555 kPa/m"
   }
  },
  {
@@ -575,14 +575,14 @@
   },
   "expected": {
    "status": "success",
-   "standard": "Việt Nam — tham khảo BS EN 806 / BS 6700",
+   "standard": "Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)",
    "flow_rate_l_s": 4.313,
    "pipe_nominal_dn": 65,
    "pipe_diameter_mm": 62,
    "pipe_material": "hdpe",
    "velocity_m_s": 1.43,
    "pressure_drop_kpa_m": 0.3093,
-   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 806 / BS 6700\n  Đơn vị phụ tải: 40.0 DU → Lưu lượng: 4.313 L/s\n  Ống: DN65 HDPE\n  Vận tốc: 1.43 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 0.3093 kPa/m"
+   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)\n  Đơn vị phụ tải: 40.0 DU → Lưu lượng: 4.313 L/s\n  Ống: DN65 HDPE\n  Vận tốc: 1.43 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 0.3093 kPa/m"
   }
  },
  {
@@ -593,14 +593,14 @@
   },
   "expected": {
    "status": "success",
-   "standard": "Việt Nam — tham khảo BS EN 806 / BS 6700",
+   "standard": "Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)",
    "flow_rate_l_s": 0.25,
    "pipe_nominal_dn": 15,
    "pipe_diameter_mm": 14,
    "pipe_material": "copper",
    "velocity_m_s": 1.62,
    "pressure_drop_kpa_m": 2.5267,
-   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 806 / BS 6700\n  Đơn vị phụ tải: 0.5 DU → Lưu lượng: 0.250 L/s\n  Ống: DN15 COPPER\n  Vận tốc: 1.62 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 2.5267 kPa/m"
+   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)\n  Đơn vị phụ tải: 0.5 DU → Lưu lượng: 0.250 L/s\n  Ống: DN15 COPPER\n  Vận tốc: 1.62 m/s (tối đa 2.0 m/s)\n  Tổn thất ma sát: 2.5267 kPa/m"
   }
  },
  {
@@ -612,14 +612,14 @@
   },
   "expected": {
    "status": "success",
-   "standard": "Việt Nam — tham khảo BS EN 806 / BS 6700",
+   "standard": "Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)",
    "flow_rate_l_s": 48.225,
    "pipe_nominal_dn": 300,
    "pipe_diameter_mm": 290,
    "pipe_material": "copper",
    "velocity_m_s": 0.73,
    "pressure_drop_kpa_m": 0.0168,
-   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 806 / BS 6700\n  Đơn vị phụ tải: 5000.0 DU → Lưu lượng: 48.225 L/s\n  Ống: DN300 COPPER\n  Vận tốc: 0.73 m/s (tối đa 0.5 m/s)\n  Tổn thất ma sát: 0.0168 kPa/m"
+   "summary": "TÍNH CỠ ỐNG NƯỚC [VIETNAM]\n  Tiêu chuẩn: Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)\n  Đơn vị phụ tải: 5000.0 DU → Lưu lượng: 48.225 L/s\n  Ống: DN300 COPPER\n  Vận tốc: 0.73 m/s (tối đa 0.5 m/s)\n  Tổn thất ma sát: 0.0168 kPa/m"
   }
  },
  {
@@ -633,7 +633,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo BS EN 12056-2:2000 / EN 12056-3",
+   "standard": "Việt Nam — TCVN 4474:1987 (Thoát nước bên trong - Độ dốc tối thiểu và độ đầy giới hạn)",
    "system_type": "sanitary",
    "discharge_units": 50,
    "design_flow_l_s": 4.95,
@@ -645,7 +645,7 @@
    "self_cleaning_velocity": true,
    "min_velocity_m_s": 0.75,
    "compliant": true,
-   "summary": "DN100 uPVC dốc 1.0% | Lưu lượng: 4.95 L/s | Công suất: 6.10 L/s | Vận tốc: 0.78 m/s ✓ Tự rửa | Việt Nam — tham khảo BS EN 12056-2:2000 / EN 12056-3"
+   "summary": "DN100 uPVC dốc 1.0% | Lưu lượng: 4.95 L/s | Công suất: 6.10 L/s | Vận tốc: 0.78 m/s ✓ Tự rửa | Việt Nam — TCVN 4474:1987 (Thoát nước bên trong - Độ dốc tối thiểu và độ đầy giới hạn)"
   }
  },
  {
@@ -660,7 +660,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo BS EN 12056-2:2000 / EN 12056-3",
+   "standard": "Việt Nam — TCVN 4474:1987 (Thoát nước bên trong - Độ dốc tối thiểu và độ đầy giới hạn)",
    "system_type": "rainwater",
    "discharge_units": 0,
    "design_flow_l_s": 26.67,
@@ -672,7 +672,7 @@
    "self_cleaning_velocity": true,
    "min_velocity_m_s": 0.75,
    "compliant": true,
-   "summary": "DN200 uPVC dốc 1.5% | Lưu lượng: 26.67 L/s | Công suất: 47.47 L/s | Vận tốc: 1.51 m/s ✓ Tự rửa | Việt Nam — tham khảo BS EN 12056-2:2000 / EN 12056-3"
+   "summary": "DN200 uPVC dốc 1.5% | Lưu lượng: 26.67 L/s | Công suất: 47.47 L/s | Vận tốc: 1.51 m/s ✓ Tự rửa | Việt Nam — TCVN 4474:1987 (Thoát nước bên trong - Độ dốc tối thiểu và độ đầy giới hạn)"
   }
  },
  {
@@ -686,7 +686,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo BS EN 12056-2:2000 / EN 12056-3",
+   "standard": "Việt Nam — TCVN 4474:1987 (Thoát nước bên trong - Độ dốc tối thiểu và độ đầy giới hạn)",
    "system_type": "sanitary",
    "discharge_units": 4000,
    "design_flow_l_s": 44.27,
@@ -698,7 +698,7 @@
    "self_cleaning_velocity": false,
    "min_velocity_m_s": 0.75,
    "compliant": false,
-   "summary": "DN100 uPVC dốc 0.05% | Lưu lượng: 44.27 L/s | Công suất: 0.00 L/s | Vận tốc: 0.00 m/s ⚠ Kiểm tra độ dốc | Việt Nam — tham khảo BS EN 12056-2:2000 / EN 12056-3"
+   "summary": "DN100 uPVC dốc 0.05% | Lưu lượng: 44.27 L/s | Công suất: 0.00 L/s | Vận tốc: 0.00 m/s ⚠ Kiểm tra độ dốc | Việt Nam — TCVN 4474:1987 (Thoát nước bên trong - Độ dốc tối thiểu và độ đầy giới hạn)"
   }
  },
  {
@@ -714,7 +714,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo CIBSE Guide C / BS EN 806-3 / BREEAM",
+   "standard": "Việt Nam — TCVN 4513:1988 (Mục 6: Trạm bơm và áp lực tự do cấp nước)",
    "system_type": "cold_water",
    "flow_rate_l_s": 5,
    "flow_rate_m3_h": 18,
@@ -729,7 +729,7 @@
    "motor_efficiency": 0.92,
    "duty_standby": true,
    "num_pumps": 2,
-   "summary": "Cột áp toàn phần: 30.5 m | Lưu lượng: 5.00 L/s | Động cơ chọn: 3.0 kW | Chính+dự phòng: Có | Việt Nam — tham khảo CIBSE Guide C / BS EN 806-3 / BREEAM"
+   "summary": "Cột áp toàn phần: 30.5 m | Lưu lượng: 5.00 L/s | Động cơ chọn: 3.0 kW | Chính+dự phòng: Có | Việt Nam — TCVN 4513:1988 (Mục 6: Trạm bơm và áp lực tự do cấp nước)"
   }
  },
  {
@@ -744,7 +744,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo CIBSE Guide C / BS EN 806-3 / BREEAM",
+   "standard": "Việt Nam — TCVN 4513:1988 (Mục 6: Trạm bơm và áp lực tự do cấp nước)",
    "system_type": "cold_water",
    "flow_rate_l_s": 80,
    "flow_rate_m3_h": 288,
@@ -759,7 +759,7 @@
    "motor_efficiency": 0.92,
    "duty_standby": false,
    "num_pumps": 1,
-   "summary": "Cột áp toàn phần: 85.5 m | Lưu lượng: 80.00 L/s | Động cơ chọn: 110 kW | Chính+dự phòng: Không | Việt Nam — tham khảo CIBSE Guide C / BS EN 806-3 / BREEAM"
+   "summary": "Cột áp toàn phần: 85.5 m | Lưu lượng: 80.00 L/s | Động cơ chọn: 110 kW | Chính+dự phòng: Không | Việt Nam — TCVN 4513:1988 (Mục 6: Trạm bơm và áp lực tự do cấp nước)"
   }
  },
  {
@@ -775,7 +775,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo CIBSE Guide W / BS EN 806-2 / L8 Legionella",
+   "standard": "Việt Nam — TCVN 4513:1988 (Chương 7: Cấp nước nóng sinh hoạt 50–60 °C)",
    "system_type": "domestic",
    "num_occupants": 50,
    "daily_demand_l": 3000,
@@ -789,7 +789,7 @@
    "delivery_temp_c": 55,
    "legionella_pasteurisation": true,
    "legionella_risk": "LOW",
-   "summary": "Nhu cầu ngày: 3000 L | Bể chứa: 2000 L | Máy gia nhiệt: 39.2 kW | Năng lượng: 164.8 kWh/ngày | Legionella: Kiểm soát được | Việt Nam — tham khảo CIBSE Guide W / BS EN 806-2 / L8 Legionella"
+   "summary": "Nhu cầu ngày: 3000 L | Bể chứa: 2000 L | Máy gia nhiệt: 39.2 kW | Năng lượng: 164.8 kWh/ngày | Legionella: Kiểm soát được | Việt Nam — TCVN 4513:1988 (Chương 7: Cấp nước nóng sinh hoạt 50–60 °C)"
   }
  },
  {
@@ -803,7 +803,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo CIBSE Guide W / BS EN 806-2 / L8 Legionella",
+   "standard": "Việt Nam — TCVN 4513:1988 (Chương 7: Cấp nước nóng sinh hoạt 50–60 °C)",
    "system_type": "domestic",
    "num_occupants": 800,
    "daily_demand_l": 48000,
@@ -817,7 +817,7 @@
    "delivery_temp_c": 55,
    "legionella_pasteurisation": false,
    "legionella_risk": "HIGH",
-   "summary": "Nhu cầu ngày: 48000 L | Bể chứa: 3000 L | Máy gia nhiệt: 488.4 kW | Năng lượng: 2051.1 kWh/ngày | Legionella: KIỂM TRA! | Việt Nam — tham khảo CIBSE Guide W / BS EN 806-2 / L8 Legionella"
+   "summary": "Nhu cầu ngày: 48000 L | Bể chứa: 3000 L | Máy gia nhiệt: 488.4 kW | Năng lượng: 2051.1 kWh/ngày | Legionella: KIỂM TRA! | Việt Nam — TCVN 4513:1988 (Chương 7: Cấp nước nóng sinh hoạt 50–60 °C)"
   }
  },
  {
@@ -835,7 +835,7 @@
    "status": "success",
    "region": "vietnam",
    "sub_region": "",
-   "standard": "Việt Nam — tham khảo BS 8515:2009+A1:2013 / BS EN 16941-1:2018 / CIRIA C626",
+   "standard": "Việt Nam — TCVN 4474:1987 / QCVN 02:2022/BXD (Cường độ mưa và thu gom nước mưa)",
    "roof_area_m2": 1000,
    "annual_rainfall_mm": 120,
    "runoff_coefficient": 0.85,
@@ -881,7 +881,7 @@
      "status": "REVIEW"
     }
    ],
-   "summary": "Lượng thu năm: 91.8 m³ | Nhu cầu: 2920.0 m³/năm | Mức bù: 3% | Bể: 75 m³ | Tiêu chuẩn: Việt Nam — tham khảo BS 8515:2009+A1:2013 / BS EN 16941-1:2018 / CIRIA C626"
+   "summary": "Lượng thu năm: 91.8 m³ | Nhu cầu: 2920.0 m³/năm | Mức bù: 3% | Bể: 75 m³ | Tiêu chuẩn: Việt Nam — TCVN 4474:1987 / QCVN 02:2022/BXD (Cường độ mưa và thu gom nước mưa)"
   }
  },
  {
@@ -897,7 +897,7 @@
    "status": "success",
    "region": "vietnam",
    "sub_region": "",
-   "standard": "Việt Nam — tham khảo BS 8515:2009+A1:2013 / BS EN 16941-1:2018 / CIRIA C626",
+   "standard": "Việt Nam — TCVN 4474:1987 / QCVN 02:2022/BXD (Cường độ mưa và thu gom nước mưa)",
    "roof_area_m2": 90,
    "annual_rainfall_mm": 2000,
    "runoff_coefficient": 0.85,
@@ -943,7 +943,7 @@
      "status": "PASS"
     }
    ],
-   "summary": "Lượng thu năm: 137.7 m³ | Nhu cầu: 73.0 m³/năm | Mức bù: 100% | Bể: 7.5 m³ | Tiêu chuẩn: Việt Nam — tham khảo BS 8515:2009+A1:2013 / BS EN 16941-1:2018 / CIRIA C626"
+   "summary": "Lượng thu năm: 137.7 m³ | Nhu cầu: 73.0 m³/năm | Mức bù: 100% | Bể: 7.5 m³ | Tiêu chuẩn: Việt Nam — TCVN 4474:1987 / QCVN 02:2022/BXD (Cường độ mưa và thu gom nước mưa)"
   }
  },
  {
@@ -960,7 +960,7 @@
    "status": "success",
    "region": "vietnam",
    "sub_region": "",
-   "standard": "Việt Nam — tham khảo BS EN 806-2:2005 / BS 6700 / WRAS / BS EN 12845",
+   "standard": "Việt Nam — TCVN 4513:1988 (Mục 5: Bể chứa nước ngầm và két nước mái sinh hoạt)",
    "tank_type": "cold_water",
    "num_occupants": 500,
    "total_daily_demand_l": 100000,
@@ -1006,7 +1006,7 @@
      "status": "PASS"
     }
    ],
-   "summary": "Nhu cầu ngày: 100000 L | Chứa nước lạnh: 100000 L | Trữ PCCC: 0 L | Bể: 150,000 L (150.0 m³) | Tiêu chuẩn: Việt Nam — tham khảo BS EN 806-2:2005 / BS 6700 / WRAS / BS EN 12845"
+   "summary": "Nhu cầu ngày: 100000 L | Chứa nước lạnh: 100000 L | Trữ PCCC: 0 L | Bể: 150,000 L (150.0 m³) | Tiêu chuẩn: Việt Nam — TCVN 4513:1988 (Mục 5: Bể chứa nước ngầm và két nước mái sinh hoạt)"
   }
  },
  {
@@ -1024,7 +1024,7 @@
    "status": "success",
    "region": "vietnam",
    "sub_region": "",
-   "standard": "Việt Nam — tham khảo BS EN 806-2:2005 / BS 6700 / WRAS / BS EN 12845",
+   "standard": "Việt Nam — TCVN 4513:1988 (Mục 5: Bể chứa nước ngầm và két nước mái sinh hoạt)",
    "tank_type": "cold_water",
    "num_occupants": 30,
    "total_daily_demand_l": 18000,
@@ -1070,7 +1070,7 @@
      "status": "REVIEW"
     }
    ],
-   "summary": "Nhu cầu ngày: 18000 L | Chứa nước lạnh: 6000 L | Trữ PCCC: 20000 L | Bể: 30,000 L (30.0 m³) | Tiêu chuẩn: Việt Nam — tham khảo BS EN 806-2:2005 / BS 6700 / WRAS / BS EN 12845"
+   "summary": "Nhu cầu ngày: 18000 L | Chứa nước lạnh: 6000 L | Trữ PCCC: 20000 L | Bể: 30,000 L (30.0 m³) | Tiêu chuẩn: Việt Nam — TCVN 4513:1988 (Mục 5: Bể chứa nước ngầm và két nước mái sinh hoạt)"
   }
  },
  {
@@ -1085,7 +1085,7 @@
   "expected": {
    "status": "success",
    "hazard_class": "LH",
-   "design_standard": "Việt Nam — tham khảo BS EN 12845:2015 / BS 9251",
+   "design_standard": "Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD",
    "num_sprinklers_design_area": 10,
    "design_flow_l_min": 189,
    "hose_allowance_l_min": 500,
@@ -1096,7 +1096,7 @@
    "pump_power_kw": 7.04,
    "tank_capacity_m3": 22.7,
    "supply_duration_min": 30,
-   "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp LH\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 12845:2015 / BS 9251\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 84 m²  |  10 đầu phun\n  Cường độ thiết kế: 2.25 mm/phút\n  Lưu lượng thiết kế: 189.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 689.0 L/phút\n  Áp suất dư (đầu xa): 0.06 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 689 L/phút @ 40.6 m TDH\n  Công suất bơm: 7.04 kW (η = 65%)\n  Bể chứa: 22.7 m³ (30 phút cấp nước)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp LH\n  Tiêu chuẩn: Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 84 m²  |  10 đầu phun\n  Cường độ thiết kế: 2.25 mm/phút\n  Lưu lượng thiết kế: 189.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 689.0 L/phút\n  Áp suất dư (đầu xa): 0.06 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 689 L/phút @ 40.6 m TDH\n  Công suất bơm: 7.04 kW (η = 65%)\n  Bể chứa: 22.7 m³ (30 phút cấp nước)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -1111,7 +1111,7 @@
   "expected": {
    "status": "success",
    "hazard_class": "OH1",
-   "design_standard": "Việt Nam — tham khảo BS EN 12845:2015 / BS 9251",
+   "design_standard": "Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD",
    "num_sprinklers_design_area": 24,
    "design_flow_l_min": 1080,
    "hose_allowance_l_min": 500,
@@ -1122,7 +1122,7 @@
    "pump_power_kw": 17.17,
    "tank_capacity_m3": 104.3,
    "supply_duration_min": 60,
-   "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp OH1\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 12845:2015 / BS 9251\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 216 m²  |  24 đầu phun\n  Cường độ thiết kế: 5.0 mm/phút\n  Lưu lượng thiết kế: 1080.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 1580.0 L/phút\n  Áp suất dư (đầu xa): 0.32 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 1580 L/phút @ 43.2 m TDH\n  Công suất bơm: 17.17 kW (η = 65%)\n  Bể chứa: 104.3 m³ (60 phút cấp nước)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp OH1\n  Tiêu chuẩn: Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 216 m²  |  24 đầu phun\n  Cường độ thiết kế: 5.0 mm/phút\n  Lưu lượng thiết kế: 1080.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 1580.0 L/phút\n  Áp suất dư (đầu xa): 0.32 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 1580 L/phút @ 43.2 m TDH\n  Công suất bơm: 17.17 kW (η = 65%)\n  Bể chứa: 104.3 m³ (60 phút cấp nước)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -1137,7 +1137,7 @@
   "expected": {
    "status": "success",
    "hazard_class": "OH2",
-   "design_standard": "Việt Nam — tham khảo BS EN 12845:2015 / BS 9251",
+   "design_standard": "Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD",
    "num_sprinklers_design_area": 40,
    "design_flow_l_min": 1800,
    "hose_allowance_l_min": 500,
@@ -1148,7 +1148,7 @@
    "pump_power_kw": 24.99,
    "tank_capacity_m3": 151.8,
    "supply_duration_min": 60,
-   "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp OH2\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 12845:2015 / BS 9251\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 360 m²  |  40 đầu phun\n  Cường độ thiết kế: 5.0 mm/phút\n  Lưu lượng thiết kế: 1800.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 2300.0 L/phút\n  Áp suất dư (đầu xa): 0.32 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 2300 L/phút @ 43.2 m TDH\n  Công suất bơm: 24.99 kW (η = 65%)\n  Bể chứa: 151.8 m³ (60 phút cấp nước)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp OH2\n  Tiêu chuẩn: Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 360 m²  |  40 đầu phun\n  Cường độ thiết kế: 5.0 mm/phút\n  Lưu lượng thiết kế: 1800.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 2300.0 L/phút\n  Áp suất dư (đầu xa): 0.32 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 2300 L/phút @ 43.2 m TDH\n  Công suất bơm: 24.99 kW (η = 65%)\n  Bể chứa: 151.8 m³ (60 phút cấp nước)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -1163,7 +1163,7 @@
   "expected": {
    "status": "success",
    "hazard_class": "EH1",
-   "design_standard": "Việt Nam — tham khảo BS EN 12845:2015 / BS 9251",
+   "design_standard": "Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD",
    "num_sprinklers_design_area": 29,
    "design_flow_l_min": 1950,
    "hose_allowance_l_min": 500,
@@ -1174,7 +1174,7 @@
    "pump_power_kw": 29.09,
    "tank_capacity_m3": 242.6,
    "supply_duration_min": 90,
-   "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp EH1\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 12845:2015 / BS 9251\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 260 m²  |  29 đầu phun\n  Cường độ thiết kế: 7.5 mm/phút\n  Lưu lượng thiết kế: 1950.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 2450.0 L/phút\n  Áp suất dư (đầu xa): 0.71 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 2450 L/phút @ 47.2 m TDH\n  Công suất bơm: 29.09 kW (η = 65%)\n  Bể chứa: 242.6 m³ (90 phút cấp nước)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp EH1\n  Tiêu chuẩn: Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 260 m²  |  29 đầu phun\n  Cường độ thiết kế: 7.5 mm/phút\n  Lưu lượng thiết kế: 1950.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 2450.0 L/phút\n  Áp suất dư (đầu xa): 0.71 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 2450 L/phút @ 47.2 m TDH\n  Công suất bơm: 29.09 kW (η = 65%)\n  Bể chứa: 242.6 m³ (90 phút cấp nước)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -1189,7 +1189,7 @@
   "expected": {
    "status": "success",
    "hazard_class": "EH2",
-   "design_standard": "Việt Nam — tham khảo BS EN 12845:2015 / BS 9251",
+   "design_standard": "Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD",
    "num_sprinklers_design_area": 29,
    "design_flow_l_min": 2600,
    "hose_allowance_l_min": 500,
@@ -1200,7 +1200,7 @@
    "pump_power_kw": 41.17,
    "tank_capacity_m3": 306.9,
    "supply_duration_min": 90,
-   "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp EH2\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 12845:2015 / BS 9251\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 260 m²  |  29 đầu phun\n  Cường độ thiết kế: 10.0 mm/phút\n  Lưu lượng thiết kế: 2600.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 3100.0 L/phút\n  Áp suất dư (đầu xa): 1.26 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 3100 L/phút @ 52.8 m TDH\n  Công suất bơm: 41.17 kW (η = 65%)\n  Bể chứa: 306.9 m³ (90 phút cấp nước)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp EH2\n  Tiêu chuẩn: Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 260 m²  |  29 đầu phun\n  Cường độ thiết kế: 10.0 mm/phút\n  Lưu lượng thiết kế: 2600.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 3100.0 L/phút\n  Áp suất dư (đầu xa): 1.26 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 3100 L/phút @ 52.8 m TDH\n  Công suất bơm: 41.17 kW (η = 65%)\n  Bể chứa: 306.9 m³ (90 phút cấp nước)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -1217,7 +1217,7 @@
   "expected": {
    "status": "success",
    "hazard_class": "OH1",
-   "design_standard": "Việt Nam — tham khảo BS EN 12845:2015 / BS 9251",
+   "design_standard": "Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD",
    "num_sprinklers_design_area": 13,
    "design_flow_l_min": 930,
    "hose_allowance_l_min": 500,
@@ -1228,7 +1228,7 @@
    "pump_power_kw": 15.79,
    "tank_capacity_m3": 94.4,
    "supply_duration_min": 60,
-   "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp OH1\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 12845:2015 / BS 9251\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 150.0 m²  |  13 đầu phun\n  Cường độ thiết kế: 6.2 mm/phút\n  Lưu lượng thiết kế: 930.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 1430.0 L/phút\n  Áp suất dư (đầu xa): 0.39 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 1430 L/phút @ 43.9 m TDH\n  Công suất bơm: 15.79 kW (η = 65%)\n  Bể chứa: 94.4 m³ (60 phút cấp nước)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp OH1\n  Tiêu chuẩn: Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 150.0 m²  |  13 đầu phun\n  Cường độ thiết kế: 6.2 mm/phút\n  Lưu lượng thiết kế: 930.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 1430.0 L/phút\n  Áp suất dư (đầu xa): 0.39 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 1430 L/phút @ 43.9 m TDH\n  Công suất bơm: 15.79 kW (η = 65%)\n  Bể chứa: 94.4 m³ (60 phút cấp nước)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -1244,7 +1244,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global",
+   "standard": "Việt Nam — TCVN 7336:2021 & TCVN 3890:2023 (Máy bơm PCCC và lưu lượng cấp nước)",
    "system_type": "wet_riser",
    "total_flow_l_min": 2600,
    "total_flow_m3_h": 156,
@@ -1258,7 +1258,7 @@
    "jockey_motor_kw": 5.5,
    "duty_standby_jockey": true,
    "pump_set_description": "1 bơm chính + 1 bơm dự phòng 75 kW + 1 bơm tăng áp 5.5 kW",
-   "summary": "Lưu lượng: 2600 L/phút | Cột áp toàn phần: 102.0 m (10.0 bar) | Động cơ: 75 kW | Bơm tăng áp: 5.5 kW | Việt Nam — tham khảo BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global"
+   "summary": "Lưu lượng: 2600 L/phút | Cột áp toàn phần: 102.0 m (10.0 bar) | Động cơ: 75 kW | Bơm tăng áp: 5.5 kW | Việt Nam — TCVN 7336:2021 & TCVN 3890:2023 (Máy bơm PCCC và lưu lượng cấp nước)"
   }
  },
  {
@@ -1273,7 +1273,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global",
+   "standard": "Việt Nam — TCVN 7336:2021 & TCVN 3890:2023 (Máy bơm PCCC và lưu lượng cấp nước)",
    "system_type": "wet_riser",
    "total_flow_l_min": 12600,
    "total_flow_m3_h": 756,
@@ -1287,7 +1287,7 @@
    "jockey_motor_kw": 37,
    "duty_standby_jockey": false,
    "pump_set_description": "1 bơm chính 132 kW + 1 bơm tăng áp 37 kW",
-   "summary": "Lưu lượng: 12600 L/phút | Cột áp toàn phần: 127.5 m (12.5 bar) | Động cơ: 132 kW | Bơm tăng áp: 37 kW | Việt Nam — tham khảo BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global"
+   "summary": "Lưu lượng: 12600 L/phút | Cột áp toàn phần: 127.5 m (12.5 bar) | Động cơ: 132 kW | Bơm tăng áp: 37 kW | Việt Nam — TCVN 7336:2021 & TCVN 3890:2023 (Máy bơm PCCC và lưu lượng cấp nước)"
   }
  },
  {
@@ -1301,7 +1301,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global",
+   "standard": "Việt Nam — TCVN 7336:2021 & TCVN 3890:2023 (Máy bơm PCCC và lưu lượng cấp nước)",
    "system_type": "wet_riser",
    "total_flow_l_min": 50,
    "total_flow_m3_h": 3,
@@ -1315,7 +1315,7 @@
    "jockey_motor_kw": 1.5,
    "duty_standby_jockey": true,
    "pump_set_description": "1 bơm chính + 1 bơm dự phòng 1.5 kW + 1 bơm tăng áp 1.5 kW",
-   "summary": "Lưu lượng: 50 L/phút | Cột áp toàn phần: 45.9 m (4.5 bar) | Động cơ: 1.5 kW | Bơm tăng áp: 1.5 kW | Việt Nam — tham khảo BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global"
+   "summary": "Lưu lượng: 50 L/phút | Cột áp toàn phần: 45.9 m (4.5 bar) | Động cơ: 1.5 kW | Bơm tăng áp: 1.5 kW | Việt Nam — TCVN 7336:2021 & TCVN 3890:2023 (Máy bơm PCCC và lưu lượng cấp nước)"
   }
  },
  {
@@ -1331,7 +1331,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo BS EN 12845:2015+A1 / FM Global DS 10-2",
+   "standard": "Việt Nam — QCVN 06:2022/BXD & TCVN 7336:2021 (Dung tích trữ nước PCCC 1h–3h)",
    "system_type": "sprinkler",
    "design_flow_l_min": 2000,
    "supply_duration_min": 60,
@@ -1346,7 +1346,7 @@
    "total_tank_capacity_m3": 150,
    "refill_time_hr": 4,
    "inlet_flow_l_min": 625,
-   "summary": "Thể tích yêu cầu: 135.3 m³ | 2 × 75 m³ bể | Thời gian cấp: 60.0 phút với 2000 L/phút | Bơm đầy lại: 4.0 giờ | Việt Nam — tham khảo BS EN 12845:2015+A1 / FM Global DS 10-2"
+   "summary": "Thể tích yêu cầu: 135.3 m³ | 2 × 75 m³ bể | Thời gian cấp: 60.0 phút với 2000 L/phút | Bơm đầy lại: 4.0 giờ | Việt Nam — QCVN 06:2022/BXD & TCVN 7336:2021 (Dung tích trữ nước PCCC 1h–3h)"
   }
  },
  {
@@ -1362,7 +1362,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo BS EN 12845:2015+A1 / FM Global DS 10-2",
+   "standard": "Việt Nam — QCVN 06:2022/BXD & TCVN 7336:2021 (Dung tích trữ nước PCCC 1h–3h)",
    "system_type": "sprinkler",
    "design_flow_l_min": 15000,
    "supply_duration_min": 120,
@@ -1377,7 +1377,7 @@
    "total_tank_capacity_m3": 500,
    "refill_time_hr": 8,
    "inlet_flow_l_min": 1042,
-   "summary": "Thể tích yêu cầu: 1980.0 m³ | 1 × 500 m³ bể | Thời gian cấp: 120.0 phút với 15000 L/phút | Bơm đầy lại: 8.0 giờ | Việt Nam — tham khảo BS EN 12845:2015+A1 / FM Global DS 10-2"
+   "summary": "Thể tích yêu cầu: 1980.0 m³ | 1 × 500 m³ bể | Thời gian cấp: 120.0 phút với 15000 L/phút | Bơm đầy lại: 8.0 giờ | Việt Nam — QCVN 06:2022/BXD & TCVN 7336:2021 (Dung tích trữ nước PCCC 1h–3h)"
   }
  },
  {
@@ -1393,7 +1393,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo BS 5306-1:2016 / BS EN 671 / PD 7974-1",
+   "standard": "Việt Nam — TCVN 3890:2023 & QCVN 06:2022/BXD (Họng nước vách tường, lưu lượng 2.5–5.0 l/s)",
    "system_class": "III",
    "building_height_m": 30,
    "num_floors": 10,
@@ -1407,7 +1407,7 @@
    "riser_main_diameter_mm": 127,
    "selected_dn": 150,
    "pipe_material": "steel_galvanised",
-   "summary": "Ống đứng DN150 steel_galvanised | Lưu lượng: 1900 L/phút | Áp suất hệ thống: 9.5 bar | 2 trạm vòi | Hạng III | Việt Nam — tham khảo BS 5306-1:2016 / BS EN 671 / PD 7974-1"
+   "summary": "Ống đứng DN150 steel_galvanised | Lưu lượng: 1900 L/phút | Áp suất hệ thống: 9.5 bar | 2 trạm vòi | Hạng III | Việt Nam — TCVN 3890:2023 & QCVN 06:2022/BXD (Họng nước vách tường, lưu lượng 2.5–5.0 l/s)"
   }
  },
  {
@@ -1423,7 +1423,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo BS 5306-1:2016 / BS EN 671 / PD 7974-1",
+   "standard": "Việt Nam — TCVN 3890:2023 & QCVN 06:2022/BXD (Họng nước vách tường, lưu lượng 2.5–5.0 l/s)",
    "system_class": "III",
    "building_height_m": 120,
    "num_floors": 40,
@@ -1437,7 +1437,7 @@
    "riser_main_diameter_mm": 254,
    "selected_dn": 200,
    "pipe_material": "steel_galvanised",
-   "summary": "Ống đứng DN200 steel_galvanised | Lưu lượng: 7600 L/phút | Áp suất hệ thống: 18.5 bar | 10 trạm vòi | Hạng III | Việt Nam — tham khảo BS 5306-1:2016 / BS EN 671 / PD 7974-1"
+   "summary": "Ống đứng DN200 steel_galvanised | Lưu lượng: 7600 L/phút | Áp suất hệ thống: 18.5 bar | 10 trạm vòi | Hạng III | Việt Nam — TCVN 3890:2023 & QCVN 06:2022/BXD (Họng nước vách tường, lưu lượng 2.5–5.0 l/s)"
   }
  },
  {
