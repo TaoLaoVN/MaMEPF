@@ -1,82 +1,130 @@
-# MaMEPF — Kế hoạch triển khai
+# MaMEPF — Kế hoạch và trạng thái dự án
 
-Ngày lập: 27/09/2026. Dự án: `D:\OneDrive\Project-AI\React - MaME`.
-Baseline: `f53605a68bf01cec2fb68cf235ae8874f81112ce`, MIT; giữ nguyên LICENSE và lịch sử.
-Nhánh làm việc: `mame/tcvn-phase-0-2`. Chưa tạo repository từ xa hoặc triển khai công khai.
+Cập nhật: 14/11/2026, đối chiếu trực tiếp với code (HEAD `f7fdef7`).
+Tài liệu này thay thế `MAME-PLAN.md` (27/09) và `MAME-STATUS.md` cũ.
+Baseline upstream: `f53605a`, MIT; giữ nguyên LICENSE và lịch sử.
 
-## Mục tiêu và nguyên tắc
+## 1. Mục tiêu và nguyên tắc
 
-Ứng dụng tính điện bằng tiếng Việt: tính dòng tải, chọn tiết diện dây, kiểm tra sụt áp và phối hợp CB. Tiếp tục dùng React/TypeScript/Tailwind và FastAPI. Mỗi kết quả có giả thiết, nguồn dữ liệu, phiên bản tiêu chuẩn, kiểm tra đạt/không đạt/chưa kiểm tra. Không đồng nhất kết quả các phép kiểm tra với chứng nhận tuân thủ toàn bộ TCVN.
+Bộ công cụ tính toán MEP bằng tiếng Việt cho kỹ sư và sinh viên, chạy được trên web (React/TypeScript + FastAPI) và Android native (Kotlin/Compose, offline). Lõi chuyên môn là luồng **điện Việt Nam theo TCVN 7447**: tính dòng tải, chọn dây, kiểm tra sụt áp, phối hợp CB, bảo vệ.
 
-TCVN được tra trên internet theo yêu cầu người dùng. Danh mục VSQI dùng xác minh số hiệu/phiên bản/tình trạng; bản tiêu chuẩn dùng đối chiếu điều khoản và số liệu. Lưu URL, ngày truy cập, trang/bảng, SHA-256 bản đã đọc. Không đưa toàn bộ PDF tiêu chuẩn vào Git. Không lấy bảng BS rồi đổi nhãn TCVN.
+- Mỗi kết quả có giả thiết, nguồn dữ liệu, phiên bản tiêu chuẩn và kiểm tra đạt / không đạt / **chưa kiểm tra**. Không tuyên bố "tuân thủ TCVN".
+- TCVN tra trên internet: danh mục VSQI để xác minh số hiệu/phiên bản; bản tiêu chuẩn để đối chiếu điều khoản và số liệu. Lưu URL, ngày truy cập, trang/bảng, SHA-256 trong registry/data files. Không đưa PDF tiêu chuẩn vào Git (`work/references/`).
+- Không lấy bảng BS rồi đổi nhãn TCVN. Dữ liệu ngoài miền hỗ trợ phải báo lỗi, không kẹp biên hay tự đổi phương pháp.
+- Bản TS offline (web, Android) phải khớp backend Python: dùng fixture đối chiếu chung.
 
-## Phase 0 — Nền dự án và kiểm tra upstream — HOÀN THÀNH
+## 2. Hiện trạng đã xác minh bằng code (14/11/2026)
 
-- [x] Kiểm tra thư mục đích; giữ lịch sử và bản quyền.
-- [x] Chốt phạm vi phase 0–2 trong tài liệu này.
-- [x] Cài môi trường Python riêng và dependency frontend từ lockfile.
-- [x] Chạy baseline test/build, lưu lỗi có sẵn và phiên bản môi trường.
-- [x] Ghi kiến trúc, cách chạy local, phạm vi dữ liệu và các quyết định kỹ thuật.
+| Hạng mục | Kết quả |
+|---|---|
+| `pytest` (backend) | **339 passed** |
+| `vitest` (frontend) | **206 passed**, 8 file |
+| `tsc --noEmit`, `eslint --max-warnings 0`, `vite build` | 0 lỗi |
+| Test Android (`testDebugUnitTest`, kết quả build gần nhất) | 9 test, 0 lỗi (CalculatorSpecs 3, ElectricalParity 1, OtherParity 1, VietnamEngineParity 4) — đọc từ báo cáo đã có, **chưa chạy lại** |
+| `app-release.aab` | Có, build 14/11/2026 |
+| `npm audit` | còn cảnh báo mức moderate ở chuỗi công cụ dev (trước đây ghi 10 mục), không vào bundle |
+| Phiên bản | Android **2.2.0 (code 4)**; `frontend/package.json` vẫn **2.1.0** (lệch, xem mục 4) |
+| Kích thước | 302 file trong Git; app native ~5.500 dòng Kotlin |
 
-## Phase 1 — Hồ sơ tiêu chuẩn và dữ liệu Việt Nam — HOÀN THÀNH
+Ghi chú xác minh: tôi dựng môi trường Python tạm để chạy pytest vì `.venv` không còn trong checkout `D:\MaMEPF` (repo đã chuyển khỏi OneDrive). Chưa chạy lại Gradle, chưa chạy smoke test trình duyệt/thiết bị.
 
-- [x] Registry TCVN có số hiệu/năm, tương đương IEC, nguồn, ngày tra và mức độ kiểm chứng.
-- [x] Ưu tiên TCVN 7447-5-52:2010 (đi dây), 7447-4-43:2010 (quá dòng); catalog tham chiếu 7447-4-41:2010, 7447-5-54:2015, 6434-1:2008, 6592-2:2009.
-- [x] Adapter Việt Nam riêng, dữ liệu định phiên bản, phân biệt 2/3 dây mang tải; tra dòng theo tiết diện và phương pháp lắp đặt.
-- [x] Bản đầu giới hạn dây đồng PVC/XLPE, cách lắp B1/B2/C trong không khí, mạch đơn; công bố chính xác miền dữ liệu hỗ trợ.
-- [x] Hệ số nhiệt độ và nhóm mạch có nguồn. Dữ liệu ngoài miền phải báo lỗi, không tự đổi phương pháp hay kẹp giá trị vào biên.
-- [x] API đọc danh mục/phạm vi/nguồn để giao diện dùng chung, không lặp bảng tra ở frontend.
+### Cấu trúc code hiện có
 
-## Phase 2 — Luồng tính điện có thể sử dụng và kiểm thử — HOÀN THÀNH
+- **Backend** (`backend/`): adapter Việt Nam (`adapters/vietnam/`), engine điện/HVAC/nước/PCCC, dữ liệu TCVN (`standards_data/vietnam/`: registry + `tcvn_7447_5_52`, `4_43`, `4_41`, `5_54`), API (`api/routes/`: electrical, mechanical, plumbing, fire, vietnam, compliance, boq, reports, exports, projects).
+- **Web** (`frontend/`): 25 công cụ trong `data/modules.ts` (Điện 10, HVAC 4, Nước 6, PCCC 4, Báo cáo 1), trang Điện Việt Nam, Compliance, Batch Schedule, Projects; engine offline TS (`engines/`), `lang="vi"`, mọi tool có `nameVi`.
+- **Android native** (`android-native/`): app Kotlin/Compose `com.mamepf.app`, engine điện/cơ/nước/PCCC/Việt Nam port từ TS, fixture sinh từ `tools/gen-*-fixtures.ts`.
+- **Tài liệu** (`docs/`): `PLAY-STORE.md`, `HUONG-DAN-LEN-CH-PLAY.md`, `RELEASE-NOTES-v2.2.0.md`, `VIETNAM-INSTALLATION-METHODS.md`, `VIETNAM-TOOLS.md`, `YEU-CAU-VIET-HOA.md`, `STANDARDS_REFERENCE.md`, ảnh Play Store.
 
-- [x] API tính dòng tải một/ba pha, dây–CB–sụt áp; chọn đồng thời dây đủ tải, đủ bảo vệ quá tải, đủ giới hạn sụt áp.
-- [x] Kiểm tra Ib ≤ In ≤ Iz và I2 ≤ 1,45 Iz. I2 là dữ liệu thiết bị do người dùng khai báo; không mặc định mọi MCCB giống MCB.
-- [x] Tính sụt áp có cosφ, chiều dài một chiều, điện trở suất và điện kháng, có nguồn/giả thiết hiển thị.
-- [x] CB tự chọn cấp dòng hoặc nhập dòng cố định; nhập khả năng cắt và dòng ngắn mạch dự kiến để so sánh. Thiếu dữ liệu được ghi “chưa kiểm tra”.
-- [x] UI tiếng Việt: form có đơn vị, kiểm tra nhập, kết quả/nguồn và lỗi rõ ràng; thay đổi đầu vào không giữ kết quả cũ như còn hiệu lực.
-- [x] Không tìm được tiết diện: trả kết quả không đạt, không gọi cáp lớn nhất là phương án đạt.
-- [x] Kiểm thử tính tay độc lập, biên chọn CB/dây, giới hạn dữ liệu, lỗi API, hồi quy upstream; build/lint frontend; smoke test trình duyệt desktop/mobile.
-- [x] Ghi hướng dẫn chạy, kết quả kiểm thử, hạn chế và backlog.
+## 3. Các phase đã hoàn thành
 
-## Phase 3 — Mở rộng tính toán và bảo vệ — HOÀN THÀNH (phần có dữ liệu đã đối chiếu)
+### Phase 0 — Nền dự án (27/09/2026)
+Môi trường, baseline test/build, tài liệu kiến trúc.
 
-- [x] Nhôm: cột nhôm của B.52.2–B.52.5 và B.52.11/B.52.13 (đọc trực tiếp bản scan, đã zoom đối chiếu ô nghi ngờ); tiết diện nhôm tối thiểu 10 mm² theo Bảng 52.2 (524.1).
-- [x] Nhóm mạch E/F trong không khí theo B.52.17 hàng 1; G giữ một mạch (B.52.1 không cho G hệ số nhóm). Chôn đất D1/D2 đã có từ phase 1–2.
-- [x] Hài bậc ba: Bảng E.52.1 (Phụ lục E — quy định) cho cáp bốn/năm lõi; bài tính mẫu E.52.2 làm test độc lập; quy tắc trung tính 524.2.1/524.2.2.
-- [x] Nhiều tuyến song song: 523.7 (điều kiện chia dòng đều), mỗi tuyến mang Ib/m, sụt áp theo dòng mỗi tuyến, cảnh báo cáp một lõi > 50 mm² đồng / 70 mm² nhôm cần cấu hình Phụ lục H.
-- [x] I²t: TCVN 7447-4-43:2010, 434.5.2 + Bảng 43A (k đã đọc từ bản scan, zoom xác nhận hàng Nhôm).
-- [x] Thời gian cắt theo hệ nối đất: TCVN 7447-4-41:2010, Bảng 41.1 (đã tải bản có text, SHA-256 ghi registry), 411.3.2.2–4; TN: Zs×Ia≤U0 (411.4.4); TT: RA×IΔn≤50 V (411.5.3); nhắc RCD ≤30 mA theo 415.1.
-- [x] PE: TCVN 7447-5-54:2015, Bảng 54.2 (cùng vật liệu), công thức 543.1.2 với k từ Bảng A.54.4, hạn chế TT 25/35 mm² (543.1.1).
-- [ ] Chưa làm — cần dữ liệu thiết bị/tài liệu chưa có: tính ngắn mạch mạng, RCD/RCBO chọn mã thực tế, động cơ, chọn lọc; nhiệt trở đất khác 2,5 K·m/W cần phương pháp IEC 60287. Các mục này hiển thị “chưa kiểm tra”, không giả vờ đạt.
+### Phase 1 — Hồ sơ tiêu chuẩn và dữ liệu Việt Nam (27/09/2026)
+- Registry TCVN có số hiệu/năm, tương đương IEC, nguồn, ngày tra, SHA-256, mức kiểm chứng. Ưu tiên 7447-5-52:2010 và 7447-4-43:2010; catalog 7447-4-41:2010, 7447-5-54:2015, 6434-1:2008, 6592-2:2009.
+- Adapter Việt Nam riêng, phân biệt 2/3 dây mang tải; API đọc danh mục/phạm vi/nguồn (`/api/vietnam/standards`).
+- Phương pháp lắp đặt: A1, A2, B1, B2, C, D1, D2, E, F tam giác/phẳng, G ngang/đứng (12 lựa chọn); F/G từ 25 mm², không nội suy.
 
-Nghiệm thu phase 3: mỗi nhóm dữ liệu có bài tính mẫu độc lập (test backend + test TS offline giống hệt), nguồn và SHA-256 ghi trong registry/data files; UI chỉ mở trường khi có phép kiểm tra tương ứng.
+### Phase 2 — Luồng tính điện dùng được (27/09/2026)
+- Chọn đồng thời dây đủ tải, đủ bảo vệ quá tải (Ib ≤ In ≤ Iz, I2 ≤ 1,45 Iz), đủ sụt áp (cosφ, điện kháng). I2 do người dùng khai báo.
+- CB tự chọn hoặc nhập cố định; so sánh khả năng cắt với dòng ngắn mạch người dùng nhập; thiếu dữ liệu → "chưa kiểm tra".
+- Không tìm được tiết diện → kết quả không đạt, không gọi cáp lớn nhất là đạt.
+- UI tiếng Việt có đơn vị, kiểm tra nhập; đổi đầu vào thì kết quả cũ không còn hiệu lực.
 
-## Phase 4 — Đã loại bỏ khỏi dự án (quyết định 27/09/2026)
+### Phase 3 — Mở rộng tính toán và bảo vệ (27/09/2026, phần có dữ liệu đã đối chiếu)
+- Nhôm: cột nhôm B.52.2–B.52.5, B.52.11/B.52.13; tối thiểu 10 mm² (Bảng 52.2).
+- Nhóm mạch E/F theo B.52.17 hàng 1; G một mạch; D1/D2 chôn đất.
+- Hài bậc ba (Bảng E.52.1, cáp 4/5 lõi; cáp một lõi bị từ chối); quy tắc trung tính 524.2.
+- Tuyến song song (523.7), tối đa 6 tuyến giống hệt; cáp một lõi > 50 mm² đồng/70 mm² nhôm chỉ cảnh báo Phụ lục H.
+- I²t: TCVN 7447-4-43, 434.5.2 + Bảng 43A.
+- Thời gian cắt theo hệ nối đất TN/TT: TCVN 7447-4-41, Bảng 41.1, 411.4.4, 411.5.3, RCD ≤ 30 mA (415.1).
+- Dây PE: TCVN 7447-5-54, Bảng 54.2, công thức 543.1.2, hạn chế TT.
+- Bài tính mẫu độc lập đã mã hóa thành test: E.52.2 (39 A → 6 mm²; 20% hài → 10 mm²; 40% → 10 mm² theo trung tính; 50% → 16 mm²), Bảng 43A (6 kA/0,2 s: PVC đồng 23,3 mm², XLPE đồng 9,4 mm²), Bảng 41.1, Bảng 54.2, spot check 13 ô nhôm.
 
-Hồ sơ dự án/báo cáo PDF/Excel và nhập catalogue không còn trong phạm vi. Nếu cần lại, lập kế hoạch riêng.
+### Phase 4 — Hồ sơ dự án/báo cáo PDF/Excel/catalogue: đã loại khỏi phạm vi (27/09/2026)
+Lưu ý thực tế: code kế thừa upstream (route `boq`, `reports`, `exports`, `projects`, trang Projects, Batch Schedule) **vẫn còn trong repo** và được build. Chúng không thuộc phạm vi cam kết, chưa được audit; không gắn nhãn đã kiểm chứng. Xem mục 4 về quyết định giữ hay gỡ.
 
-## Phase 5 — Phát hành — HOÀN THÀNH (mức nội bộ)
+### Phase 5 — Phát hành nội bộ (27/09/2026)
+pip-audit sạch, CI (`.github/workflows/ci.yml`: ruff + pytest + lint/build frontend), runtime không vào Git, engine offline `vietnam.ts` khi `VITE_OFFLINE=1`.
 
-- [x] Audit dependency: pip-audit trên lockfile (không có lỗ hổng đã biết); npm audit (còn 10 mục ở chuỗi công cụ dev: vite/vitest/esbuild/eslint/capacitor-cli — không vào bundle production, nâng cấp lớn để xử lý triệt để ghi trong backlog).
-- [x] CI hiện có chạy ruff + pytest + coverage và lint/build frontend; đã xác nhận còn phù hợp sau phase 3.
-- [x] Backup/quyền truy cập: dự án nằm trong OneDrive; runtime log/PID không commit (`/work/` trong .gitignore); PDF tiêu chuẩn chỉ lưu `work/references/`.
-- [x] Offline: máy tính tổng quát chạy bộ máy ngoại tuyến; trang Điện Việt Nam dùng cùng engine offline `vietnam.ts` khi đóng gói `VITE_OFFLINE=1`.
-- [ ] Rà soát chuyên môn với bài tính thực tế và quản lý thay đổi tiêu chuẩn — cần kỹ sư phụ trách; giữ nguyên nhắc nhở “chưa thẩm tra độc lập”.
-- [ ] Triển khai public chỉ khi có yêu cầu.
+## 4. Giai đoạn sau 27/09/2026 (không có trong plan cũ)
 
-## Quyết định kiến trúc
+### Phase 6 — Android và mở rộng sang HVAC/Nước/PCCC (28/09–05/11/2026) — HOÀN THÀNH
+- Việt hóa giao diện: `lang="vi"`, `nameVi` cho mọi công cụ, nhãn phân ngành tiếng Việt. Đặc tả `YEU-CAU-VIET-HOA.md`; tôi chỉ lấy mẫu nên chưa rà soát toàn bộ chuỗi.
+- Việt Nam là khu vực mặc định cho mọi máy tính, bảng cáp, kiểm tra tuân thủ (`VIETNAM-TOOLS.md`).
+- Capacitor Android 1.0.0 (build đầu, chuẩn bị Play Store), sau đó **app Kotlin/Compose native**:
+  - Phase 1 native: engine TCVN, Home, tab, màn hình TCVN, test parity.
+  - Phase 2a: 8 máy tính điện, 5 khu vực.
+  - Port đủ 24 máy tính (cable sizing, HVAC, nước, PCCC) với fixture TS đối chiếu.
+- v2.1.0 (05/11): gắn nhãn TCVN/QCVN vào HVAC, Nước, PCCC (TCVN 5687:2024, 4513:1988, 4474:1987, 7336:2021, 3890:2023, QCVN 06:2022, QCVN 02…) và build AAB.
+- Hồ sơ Play Store: `PLAY-STORE.md`, `HUONG-DAN-LEN-CH-PLAY.md`, ảnh trong `docs/play-store/`, khóa ký (đã `.gitignore`).
 
-Luồng Việt Nam dùng endpoint và adapter có kiểu dữ liệu riêng. Không thêm `vietnam` vào enum khu vực dùng chung ở giai đoạn này: các module khác chưa có quy tắc Việt Nam, thêm global sẽ gây ngộ nhận hoặc dùng fallback. Giữ các trang tính sẵn để tham khảo; thêm lối vào rõ ràng “Điện Việt Nam”. API trả cấu trúc checks và missing checks, không trả “TCVN compliant=true”.
+**Giới hạn quan trọng:** nhãn TCVN/QCVN ở HVAC, Nước, PCCC và Điện tổng quát là **hồ sơ sơ bộ**: nhiều ngưỡng (PF 0,90, dự phòng máy phát 1,20, UPS 10 phút, nước 150 L/người/ngày…) là giả thiết của công cụ, công thức/bảng vẫn kế thừa BS/IEC/ASHRAE. Chưa đối chiếu điều khoản từng tiêu chuẩn như đã làm cho điện Việt Nam (phase 1–3). Không dùng để xác nhận tuân thủ.
 
-## Rủi ro cần quản lý
+### Phase 7 — Cải thiện trải nghiệm tính toán (14/11/2026) — HOÀN THÀNH
+- Web + Android: tự cuộn tới kết quả, báo lỗi ngay tại ô nhập, nhớ thông số từng công cụ, sao chép/chia sẻ, đặt lại có Hoàn tác. Ô số trống nay báo lỗi thay vì hiểu là 0.
+- Android: tính tự động (tắt được), lịch sử 8 lần gần nhất, ô số chỉ nhận chữ số/dấu.
+- Web: Enter để tính, nút Tính toán cố định đáy màn hình điện thoại, đánh dấu kết quả cũ.
+- v2.2.0 (code 4), release notes `RELEASE-NOTES-v2.2.0.md`, icon mới (M, khung tròn, lưới blueprint).
+- Chưa thấy test tự động riêng cho các tính năng UX này (chỉ có parity/specs test); xem backlog.
 
-- Bản công khai trên internet có thể là scan/lỗi OCR: đọc hình bảng gốc và ghi tọa độ nguồn; không sao chép mù từ OCR. Các ô nghi ngờ (B.52.4 nhôm D2 hàng 120/150) đã zoom xác nhận.
-- Bản 4-41/5-54 lưu trữ là bản của bên thứ ba (có watermark): đã ghi URL + SHA-256; khi có bản chính thức VSQI cần đối chiếu lại.
-- Phiên bản IEC mới hơn không tự động thay thế phiên bản TCVN tương đương.
-- Chọn In chưa đủ chọn thiết bị thực tế: phải có dữ liệu khả năng cắt, đặc tính tác động, phối hợp và điều kiện sử dụng.
-- OneDrive có thể chậm khi đồng bộ node_modules/.venv; dùng môi trường cục bộ và không commit runtime.
-- Những module kế thừa chưa được audit không được gắn nhãn đã kiểm chứng.
+## 5. Việc còn lại (ưu tiên giảm dần)
 
-## Nhật ký và kết quả
+### A. Sửa lệch/dọn nợ kỹ thuật (nhỏ, nên làm trước)
+1. `frontend/package.json` version 2.1.0 lệch Android 2.2.0 → thống nhất nguồn phiên bản.
+2. `README.md` dòng 5 trỏ `MAME-STATUS.md` (đã gộp vào file này) → sửa link; `docs/PLAY-STORE.md` còn ghi "hiện là 2 / 2.0.0" trong khi code là 2.2.0 (code 4).
+3. Thêm test tự động cho UX mới (validation ô trống, lưu/nạp thông số, lịch sử Android) và chạy lại `testDebugUnitTest` trong CI/local; CI hiện chỉ có Python + frontend, **chưa build/test Android**.
+4. Quyết định cho code kế thừa Phase 4 (boq/reports/exports/projects/Batch Schedule): giữ có nhãn "chưa kiểm chứng", hoặc gỡ khỏi bản phát hành để khớp phạm vi.
+5. Nâng cấp vite/vitest/capacitor để xử lý sạch `npm audit` (breaking changes). Bản Capacitor trong `frontend/android/` chỉ còn tham khảo: cân nhắc gỡ.
+6. Khôi phục môi trường dev `.venv` trong `D:\MaMEPF` và ghi lệnh vào README.
 
-Xem `MAME-STATUS.md` sau mỗi đợt thực hiện để biết hạng mục đã xong, lệnh kiểm thử và phần còn lại.
+### B. Chuyên môn, cần dữ liệu/tài liệu mới (mỗi nhóm một đợt đối chiếu riêng)
+1. Điện: tính ngắn mạch mạng; chọn mã RCD/RCBO thực tế; động cơ; chọn lọc bảo vệ; nhiệt trở đất ≠ 2,5 K·m/W (IEC 60287-2-1, B.52.16); nhóm nhiều mạch E/F/G theo B.52.20/21 (hiện từ chối); các bậc hài khác.
+2. Đối chiếu điều khoản thật cho HVAC, Nước, PCCC với TCVN/QCVN đã gắn nhãn (mục 4, Phase 6): thay giả thiết sơ bộ bằng số liệu có nguồn, ghi SHA-256 như điện Việt Nam; dữ liệu khí hậu theo tỉnh thành.
+3. Khi có bản VSQI chính thức của TCVN 7447-4-41 và 7447-5-54: đối chiếu lại với bản lưu trữ bên thứ ba có watermark.
+4. Rà soát chuyên môn toàn bộ với bài tính thực tế và quy trình quản lý thay đổi tiêu chuẩn — **cần kỹ sư phụ trách**; giữ nhắc "chưa thẩm tra độc lập".
+5. Rà soát toàn bộ chuỗi tiếng Việt theo `YEU-CAU-VIET-HOA.md` (engine backend, báo cáo/xuất tệp, aria-label).
+
+### C. Phát hành
+1. Google Play: đăng ký tài khoản, closed test ≥ 12 người trong 14 ngày (tài khoản cá nhân mới), rồi production — do chủ tài khoản thực hiện. Chưa có bằng chứng trong repo là đã gửi duyệt.
+2. Sao lưu `mamepf-upload.jks` và `keystore.properties` ra nơi an toàn.
+3. Triển khai web public chỉ khi có yêu cầu.
+
+## 6. Quyết định kiến trúc
+
+Luồng Việt Nam dùng endpoint/adapter có kiểu dữ liệu riêng; không thêm `vietnam` vào enum khu vực dùng chung ở phase 0–5, vì các module khác chưa có quy tắc Việt Nam đã đối chiếu. Từ phase 6, Việt Nam là mặc định ở UI nhưng vẫn là hồ sơ sơ bộ, với nhãn tách bạch giữa "TCVN đã đối chiếu" (điện Việt Nam) và "tham khảo". API trả cấu trúc checks và missing checks, không trả "TCVN compliant = true".
+
+## 7. Rủi ro
+
+- Bản công khai trên internet có thể là scan/lỗi OCR: đọc hình bảng gốc, ghi tọa độ nguồn. Ô nghi ngờ (B.52.4 nhôm D2 hàng 120/150) đã zoom xác nhận: 169/189.
+- Phiên bản IEC mới hơn không tự thay thế phiên bản TCVN tương đương.
+- Chọn In chưa đủ chọn thiết bị thực tế: cần khả năng cắt, đặc tính tác động, phối hợp, điều kiện sử dụng.
+- Người dùng có thể hiểu nhãn "TCVN" ở HVAC/Nước/PCCC là đã kiểm chứng; cần giữ rõ lưu ý trong UI và mô tả Play Store.
+- Module kế thừa chưa audit không được gắn nhãn đã kiểm chứng.
+- Khóa ký Play: mất khóa phải xin Google đặt lại upload key.
+
+## 8. Cách chạy và kiểm thử
+
+- Web/API: xem `README.md` (`.\scripts\start-mame.ps1`, `.\scripts\stop-mame.ps1`; kiểm thử ở §Kiểm thử).
+- Backend: `python -m pytest -q`; frontend: `npx vitest run`, `npx tsc -b --noEmit`, `npm run lint`, `npm run build`.
+- Android: xem `docs/PLAY-STORE.md` (JDK 17–21, `gradlew testDebugUnitTest bundleRelease`; sinh lại fixture bằng `android-native/tools/gen-*-fixtures.ts` khi sửa công thức TS).

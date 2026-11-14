@@ -2,7 +2,7 @@
 
 Ứng dụng tính MEP (điện, HVAC, nước, PCCC), có luồng điện Việt Nam tại `/calc/vietnam-electrical`.
 
-- Kế hoạch: [docs/MAME-PLAN.md](docs/MAME-PLAN.md). Trạng thái: [MAME-STATUS.md](MAME-STATUS.md).
+- Kế hoạch: [docs/MAME-PLAN.md](docs/MAME-PLAN.md). Trạng thái và việc còn lại nằm cùng trong kế hoạch này.
 
 ## Kiến trúc
 
