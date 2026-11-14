@@ -74,23 +74,29 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 export function Field({
   label,
   hint,
+  error,
   children,
 }: {
   label: string;
   hint?: string;
+  error?: string;
   children: React.ReactNode;
 }) {
   return (
     <label className="flex flex-col gap-1.5">
       <span className="text-sm font-medium text-fg">{label}</span>
       {children}
-      {hint && <span className="text-xs text-muted">{hint}</span>}
+      {error ? (
+        <span role="alert" className="text-xs font-medium text-danger">{error}</span>
+      ) : (
+        hint && <span className="text-xs text-muted">{hint}</span>
+      )}
     </label>
   );
 }
 
 const inputCls =
-  "h-11 w-full rounded-xl border border-border bg-surface px-3.5 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30 placeholder:text-muted/70";
+  "h-11 w-full rounded-xl border border-border bg-surface px-3.5 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30 placeholder:text-muted/70 [&[aria-invalid=true]]:border-danger [&[aria-invalid=true]]:focus:ring-danger/30";
 
 export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   function Input({ className, ...props }, ref) {
