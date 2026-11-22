@@ -1,0 +1,115 @@
+{
+  "standard": "QCVN 02:2022/BXD & TCVN 5687:2024",
+  "title": "Thông số khí hậu ngoài nhà tính toán thiết kế điều hòa không khí và thông gió",
+  "source": "Viện Khoa học Công nghệ Xây dựng (IBST) - Bộ Xây dựng",
+  "locations": {
+    "hanoi": {
+      "name": "Hà Nội",
+      "region": "bac",
+      "summer_db_c": 36.4,
+      "summer_wb_c": 28.5,
+      "summer_rh_pct": 65,
+      "winter_db_c": 11.5,
+      "daily_range_c": 6.8
+    },
+    "hcm": {
+      "name": "TP. Hồ Chí Minh",
+      "region": "nam",
+      "summer_db_c": 35.2,
+      "summer_wb_c": 28.0,
+      "summer_rh_pct": 68,
+      "winter_db_c": 21.0,
+      "daily_range_c": 7.5
+    },
+    "danang": {
+      "name": "Đà Nẵng",
+      "region": "trung",
+      "summer_db_c": 36.0,
+      "summer_wb_c": 28.2,
+      "summer_rh_pct": 66,
+      "winter_db_c": 17.5,
+      "daily_range_c": 7.2
+    },
+    "haiphong": {
+      "name": "Hải Phòng",
+      "region": "bac",
+      "summer_db_c": 35.5,
+      "summer_wb_c": 28.4,
+      "summer_rh_pct": 67,
+      "winter_db_c": 11.8,
+      "daily_range_c": 6.2
+    },
+    "cantho": {
+      "name": "Cần Thơ",
+      "region": "nam",
+      "summer_db_c": 34.8,
+      "summer_wb_c": 27.8,
+      "summer_rh_pct": 70,
+      "winter_db_c": 22.0,
+      "daily_range_c": 7.0
+    },
+    "quangninh": {
+      "name": "Quảng Ninh (Hạ Long)",
+      "region": "bac",
+      "summer_db_c": 35.0,
+      "summer_wb_c": 28.3,
+      "summer_rh_pct": 68,
+      "winter_db_c": 12.0,
+      "daily_range_c": 6.0
+    },
+    "hue": {
+      "name": "Thừa Thiên Huế",
+      "region": "trung",
+      "summer_db_c": 36.5,
+      "summer_wb_c": 28.2,
+      "summer_rh_pct": 64,
+      "winter_db_c": 16.0,
+      "daily_range_c": 7.8
+    },
+    "nhatrang": {
+      "name": "Khánh Hòa (Nha Trang)",
+      "region": "trung",
+      "summer_db_c": 34.5,
+      "summer_wb_c": 27.5,
+      "summer_rh_pct": 72,
+      "winter_db_c": 20.5,
+      "daily_range_c": 6.5
+    },
+    "vungtau": {
+      "name": "Bà Rịa - Vũng Tàu",
+      "region": "nam",
+      "summer_db_c": 33.8,
+      "summer_wb_c": 27.6,
+      "summer_rh_pct": 74,
+      "winter_db_c": 22.5,
+      "daily_range_c": 5.8
+    },
+    "dalat": {
+      "name": "Lâm Đồng (Đà Lạt)",
+      "region": "taynguyen",
+      "summer_db_c": 26.5,
+      "summer_wb_c": 20.5,
+      "summer_rh_pct": 76,
+      "winter_db_c": 10.0,
+      "daily_range_c": 9.0
+    },
+    "buonmathuot": {
+      "name": "Đắk Lắk (Buôn Ma Thuột)",
+      "region": "taynguyen",
+      "summer_db_c": 33.5,
+      "summer_wb_c": 25.5,
+      "summer_rh_pct": 70,
+      "winter_db_c": 16.5,
+      "daily_range_c": 9.5
+    },
+    "vinh": {
+      "name": "Nghệ An (Vinh)",
+      "region": "trung",
+      "summer_db_c": 37.2,
+      "summer_wb_c": 28.6,
+      "summer_rh_pct": 62,
+      "winter_db_c": 13.0,
+      "daily_range_c": 8.0
+    }
+  }
+}

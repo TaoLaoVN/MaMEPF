@@ -62,7 +62,7 @@ private val LOAD_LABELS = mapOf(
 
 fun mechanicalSpecs(engine: MechanicalEngine): List<CalcSpec> = listOf(
     CalcSpec(
-        id = "cooling-load", title = "Tải lạnh", standard = "TCVN 5687:2024 / QCVN 02 / ASHRAE",
+        id = "cooling-load", title = "Tải lạnh", standard = "ASHRAE",
         blurb = "Tải lạnh theo phương pháp cân bằng nhiệt rút gọn, gồm bức xạ mặt trời, vỏ công trình, nguồn nhiệt trong nhà và thông gió (ASHRAE / CIBSE).",
         fields = listOf(
             REGION_FIELD, text("zone_name", "Tên khu vực", "Văn phòng mở"),
@@ -90,7 +90,7 @@ fun mechanicalSpecs(engine: MechanicalEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "duct-sizing", title = "Chọn tiết diện ống gió", standard = "TCVN 5687:2024 / ASHRAE",
+        id = "duct-sizing", title = "Chọn tiết diện ống gió", standard = "ASHRAE",
         blurb = "Chọn tiết diện ống gió theo phương pháp ma sát đơn vị, có giới hạn vận tốc và gradient áp suất tương ứng.",
         fields = listOf(
             REGION_FIELD, number("airflow_l_s", "Lưu lượng gió (L/s)", "500"),
@@ -114,7 +114,7 @@ fun mechanicalSpecs(engine: MechanicalEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "heating-load", title = "Tải sưởi", standard = "TCVN 5687:2024 / EN 12831",
+        id = "heating-load", title = "Tải sưởi", standard = "EN 12831",
         blurb = "Tải sưởi không gian từ tổn thất nhiệt vỏ công trình và thông gió tự nhiên chênh lệch nhiệt độ thiết kế.",
         fields = listOf(
             REGION_FIELD, number("floor_area_m2", "Diện tích sàn (m²)", "100"), number("wall_area_m2", "Diện tích tường (m²)", "80"),
@@ -137,7 +137,7 @@ fun mechanicalSpecs(engine: MechanicalEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "ventilation", title = "Thông gió", standard = "TCVN 5687:2024 / ASHRAE 62.1",
+        id = "ventilation", title = "Thông gió", standard = "ASHRAE 62.1",
         blurb = "Nhu cầu gió tươi và gió cấp theo số người, số lần trao đổi gió hoặc diện tích sàn.",
         fields = listOf(
             REGION_FIELD, number("floor_area_m2", "Diện tích sàn (m²)", "200"), number("height_m", "Chiều cao (m)", "3"),
@@ -167,7 +167,7 @@ private fun complianceNotes(d: Map<String, Any?>): List<String> =
 
 fun plumbingSpecs(engine: PlumbingEngine): List<CalcSpec> = listOf(
     CalcSpec(
-        id = "pipe-sizing", title = "Chọn tiết diện ống nước", standard = "TCVN 4513:1988 / BS EN 806",
+        id = "pipe-sizing", title = "Chọn tiết diện ống nước", standard = "BS EN 806",
         blurb = "Chọn cỡ ống nước theo đơn vị phụ tải (fixture units), có giới hạn vận tốc.",
         fields = listOf(
             REGION_FIELD, number("flow_units", "Đơn vị phụ tải", "40"),
@@ -188,7 +188,7 @@ fun plumbingSpecs(engine: PlumbingEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "drainage-sizing", title = "Chọn tiết diện ống thoát nước", standard = "TCVN 4474:1987 / BS EN 12056",
+        id = "drainage-sizing", title = "Chọn tiết diện ống thoát nước", standard = "BS EN 12056",
         blurb = "Cỡ ống thoát nước thải hoặc nước mưa theo đơn vị xả hoặc diện tích mái, đảm bảo vận tốc tự rửa.",
         fields = listOf(
             REGION_FIELD,
@@ -209,7 +209,7 @@ fun plumbingSpecs(engine: PlumbingEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "pump-sizing", title = "Chọn công suất bơm", standard = "TCVN 4513:1988 / Darcy-Weisbach",
+        id = "pump-sizing", title = "Chọn công suất bơm", standard = "Darcy-Weisbach",
         blurb = "Cột áp làm việc và công suất động cơ bơm từ lưu lượng, cột áp tĩnh và tổn thất ma sát.",
         fields = listOf(
             REGION_FIELD,
@@ -233,7 +233,7 @@ fun plumbingSpecs(engine: PlumbingEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "hot-water-system", title = "Hệ thống nước nóng", standard = "TCVN 4513:1988 / BS EN 806-3",
+        id = "hot-water-system", title = "Hệ thống nước nóng", standard = "BS EN 806-3",
         blurb = "Thể tích bể chứa và công suất máy gia nhiệt cho nước nóng sinh hoạt, có kiểm tra vi khuẩn Legionella.",
         fields = listOf(
             REGION_FIELD,
@@ -259,7 +259,7 @@ fun plumbingSpecs(engine: PlumbingEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "rainwater-harvesting", title = "Thu gom nước mưa", standard = "TCVN 4474:1987 / BS 8515",
+        id = "rainwater-harvesting", title = "Thu gom nước mưa", standard = "BS 8515",
         blurb = "Khối lượng thu được, mức bù nhu cầu và bể chứa từ diện tích mái và lượng mưa.",
         fields = listOf(
             REGION_FIELD, number("roof_area_m2", "Diện tích mái (m²)", "1000"), number("annual_rainfall_mm", "Lượng mưa năm (mm)", "120"),
@@ -280,7 +280,7 @@ fun plumbingSpecs(engine: PlumbingEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "tank-sizing", title = "Chọn dung tích bể", standard = "TCVN 4513:1988 / BS EN 806",
+        id = "tank-sizing", title = "Chọn dung tích bể", standard = "BS EN 806",
         blurb = "Dung tích chứa nước lạnh và thể tích bể tổng, kèm tính cỡ ống tràn và lưu lượng đỉnh.",
         fields = listOf(
             REGION_FIELD,
@@ -309,11 +309,11 @@ fun plumbingSpecs(engine: PlumbingEngine): List<CalcSpec> = listOf(
 
 fun fireSpecs(engine: FireEngine): List<CalcSpec> = listOf(
     CalcSpec(
-        id = "sprinkler", title = "Thiết kế hệ thống Sprinkler", standard = "TCVN 7336:2021 / QCVN 06:2022 / NFPA 13",
+        id = "sprinkler", title = "Thiết kế hệ thống Sprinkler", standard = "NFPA 13",
         blurb = "Lưu lượng thiết kế, lưu lượng hệ thống và cột áp bơm/bể từ cấp nguy hiểm và diện tích bảo vệ.",
         fields = listOf(
             REGION_FIELD,
-            select("occupancy_hazard", "Cấp nguy hiểm", "OH1", "LH" to "LH", "OH1" to "OH1", "OH2" to "OH2", "EH1" to "EH1", "EH2" to "EH2"),
+            select("occupancy_hazard", "Cấp nguy hiểm", "OH1", "LH" to "LH", "OH1" to "OH1", "OH2" to "OH2", "OH3" to "OH3", "OH4" to "OH4", "EH1" to "EH1", "EH2" to "EH2"),
             number("area_protected_m2", "Diện tích bảo vệ (m²)", "2500"), number("ceiling_height_m", "Chiều cao trần (m)", "4"),
             number("hose_allowance_l_min", "Phân bổ vòi (L/phút)", "500"),
         ),
@@ -331,7 +331,7 @@ fun fireSpecs(engine: FireEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "fire-pump", title = "Chọn công suất máy bơm PCCC", standard = "TCVN 7336:2021 / TCVN 3890:2023 / NFPA 20",
+        id = "fire-pump", title = "Chọn công suất máy bơm PCCC", standard = "NFPA 20",
         blurb = "Cột áp làm việc, động cơ và bơm tăng áp từ nhu cầu sprinkler, vòi chữa cháy và họng nước.",
         fields = listOf(
             REGION_FIELD,
@@ -352,7 +352,7 @@ fun fireSpecs(engine: FireEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "fire-tank", title = "Bể chứa nước PCCC", standard = "QCVN 06:2022 / TCVN 7336:2021 / BS 9251",
+        id = "fire-tank", title = "Bể chứa nước PCCC", standard = "BS 9251",
         blurb = "Dung tích nước PCCC, phân khoang và lưu lượng cấp cho thời gian cấp nước yêu cầu.",
         fields = listOf(
             REGION_FIELD,
@@ -372,7 +372,7 @@ fun fireSpecs(engine: FireEngine): List<CalcSpec> = listOf(
         },
     ),
     CalcSpec(
-        id = "standpipe", title = "Hệ thống ống đứng PCCC", standard = "TCVN 3890:2023 / QCVN 06:2022 / NFPA 14",
+        id = "standpipe", title = "Hệ thống ống đứng PCCC", standard = "NFPA 14",
         blurb = "Lưu lượng, áp suất và đường kính ống đứng ướt/khô theo hạng hệ thống và chiều cao công trình.",
         fields = listOf(
             REGION_FIELD,

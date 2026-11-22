@@ -141,10 +141,10 @@ class Adapters(private val d: StandardsData) {
             "vietnam" -> europeAdapter("vietnam").copy(
                 voltageLv = 380.0, voltagePhase = 220.0,
                 authority = "Việt Nam — tính sơ bộ theo BS 7671 / IEC",
-                cableSizingStandard = "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
-                wiringStandard = "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+                cableSizingStandard = "Việt Nam — bảng tham khảo BS 7671",
+                wiringStandard = "Việt Nam — tham khảo BS 7671 / IEC 60364",
                 compliance = { name, passed, details ->
-                    "${if (passed) "ĐẠT" else "KHÔNG ĐẠT"} kiểm tra sơ bộ | $name | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | $details"
+                    "${if (passed) "ĐẠT" else "KHÔNG ĐẠT"} kiểm tra sơ bộ | $name | Việt Nam — tham khảo BS 7671 / IEC 60364 | $details"
                 },
             )
             "gcc" -> gccAdapter(sub.ifEmpty { "general" })

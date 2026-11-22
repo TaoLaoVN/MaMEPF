@@ -40,7 +40,7 @@ TYPICAL_XD_PRIME_PRIME = 0.12  # 12% — used for fault calculation
 
 # Regional standards and notes
 REGIONAL_NOTES = {
-    "vietnam": {"standard": "Việt Nam — TCVN 9729 (ISO 8528) / IEC 60034", "note": "Hệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng.", "freq": 50, "pf_rated": 0.8, "oversizing_factor": 1.2},
+    "vietnam": {"standard": "Việt Nam — ISO 8528 / IEC 60034", "note": "Hệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng.", "freq": 50, "pf_rated": 0.8, "oversizing_factor": 1.2},
     "gcc": {
         "standard": "ISO 8528 / BS 7671 / IEC 60034",
         "note": "GCC: Giảm định mức cho nhiệt độ hiện trường 50°C. Nhiên liệu: diesel, LFO. Tối thiểu 110% định mức cho sự cố mất điện.",

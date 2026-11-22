@@ -31,9 +31,9 @@ Toàn bộ các tệp đồ họa chuẩn theo đặc tả của Google Play Con
 
 - **Mô tả ngắn (Tối đa 80 ký tự):**
   ```text
-  Tính chọn điện, HVAC, nước, PCCC theo TCVN 7447. Chạy 100% offline.
+  Tính điện, HVAC, nước, PCCC. Điện Việt Nam theo TCVN 7447. Chạy 100% offline.
   ```
-  *(Độ dài: 67/80 ký tự)*
+  *(Độ dài: 77/80 ký tự)*
 
 ### 2.2. Mô tả đầy đủ (Full Description)
 Sao chép toàn bộ khối văn bản dưới đây dán vào ô **Mô tả đầy đủ** trên Play Console:
@@ -180,8 +180,8 @@ App phát hành là bản native Kotlin/Compose trong thư mục `android-native
 ### Bước 2: Tăng mã phiên bản (Version Code)
 Trước mỗi lần tải bản mới lên Play Store, mở [`android-native/app/build.gradle.kts`](file:///d:/MaMEPF/android-native/app/build.gradle.kts) và tăng:
 ```kotlin
-versionCode = 2       // Tăng thêm 1 đơn vị mỗi lần phát hành (vd: 2 -> 3)
-versionName = "2.0.0" // Phiên bản hiển thị cho người dùng
+versionCode = 4       // Tăng thêm 1 đơn vị mỗi lần phát hành (vd: 4 -> 5)
+versionName = "2.2.0" // Phiên bản hiển thị cho người dùng
 ```
 
 ### Bước 3: Chạy lệnh build file `.aab`

@@ -8,17 +8,19 @@ const RULE_THIN = "────────────────────�
 
 const SPRINKLER_STANDARDS: Record<string, string> = {
   gcc: "BS EN 12845:2015 / NFPA 13 (2022 Ed.) / Civil Defence",
-  vietnam: "Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD",
+  vietnam: "Việt Nam — bảng mật độ phun tham khảo BS EN 12845:2015 (Bảng 3)",
   europe: "BS EN 12845:2015 / BS 9251",
   india: "IS 15105:2002 / NBC 2016 Part 4 / TAC",
   australia: "AS 2118.1:2017 / AS 2118.6",
 };
 
-/** BS EN 12845:2015 Table 3. */
+/** BS EN 12845 Table 3: LH, OH1–OH4 (đối chiếu hai tóm tắt thứ cấp + bảng trong backend/api/routes/reports.py). EH1/EH2 là giả thiết của công cụ, chưa đối chiếu nguồn. */
 const HAZARD_PARAMS = {
   LH: { density_mm_min: 2.25, area_m2: 84, duration_min: 30 },
-  OH1: { density_mm_min: 5.0, area_m2: 216, duration_min: 60 },
-  OH2: { density_mm_min: 5.0, area_m2: 360, duration_min: 60 },
+  OH1: { density_mm_min: 5.0, area_m2: 72, duration_min: 60 },
+  OH2: { density_mm_min: 5.0, area_m2: 144, duration_min: 60 },
+  OH3: { density_mm_min: 5.0, area_m2: 216, duration_min: 60 },
+  OH4: { density_mm_min: 5.0, area_m2: 360, duration_min: 60 },
   EH1: { density_mm_min: 7.5, area_m2: 260, duration_min: 90 },
   EH2: { density_mm_min: 10.0, area_m2: 260, duration_min: 90 },
 } as const;
@@ -27,7 +29,7 @@ type HazardKey = keyof typeof HAZARD_PARAMS;
 
 const PUMP_STANDARDS: Record<string, string> = {
   gcc: "BS EN 12845 / NFPA 13/20 / UAE Civil Defence SOP",
-  vietnam: "Việt Nam — TCVN 7336:2021 & TCVN 3890:2023 (Máy bơm PCCC và lưu lượng cấp nước)",
+  vietnam: "Việt Nam — công thức thủy lực chung và giả thiết sơ bộ của công cụ (tham khảo BS EN 12845 / NFPA 20)",
   europe: "BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global",
   india: "NBC 2016 Part 4 / IS 908 / NFPA 13 / TAC",
   australia: "AS 2941:2013 / AS/NZS 1221 / NCC Spec C2.3",
@@ -35,7 +37,7 @@ const PUMP_STANDARDS: Record<string, string> = {
 
 const TANK_STANDARDS: Record<string, string> = {
   gcc: "BS EN 12845 / NFPA 22 / UAE Civil Defence SOP 2021",
-  vietnam: "Việt Nam — QCVN 06:2022/BXD & TCVN 7336:2021 (Dung tích trữ nước PCCC 1h–3h)",
+  vietnam: "Việt Nam — dung tích = lưu lượng × thời gian cấp nước theo đầu vào (tham khảo BS EN 12845)",
   europe: "BS EN 12845:2015+A1 / FM Global DS 10-2",
   india: "NBC 2016 Part 4 / IS 3844 / TAC Guidelines",
   australia: "AS 2118 series / NCC Spec C2.3 / AS 2941",
@@ -43,7 +45,7 @@ const TANK_STANDARDS: Record<string, string> = {
 
 const STANDPIPE_STANDARDS: Record<string, string> = {
   gcc: "NFPA 14 / UAE Civil Defence SOP / BS 5306-1",
-  vietnam: "Việt Nam — TCVN 3890:2023 & QCVN 06:2022/BXD (Họng nước vách tường, lưu lượng 2.5–5.0 l/s)",
+  vietnam: "Việt Nam — giả thiết sơ bộ của công cụ (tham khảo NFPA 14)",
   europe: "BS 5306-1:2016 / BS EN 671 / PD 7974-1",
   india: "NBC 2016 Part 4 / IS 3844 / NFPA 14",
   australia: "AS 2118.1:2017 / NCC Spec C2.3 / AFAC",

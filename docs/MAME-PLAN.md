@@ -17,16 +17,16 @@ Bộ công cụ tính toán MEP bằng tiếng Việt cho kỹ sư và sinh viê
 
 | Hạng mục | Kết quả |
 |---|---|
-| `pytest` (backend) | **339 passed** |
-| `vitest` (frontend) | **206 passed**, 8 file |
+| `pytest` (backend) | **348 passed** |
+| `vitest` (frontend) | **236 passed**, 10 file (thêm `calcForm.test.ts`: 22 test UX; `verification-sources.test.ts`: 4 test đối chiếu nguồn công khai và hệ số k) |
 | `tsc --noEmit`, `eslint --max-warnings 0`, `vite build` | 0 lỗi |
-| Test Android (`testDebugUnitTest`, kết quả build gần nhất) | 9 test, 0 lỗi (CalculatorSpecs 3, ElectricalParity 1, OtherParity 1, VietnamEngineParity 4) — đọc từ báo cáo đã có, **chưa chạy lại** |
+| Test Android (`gradlew testDebugUnitTest`) | chạy lại 14/11/2026: 9 test, 0 lỗi (CalculatorSpecs 3, ElectricalParity 1, OtherParity 1, VietnamEngineParity 4) |
 | `app-release.aab` | Có, build 14/11/2026 |
-| `npm audit` | còn cảnh báo mức moderate ở chuỗi công cụ dev (trước đây ghi 10 mục), không vào bundle |
-| Phiên bản | Android **2.2.0 (code 4)**; `frontend/package.json` vẫn **2.1.0** (lệch, xem mục 4) |
+| `npm audit` | **6 mục moderate** (từ 21): chỉ còn `minimatch` trong `@typescript-eslint` (công cụ lint, chưa có bản vá); không vào bundle |
+| Phiên bản | Android **2.2.0 (code 4)**, `frontend/package.json` 2.2.0 (đã thống nhất) |
 | Kích thước | 302 file trong Git; app native ~5.500 dòng Kotlin |
 
-Ghi chú xác minh: tôi dựng môi trường Python tạm để chạy pytest vì `.venv` không còn trong checkout `D:\MaMEPF` (repo đã chuyển khỏi OneDrive). Chưa chạy lại Gradle, chưa chạy smoke test trình duyệt/thiết bị.
+Ghi chú xác minh: Gradle đã chạy lại 14/11/2026 (JDK 17). Smoke test trình duyệt chỉ làm cho bản web offline (định tuyến, tính Sụt áp, kiểm tra nhập); chưa thử trên thiết bị Android thật hoặc bản có backend.
 
 ### Cấu trúc code hiện có
 
@@ -90,13 +90,31 @@ pip-audit sạch, CI (`.github/workflows/ci.yml`: ruff + pytest + lint/build fro
 
 ## 5. Việc còn lại (ưu tiên giảm dần)
 
-### A. Sửa lệch/dọn nợ kỹ thuật (nhỏ, nên làm trước)
-1. `frontend/package.json` version 2.1.0 lệch Android 2.2.0 → thống nhất nguồn phiên bản.
-2. `README.md` dòng 5 trỏ `MAME-STATUS.md` (đã gộp vào file này) → sửa link; `docs/PLAY-STORE.md` còn ghi "hiện là 2 / 2.0.0" trong khi code là 2.2.0 (code 4).
-3. Thêm test tự động cho UX mới (validation ô trống, lưu/nạp thông số, lịch sử Android) và chạy lại `testDebugUnitTest` trong CI/local; CI hiện chỉ có Python + frontend, **chưa build/test Android**.
-4. Quyết định cho code kế thừa Phase 4 (boq/reports/exports/projects/Batch Schedule): giữ có nhãn "chưa kiểm chứng", hoặc gỡ khỏi bản phát hành để khớp phạm vi.
-5. Nâng cấp vite/vitest/capacitor để xử lý sạch `npm audit` (breaking changes). Bản Capacitor trong `frontend/android/` chỉ còn tham khảo: cân nhắc gỡ.
-6. Khôi phục môi trường dev `.venv` trong `D:\MaMEPF` và ghi lệnh vào README.
+### A. Dọn nợ kỹ thuật — đã làm 14/11/2026 (trừ mục 4)
+1. ✅ Thống nhất phiên bản `frontend/package.json` và lockfile về 2.2.0.
+2. ✅ Sửa link README; `docs/PLAY-STORE.md` và `docs/HUONG-DAN-LEN-CH-PLAY.md` ghi đúng 4 / 2.2.0.
+3. ✅ Test UX web: tách logic kiểm tra nhập/chuẩn hóa/nạp thông số ra `frontend/src/lib/calcForm.ts` và thêm test; CI thêm bước `npm test` và job `android-test` (JDK 17, `gradlew testDebugUnitTest`; đã xác nhận lệnh chạy được cục bộ, **chưa chạy trên GitHub Actions**). **Còn thiếu:** test cho `CalcStore`/lịch sử Android (cần Robolectric hoặc instrumented test).
+4. ⏳ Quyết định cho code kế thừa Phase 4 (boq/reports/exports/projects/Batch Schedule): giữ có nhãn "chưa kiểm chứng" hoặc gỡ khỏi bản phát hành — **chủ dự án quyết định**.
+5. ✅ `npm audit` 21 → 6: `npm audit fix`, react-router-dom 7.18, vite 8, vitest 5, @vitejs/plugin-react 6, @typescript-eslint 8, @types/node 24; build web/offline, 228 test, lint và smoke test định tuyến offline (hash router) đều đạt. CI nên dùng Node ≥ 20.19 (yêu cầu của vite 8). CI đã đổi sang `npm ci` và Node 22. ⏳ Bản Capacitor trong `frontend/android/` còn chứa khóa ký, **chưa gỡ**; cần chủ dự án quyết định.
+6. ✅ `.venv` đã dựng lại trong `D:\MaMEPF` (đã `.gitignore`); lệnh có sẵn ở README.
+
+### B0. Kiểm chứng độc lập bằng số liệu tự tra trên web (14/11/2026)
+
+Làm không chờ người thật. Chỉ ghi là "đã kiểm chứng" khi số lấy từ nguồn đọc được; nguồn thứ cấp hoặc tóm tắt được ghi rõ.
+
+**Đã kiểm chứng**
+- Ngắn mạch máy biến áp: công thức `Isc = S / (√3·U·uk)` và ví dụ công bố của Schneider Electric *Electrical Installation Guide* ("Worked example of cable calculation": 630 kVA, 4 %, Ik3 = 21,5 kA). Engine với U = 420 V cho 21,65 kA (lệch 0,7 %); với U = 400 V cho 22,7 kA (cao hơn ~5 %, thiên về an toàn). Test: `frontend/src/engines/verification-sources.test.ts`, `backend/tests/test_verification_sources.py`.
+- QCVN 06:2022/BXD sửa đổi 1:2023 (bản dịch tiếng Anh trên dulieuphapluat.vn, đọc một phần): chữa cháy ngoài nhà 15 L/s (F1–F4) và 20 L/s (F5) với thời gian 1 giờ (5.1.3.3); thời gian khôi phục nước chữa cháy 24/36/72 giờ (5.1.3.4). **Chưa đưa vào engine**, cần đối chiếu bản tiếng Việt gốc.
+
+**Sai lệch đã sửa (14/11/2026, theo nguyên tắc: thiếu số liệu TCVN thì dùng số liệu quốc tế nhưng nhãn phải đúng cơ sở)**
+1. Sprinkler: bảng BS EN 12845 Table 3 sửa thành LH 84 m²; OH1/OH2/OH3/OH4 = 72/144/216/360 m² (mật độ 5,0 mm/phút, 60 phút); thêm OH3, OH4 vào đầu vào (web, Android, backend). EH1/EH2 giữ nguyên là giả thiết của công cụ, chưa đối chiếu nguồn (bảng `reports.py` ghi EH2 = 12,5 mm/phút còn engine dùng 10,0: chưa thống nhất).
+2. Nhãn tiêu chuẩn: mọi chuỗi "Việt Nam — TCVN/QCVN …" của HVAC, nước, PCCC, chiếu sáng, máy phát, UPS (backend, web, Android) nay chỉ ghi cơ sở số liệu thật (ví dụ "bảng mật độ phun tham khảo BS EN 12845:2015 (Bảng 3)", ASHRAE, EN 12831, BS EN 806/12056, EN 12464-1, ISO 8528, IEC 62040), không nêu số điều/bảng/chương chưa kiểm chứng và không ghi kèm câu "chưa đối chiếu TCVN …". Nhãn trong danh mục và màn hình công cụ làm tương tự; huy hiệu "TCVN" chỉ còn ở công cụ Điện Việt Nam. Ghi chú cơ sở thiết kế khu vực Việt Nam và mô tả Play Store viết lại cho khớp.
+3. Ngắn mạch: hệ số k dùng cho kiểm tra nhiệt nay phụ thuộc cách điện (PVC 115, XLPE 143 — TCVN 7447-4-43 Bảng 43A, đồng), không còn bỏ qua `cable_type`; ghi chú điện trở suất 0,0193 Ω·mm²/m sửa thành giá trị trung gian (~50 °C).
+**Còn tồn tại (đã biết, chưa sửa):** hệ số 0,87 cho ngắn mạch một pha, thiếu hệ số điện áp c và tách R/X của IEC 60909; cột nước tĩnh và hiệu suất bơm 0,65 của sprinkler là giả thiết; ngắn mạch chưa có cáp nhôm.
+
+**Không tra được trên web công khai (không đoán số)**
+- TCVN 7336:2021 (Bảng 1–3, Phụ lục A), TCVN 4513:1988 (tiêu chuẩn dùng nước, hệ số α, đương lượng thiết bị), TCVN 4474:1987, TCVN 5687:2024, TCVN 3890:2023: các trang tra cứu trả về tóm tắt hoặc bị chặn (HTTP 403 ở thuvienphapluat.vn); bản chép có số liệu cần PDF chính thức.
+- Vì vậy các giá trị TCVN/QCVN của HVAC, Nước, PCCC (mục B.2) vẫn là **hồ sơ sơ bộ chưa kiểm chứng**; không nâng nhãn.
 
 ### B. Chuyên môn, cần dữ liệu/tài liệu mới (mỗi nhóm một đợt đối chiếu riêng)
 1. Điện: tính ngắn mạch mạng; chọn mã RCD/RCBO thực tế; động cơ; chọn lọc bảo vệ; nhiệt trở đất ≠ 2,5 K·m/W (IEC 60287-2-1, B.52.16); nhóm nhiều mạch E/F/G theo B.52.20/21 (hiện từ chối); các bậc hài khác.
@@ -106,7 +124,7 @@ pip-audit sạch, CI (`.github/workflows/ci.yml`: ruff + pytest + lint/build fro
 5. Rà soát toàn bộ chuỗi tiếng Việt theo `YEU-CAU-VIET-HOA.md` (engine backend, báo cáo/xuất tệp, aria-label).
 
 ### C. Phát hành
-1. Google Play: đăng ký tài khoản, closed test ≥ 12 người trong 14 ngày (tài khoản cá nhân mới), rồi production — do chủ tài khoản thực hiện. Chưa có bằng chứng trong repo là đã gửi duyệt.
+1. Google Play: **đang ở giai đoạn thử nghiệm khép kín (closed test)** (theo chủ dự án, 14/11/2026). Còn lại: đủ ≥ 12 người thử trong 14 ngày liên tục (tài khoản cá nhân mới), thu phản hồi và sửa lỗi trong lúc thử, rồi xin quyền truy cập production — do chủ tài khoản thực hiện. Mỗi bản mới tải lên phải tăng `versionCode`. Ngày bắt đầu closed test và số người thử hiện tại chưa ghi trong repo: cần bổ sung để theo dõi mốc 14 ngày.
 2. Sao lưu `mamepf-upload.jks` và `keystore.properties` ra nơi an toàn.
 3. Triển khai web public chỉ khi có yêu cầu.
 

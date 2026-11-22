@@ -1,6 +1,6 @@
 """Pydantic models for Mechanical/HVAC API endpoints."""
 
-from typing import List
+from typing import List, Optional
 
 from pydantic import BaseModel, Field
 
@@ -9,6 +9,9 @@ from .electrical import RegionEnum
 
 class CoolingLoadRequest(BaseModel):
     region: RegionEnum = RegionEnum.vietnam
+    location: Optional[str] = Field(default=None, description="Mã địa phương QCVN 02:2022 (vd: hanoi, hcm...)")
+    outdoor_db_c: Optional[float] = Field(default=None, description="Nhiệt độ ngoài trời thiết kế (°C)")
+    outdoor_wb_c: Optional[float] = Field(default=None, description="Nhiệt độ bầu ướt ngoài trời (°C)")
     zone_name: str = "Zone 1"
     zone_type: str = "office"
     floor_area_m2: float = Field(gt=0)

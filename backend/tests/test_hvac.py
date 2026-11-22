@@ -277,3 +277,31 @@ class TestCoolingLoadAllRegions:
         assert r_large["total_cooling_kw"] > r_small["total_cooling_kw"], (
             f"Region {region}: larger area must give higher load"
         )
+
+    async def test_vietnam_qcvn_02_2022_climate_data(self, api_client):
+        """Vietnam cooling load with QCVN 02:2022 climate data for Hanoi."""
+        resp = await api_client.post("/api/mechanical/cooling-load", json={
+            "region": "vietnam",
+            "location": "hanoi",
+            "zone_type": "office",
+            "floor_area_m2": 100,
+            "height_m": 3.0,
+            "glass_area_m2": 15,
+            "glass_u_value": 2.0,
+            "glass_shgc": 0.35,
+            "wall_area_m2": 80,
+            "wall_u_value": 0.4,
+            "occupancy": 10,
+            "metabolic_rate_w": 90,
+            "equipment_w_m2": 15,
+            "lighting_w_m2": 10,
+            "cop": 3.0,
+        })
+        assert resp.status_code == 200
+        d = resp.json()
+        assert d["status"] == "success"
+        assert d["outdoor_db_c"] == 36.4
+        assert d["outdoor_wb_c"] == 28.5
+        assert "QCVN 02:2022/BXD" in d["standard_reference"]
+        assert "Hà Nội" in d["standard_reference"]
+        assert d["total_cooling_kw"] > 0

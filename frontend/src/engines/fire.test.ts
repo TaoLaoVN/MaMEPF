@@ -7,8 +7,8 @@ import { firePump, fireTank, sprinkler, standpipe } from "./fire.ts";
  * Numeric checks ported from backend/tests/test_fire.py.
  * Hazard figures are BS EN 12845:2015 Table 3:
  *   LH  2.25 L/min/m²,  84 m², 30 min
- *   OH1 5.0  L/min/m², 216 m², 60 min
- *   OH2 5.0  L/min/m², 360 m², 60 min
+ *   OH3 5.0  L/min/m², 216 m², 60 min
+ *   OH4 5.0  L/min/m², 360 m², 60 min
  *   EH1 7.5  L/min/m², 260 m², 90 min
  *   EH2 10.0 L/min/m², 260 m², 90 min
  */
@@ -29,10 +29,10 @@ describe("sprinkler hazard parameters (BS EN 12845 Table 3)", () => {
     expect(r.supply_duration_min).toBe(30);
   });
 
-  it("OH1 density, area and duration", () => {
+  it("OH3 density, area and duration", () => {
     const r = sprinkler({
       region: "europe",
-      occupancy_hazard: "OH1",
+      occupancy_hazard: "OH3",
       area_protected_m2: 500,
       sprinkler_coverage_m2: 12,
       hose_allowance_l_min: 600,
@@ -42,10 +42,10 @@ describe("sprinkler hazard parameters (BS EN 12845 Table 3)", () => {
     expect(r.supply_duration_min).toBe(60);
   });
 
-  it("OH2 density, area and duration", () => {
+  it("OH4 density, area and duration", () => {
     const r = sprinkler({
       region: "gcc",
-      occupancy_hazard: "OH2",
+      occupancy_hazard: "OH4",
       area_protected_m2: 800,
       sprinkler_coverage_m2: 12,
       hose_allowance_l_min: 600,
@@ -83,10 +83,10 @@ describe("sprinkler hazard parameters (BS EN 12845 Table 3)", () => {
 });
 
 describe("sprinkler flow", () => {
-  it("OH1 design flow 1080 L/min and total 1680 L/min", () => {
+  it("OH3 design flow 1080 L/min and total 1680 L/min", () => {
     const r = sprinkler({
       region: "europe",
-      occupancy_hazard: "OH1",
+      occupancy_hazard: "OH3",
       area_protected_m2: 500,
       ceiling_height_m: 4,
       sprinkler_coverage_m2: 12,
@@ -101,10 +101,10 @@ describe("sprinkler flow", () => {
     expect(r.total_system_flow_l_min).toBe(1680);
   });
 
-  it("OH2 design flow 1800 L/min, 30 heads", () => {
+  it("OH4 design flow 1800 L/min, 30 heads", () => {
     const r = sprinkler({
       region: "gcc",
-      occupancy_hazard: "OH2",
+      occupancy_hazard: "OH4",
       area_protected_m2: 800,
       ceiling_height_m: 5,
       sprinkler_coverage_m2: 12,
@@ -146,10 +146,10 @@ describe("sprinkler flow", () => {
 });
 
 describe("sprinkler K-factor pressure", () => {
-  it("OH2 K80 residual pressure is (60/80)^2", () => {
+  it("OH4 K80 residual pressure is (60/80)^2", () => {
     const r = sprinkler({
       region: "gcc",
-      occupancy_hazard: "OH2",
+      occupancy_hazard: "OH4",
       area_protected_m2: 800,
       ceiling_height_m: 5,
       sprinkler_coverage_m2: 12,
@@ -160,10 +160,10 @@ describe("sprinkler K-factor pressure", () => {
     expect(r.residual_pressure_bar).toBe(0.56);
   });
 
-  it("OH1 K115 residual pressure is held at 0.5 bar", () => {
+  it("OH3 K115 residual pressure is held at 0.5 bar", () => {
     const r = sprinkler({
       region: "australia",
-      occupancy_hazard: "OH1",
+      occupancy_hazard: "OH3",
       area_protected_m2: 400,
       ceiling_height_m: 3.5,
       sprinkler_coverage_m2: 12,
@@ -177,10 +177,10 @@ describe("sprinkler K-factor pressure", () => {
 });
 
 describe("sprinkler tank capacity", () => {
-  it("OH1 tank is about 110.9 m3", () => {
+  it("OH3 tank is about 110.9 m3", () => {
     const r = sprinkler({
       region: "europe",
-      occupancy_hazard: "OH1",
+      occupancy_hazard: "OH3",
       area_protected_m2: 500,
       ceiling_height_m: 4,
       sprinkler_coverage_m2: 12,
@@ -192,10 +192,10 @@ describe("sprinkler tank capacity", () => {
     expect(r.tank_capacity_m3).toBe(110.9);
   });
 
-  it("OH2 tank is about 158.4 m3", () => {
+  it("OH4 tank is about 158.4 m3", () => {
     const r = sprinkler({
       region: "gcc",
-      occupancy_hazard: "OH2",
+      occupancy_hazard: "OH4",
       area_protected_m2: 800,
       ceiling_height_m: 5,
       sprinkler_coverage_m2: 12,
@@ -232,7 +232,7 @@ describe("sprinkler standard citations", () => {
   ] as const)("cites the %s standard", (region, expected) => {
     const r = sprinkler({
       region,
-      occupancy_hazard: "OH1",
+      occupancy_hazard: "OH3",
       area_protected_m2: 300,
       ceiling_height_m: 4,
       sprinkler_coverage_m2: 12,
@@ -245,7 +245,7 @@ describe("sprinkler standard citations", () => {
   it.each(["gcc", "europe", "india", "australia"] as const)("%s returns a valid design", (region) => {
     const r = sprinkler({
       region,
-      occupancy_hazard: "OH2",
+      occupancy_hazard: "OH4",
       area_protected_m2: 600,
       ceiling_height_m: 4.5,
       sprinkler_coverage_m2: 12,
@@ -333,4 +333,16 @@ describe("calculator defaults", () => {
     expect(r.riser_main_diameter_mm).toBe(127);
     expect(r.selected_dn).toBe(150);
   });
+});
+
+describe("sprinkler hazard OH1–OH4 theo BS EN 12845 Table 3 (mật độ 5 mm/phút)", () => {
+  const cases: [string, number][] = [["OH1", 72], ["OH2", 144], ["OH3", 216], ["OH4", 360]];
+  for (const [hz, area] of cases) {
+    it(`${hz}: diện tích ${area} m², lưu lượng ${5 * area} L/phút`, () => {
+      const r = sprinkler({ region: "gcc", occupancy_hazard: hz, area_protected_m2: 1000, sprinkler_coverage_m2: 12 });
+      expect(r.design_flow_l_min).toBe(5 * area);
+      expect(r.num_sprinklers_design_area).toBe(Math.ceil(area / 12));
+      expect(r.supply_duration_min).toBe(60);
+    });
+  }
 });

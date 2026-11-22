@@ -6,6 +6,7 @@ import { OFFLINE } from "./lib/offline.ts";
 
 import CalculatorPage from "./components/CalculatorPage.tsx";
 import Layout from "./components/Layout.tsx";
+import About from "./pages/About.tsx";
 import CableSizing from "./pages/calculators/CableSizing.tsx";
 import CoolingLoad from "./pages/calculators/CoolingLoad.tsx";
 import VietnamElectrical from "./pages/calculators/VietnamElectrical.tsx";
@@ -39,6 +40,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/modules" element={<Modules />} />
+          <Route path="/about" element={<About />} />
           <Route path="/calc/cable-sizing" element={<CableSizing />} />
           <Route path="/calc/vietnam-electrical" element={<VietnamElectrical />} />
           <Route path="/calc/cooling-load" element={<CoolingLoad />} />

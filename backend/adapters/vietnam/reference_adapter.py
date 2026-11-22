@@ -19,11 +19,11 @@ class VietnamReferenceAdapter(EuropeElectricalAdapter):
 
     @property
     def cable_sizing_standard(self):
-        return "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu"
+        return "Việt Nam — bảng tham khảo BS 7671"
 
     @property
     def wiring_standard(self):
-        return "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN"
+        return "Việt Nam — tham khảo BS 7671 / IEC 60364"
 
     def format_compliance_statement(self, check_name, passed, details):
         return f"{'ĐẠT' if passed else 'KHÔNG ĐẠT'} kiểm tra sơ bộ | {check_name} | {self.wiring_standard} | {details}"

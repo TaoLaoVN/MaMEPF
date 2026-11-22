@@ -53,7 +53,7 @@ BATTERY_TECH = {
 
 # Regional standards and installation notes
 REGIONAL_UPS = {
-    "vietnam": {"standard": "Việt Nam — TCVN 11324 (IEC 62040) / IEC 62040-3", "note": "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.", "autonomy_min_min": 10},
+    "vietnam": {"standard": "Việt Nam — IEC 62040 / IEC 62040-3", "note": "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.", "autonomy_min_min": 10},
     "gcc": {
         "standard": "IEC 62040-1 / IEC 62040-3 / BS 6290",
         "note": "GCC: Trung tâm dữ liệu thường yêu cầu dự phòng N+1. DEWA: 50Hz. "

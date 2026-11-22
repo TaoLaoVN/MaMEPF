@@ -5,11 +5,11 @@ Reference values traceable to published standards:
   BS EN 12845:2015 — Fixed firefighting systems, Automatic sprinkler systems
     Table 3: Hazard classification design parameters
       LH:  density 2.25 L/min/m2, area  84 m2, duration 30 min
-      OH1: density 5.00 L/min/m2, area 216 m2, duration 60 min
-      OH2: density 5.00 L/min/m2, area 360 m2, duration 60 min
+      OH3: density 5.00 L/min/m2, area 216 m2, duration 60 min
+      OH4: density 5.00 L/min/m2, area 360 m2, duration 60 min
       EH1: density 7.50 L/min/m2, area 260 m2, duration 90 min
       EH2: density 10.0 L/min/m2, area 260 m2, duration 90 min
-    Sec 12.3: Hose allowance for OH1/OH2 = 600 L/min
+    Sec 12.3: Hose allowance for OH3/OH4 = 600 L/min
     Sec 10.2: Sprinkler K-factor equation: Q = K x sqrt(P)
 
   AS 2118.1:2017 (Australia)
@@ -47,18 +47,18 @@ class TestSprinklerHazardParamsBSEN12845:
         assert p["duration_min"]   == 30,    "LH duration: BS EN 12845 Table 3 = 30 min"
 
     def test_oh1_hazard_bsen12845_table3(self):
-        """OH1 (Ordinary Hazard Gp 1): density=5.0, area=216 m2, duration=60 min."""
-        p = HAZARD_PARAMS["OH1"]
-        assert p["density_mm_min"] == 5.0,   "OH1 density: BS EN 12845 Table 3 = 5.0 L/min/m2"
-        assert p["area_m2"]        == 216,   "OH1 area:    BS EN 12845 Table 3 = 216 m2"
-        assert p["duration_min"]   == 60,    "OH1 duration: BS EN 12845 Table 3 = 60 min"
+        """OH3 (Ordinary Hazard, BS EN 12845 OH3): density=5.0, area=216 m2, duration=60 min."""
+        p = HAZARD_PARAMS["OH3"]
+        assert p["density_mm_min"] == 5.0,   "OH3 density: BS EN 12845 Table 3 = 5.0 L/min/m2"
+        assert p["area_m2"]        == 216,   "OH3 area:    BS EN 12845 Table 3 = 216 m2"
+        assert p["duration_min"]   == 60,    "OH3 duration: BS EN 12845 Table 3 = 60 min"
 
     def test_oh2_hazard_bsen12845_table3(self):
-        """OH2 (Ordinary Hazard Gp 2): density=5.0, area=360 m2, duration=60 min."""
-        p = HAZARD_PARAMS["OH2"]
-        assert p["density_mm_min"] == 5.0,   "OH2 density: BS EN 12845 Table 3 = 5.0 L/min/m2"
-        assert p["area_m2"]        == 360,   "OH2 area:    BS EN 12845 Table 3 = 360 m2"
-        assert p["duration_min"]   == 60,    "OH2 duration: BS EN 12845 Table 3 = 60 min"
+        """OH4 (Ordinary Hazard, BS EN 12845 OH4): density=5.0, area=360 m2, duration=60 min."""
+        p = HAZARD_PARAMS["OH4"]
+        assert p["density_mm_min"] == 5.0,   "OH4 density: BS EN 12845 Table 3 = 5.0 L/min/m2"
+        assert p["area_m2"]        == 360,   "OH4 area:    BS EN 12845 Table 3 = 360 m2"
+        assert p["duration_min"]   == 60,    "OH4 duration: BS EN 12845 Table 3 = 60 min"
 
     def test_eh1_hazard_bsen12845_table3(self):
         """EH1 (Extra High Hazard Gp 1): density=7.5, area=260 m2, duration=90 min."""
@@ -83,47 +83,47 @@ class TestSprinklerFlowCalculationReferenceValues:
 
     def test_oh1_design_flow_1080_l_min(self):
         """
-        OH1: density=5.0 L/min/m2, area=216 m2
+        OH3: density=5.0 L/min/m2, area=216 m2
         Q_design = 5.0 x 216 = 1080 L/min  (BS EN 12845 Sec 11.3.1)
         With hose allowance 600 L/min: Q_total = 1080 + 600 = 1680 L/min
         """
         inp = SprinklerInput(
-            region="europe", occupancy_hazard="OH1",
+            region="europe", occupancy_hazard="OH3",
             area_protected_m2=500, ceiling_height_m=4.0,
             sprinkler_coverage_m2=12.0, sprinkler_k_factor=80,
             hose_allowance_l_min=600,
         )
         r = calculate_sprinkler(inp)
         assert abs(r.design_flow_l_min - 1080.0) < 5, (
-            f"OH1: Q_design expected 1080 L/min (5.0x216), got {r.design_flow_l_min}"
+            f"OH3: Q_design expected 1080 L/min (5.0x216), got {r.design_flow_l_min}"
         )
         assert abs(r.total_system_flow_l_min - 1680.0) < 5, (
-            f"OH1: Q_total expected 1680 L/min (1080+600), got {r.total_system_flow_l_min}"
+            f"OH3: Q_total expected 1680 L/min (1080+600), got {r.total_system_flow_l_min}"
         )
         assert r.hose_allowance_l_min == 600
-        assert r.supply_duration_min == 60  # OH1 = 60 min per BS EN 12845 Table 3
+        assert r.supply_duration_min == 60  # OH3 = 60 min per BS EN 12845 Table 3
 
     def test_oh2_design_flow_1800_l_min(self):
         """
-        OH2: density=5.0 L/min/m2, area=360 m2
+        OH4: density=5.0 L/min/m2, area=360 m2
         Q_design = 5.0 x 360 = 1800 L/min
         Q_total  = 1800 + 600 = 2400 L/min
         n_sprinklers = ceil(360 / 12) = 30 heads
         q_per_sprinkler = 1800 / 30 = 60 L/min
         """
         inp = SprinklerInput(
-            region="gcc", occupancy_hazard="OH2",
+            region="gcc", occupancy_hazard="OH4",
             area_protected_m2=800, ceiling_height_m=5.0,
             sprinkler_coverage_m2=12.0, sprinkler_k_factor=80,
             hose_allowance_l_min=600,
         )
         r = calculate_sprinkler(inp)
         assert abs(r.design_flow_l_min - 1800.0) < 5, (
-            f"OH2: Q_design expected 1800 L/min, got {r.design_flow_l_min}"
+            f"OH4: Q_design expected 1800 L/min, got {r.design_flow_l_min}"
         )
         assert abs(r.total_system_flow_l_min - 2400.0) < 5
         assert r.num_sprinklers_design_area == 30, (
-            f"OH2: n_sprinklers = ceil(360/12) = 30, got {r.num_sprinklers_design_area}"
+            f"OH4: n_sprinklers = ceil(360/12) = 30, got {r.num_sprinklers_design_area}"
         )
 
     def test_lh_design_flow_189_l_min(self):
@@ -170,11 +170,11 @@ class TestSprinklerKFactorAndPressure:
 
     def test_oh2_residual_pressure_k80(self):
         """
-        OH2, K=80: q_per = 60 L/min
+        OH4, K=80: q_per = 60 L/min
         P_residual = (60/80)^2 = 0.5625 bar
         """
         inp = SprinklerInput(
-            region="gcc", occupancy_hazard="OH2",
+            region="gcc", occupancy_hazard="OH4",
             area_protected_m2=800, ceiling_height_m=5.0,
             sprinkler_coverage_m2=12.0, sprinkler_k_factor=80,
             hose_allowance_l_min=600,
@@ -187,11 +187,11 @@ class TestSprinklerKFactorAndPressure:
 
     def test_oh1_k115_residual_pressure(self):
         """
-        OH1, K=115: n=ceil(216/12)=18, q_per=1080/18=60 L/min
+        OH3, K=115: n=ceil(216/12)=18, q_per=1080/18=60 L/min
         P = (60/115)^2 = 0.272 bar  -> rounded up to 0.50 bar minimum
         """
         inp = SprinklerInput(
-            region="australia", occupancy_hazard="OH1",
+            region="australia", occupancy_hazard="OH3",
             area_protected_m2=400, ceiling_height_m=3.5,
             sprinkler_coverage_m2=12.0, sprinkler_k_factor=115,
             hose_allowance_l_min=600,
@@ -209,11 +209,11 @@ class TestSprinklerTankCapacity:
 
     def test_oh1_tank_capacity(self):
         """
-        OH1: Q_total=1680 L/min, duration=60 min
+        OH3: Q_total=1680 L/min, duration=60 min
         Tank = 1680 x 60 / 1000 x 1.1 = 110.9 m3
         """
         inp = SprinklerInput(
-            region="europe", occupancy_hazard="OH1",
+            region="europe", occupancy_hazard="OH3",
             area_protected_m2=500, ceiling_height_m=4.0,
             sprinkler_coverage_m2=12.0, sprinkler_k_factor=80,
             hose_allowance_l_min=600,
@@ -221,16 +221,16 @@ class TestSprinklerTankCapacity:
         r = calculate_sprinkler(inp)
         expected_tank = (1680 * 60 / 1000) * 1.1  # = 110.88 m3
         assert abs(r.tank_capacity_m3 - expected_tank) < 5.0, (
-            f"OH1 tank: expected ~{expected_tank:.1f} m3, got {r.tank_capacity_m3}"
+            f"OH3 tank: expected ~{expected_tank:.1f} m3, got {r.tank_capacity_m3}"
         )
 
     def test_oh2_tank_capacity(self):
         """
-        OH2: Q_total=2400 L/min, duration=60 min
+        OH4: Q_total=2400 L/min, duration=60 min
         Tank = 2400 x 60 / 1000 x 1.1 = 158.4 m3
         """
         inp = SprinklerInput(
-            region="gcc", occupancy_hazard="OH2",
+            region="gcc", occupancy_hazard="OH4",
             area_protected_m2=800, ceiling_height_m=5.0,
             sprinkler_coverage_m2=12.0, sprinkler_k_factor=80,
             hose_allowance_l_min=600,
@@ -238,7 +238,7 @@ class TestSprinklerTankCapacity:
         r = calculate_sprinkler(inp)
         expected_tank = (2400 * 60 / 1000) * 1.1  # = 158.4 m3
         assert abs(r.tank_capacity_m3 - expected_tank) < 5.0, (
-            f"OH2 tank: expected ~{expected_tank:.1f} m3, got {r.tank_capacity_m3}"
+            f"OH4 tank: expected ~{expected_tank:.1f} m3, got {r.tank_capacity_m3}"
         )
 
     def test_eh1_tank_capacity_90_min(self):
@@ -268,7 +268,7 @@ class TestSprinklerStandardCitationsAllRegions:
     ])
     def test_standard_citation_per_region(self, region, expected_standard):
         inp = SprinklerInput(
-            region=region, occupancy_hazard="OH1",
+            region=region, occupancy_hazard="OH3",
             area_protected_m2=300, ceiling_height_m=4.0,
             sprinkler_coverage_m2=12.0, sprinkler_k_factor=80,
             hose_allowance_l_min=600,
@@ -282,7 +282,7 @@ class TestSprinklerStandardCitationsAllRegions:
     def test_all_regions_produce_valid_output(self, region):
         """Every region must return a physically valid sprinkler design."""
         inp = SprinklerInput(
-            region=region, occupancy_hazard="OH2",
+            region=region, occupancy_hazard="OH4",
             area_protected_m2=600, ceiling_height_m=4.5,
             sprinkler_coverage_m2=12.0, sprinkler_k_factor=80,
             hose_allowance_l_min=600,
@@ -294,3 +294,11 @@ class TestSprinklerStandardCitationsAllRegions:
         assert r.tank_capacity_m3 > 0
         assert r.num_sprinklers_design_area > 0
         assert r.residual_pressure_bar >= 0.5  # BS EN 12845 minimum 0.5 bar
+
+
+@pytest.mark.parametrize("hazard,area", [("OH1", 72), ("OH2", 144), ("OH3", 216), ("OH4", 360)])
+def test_ordinary_hazard_areas_bsen12845_table3(hazard, area):
+    p = HAZARD_PARAMS[hazard]
+    assert p["density_mm_min"] == 5.0
+    assert p["area_m2"] == area
+    assert p["duration_min"] == 60

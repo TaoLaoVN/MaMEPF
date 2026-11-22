@@ -66,6 +66,20 @@ describe("cooling load", () => {
     expect(wPerM2).toBeLessThanOrEqual(600);
   });
 
+  it("calculates Vietnam cooling load with QCVN 02:2022 climate data", () => {
+    const d = coolingLoad({
+      ...GCC_OFFICE,
+      region: "vietnam",
+      location: "hanoi",
+    });
+    expect(d.status).toBe("success");
+    expect(d.outdoor_db_c).toBe(36.4);
+    expect(d.outdoor_wb_c).toBe(28.5);
+    expect(d.standard_reference).toContain("QCVN 02:2022/BXD");
+    expect(d.standard_reference).toContain("Hà Nội");
+    expect(d.total_cooling_kw).toBeGreaterThan(15);
+  });
+
   it("keeps occupied internal gains at or above 7 kW when fabric and fresh air are zero", () => {
     const d = coolingLoad({
       region: "gcc",

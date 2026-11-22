@@ -1,0 +1,3 @@
+@echo off
+echo Dang khoi dong may ao Android Pixel 7...
+start "" "%LOCALAPPDATA%\Android\Sdk\emulator\emulator.exe" -avd Pixel_7

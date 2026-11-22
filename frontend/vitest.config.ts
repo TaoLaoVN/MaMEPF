@@ -9,6 +9,6 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["src/engines/**/*.test.ts"],
+    include: ["src/engines/**/*.test.ts", "src/lib/**/*.test.ts"],
   },
 });

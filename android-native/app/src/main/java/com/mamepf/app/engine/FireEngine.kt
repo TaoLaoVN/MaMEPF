@@ -7,28 +7,29 @@ import kotlin.math.max
 import kotlin.math.sqrt
 
 private val SPRINKLER_STANDARDS = mapOf(
-    "gcc" to "BS EN 12845:2015 / NFPA 13 (2022 Ed.) / Civil Defence", "vietnam" to "Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD",
+    "gcc" to "BS EN 12845:2015 / NFPA 13 (2022 Ed.) / Civil Defence", "vietnam" to "Việt Nam — bảng mật độ phun tham khảo BS EN 12845:2015 (Bảng 3)",
     "europe" to "BS EN 12845:2015 / BS 9251", "india" to "IS 15105:2002 / NBC 2016 Part 4 / TAC", "australia" to "AS 2118.1:2017 / AS 2118.6",
 )
 
 private class Hazard(val densityMmMin: Double, val areaM2: Double, val durationMin: Double)
 
 private val HAZARDS = mapOf(
-    "LH" to Hazard(2.25, 84.0, 30.0), "OH1" to Hazard(5.0, 216.0, 60.0), "OH2" to Hazard(5.0, 360.0, 60.0),
+    "LH" to Hazard(2.25, 84.0, 30.0), "OH1" to Hazard(5.0, 72.0, 60.0), "OH2" to Hazard(5.0, 144.0, 60.0),
+    "OH3" to Hazard(5.0, 216.0, 60.0), "OH4" to Hazard(5.0, 360.0, 60.0),
     "EH1" to Hazard(7.5, 260.0, 90.0), "EH2" to Hazard(10.0, 260.0, 90.0),
 )
 private val PUMP_STANDARDS = mapOf(
-    "gcc" to "BS EN 12845 / NFPA 13/20 / UAE Civil Defence SOP", "vietnam" to "Việt Nam — TCVN 7336:2021 & TCVN 3890:2023 (Máy bơm PCCC và lưu lượng cấp nước)",
+    "gcc" to "BS EN 12845 / NFPA 13/20 / UAE Civil Defence SOP", "vietnam" to "Việt Nam — công thức thủy lực chung và giả thiết sơ bộ của công cụ (tham khảo BS EN 12845 / NFPA 20)",
     "europe" to "BS EN 12845:2015+A1:2019 / BS EN 12259 / FM Global", "india" to "NBC 2016 Part 4 / IS 908 / NFPA 13 / TAC",
     "australia" to "AS 2941:2013 / AS/NZS 1221 / NCC Spec C2.3",
 )
 private val TANK_STANDARDS = mapOf(
-    "gcc" to "BS EN 12845 / NFPA 22 / UAE Civil Defence SOP 2021", "vietnam" to "Việt Nam — QCVN 06:2022/BXD & TCVN 7336:2021 (Dung tích trữ nước PCCC 1h–3h)",
+    "gcc" to "BS EN 12845 / NFPA 22 / UAE Civil Defence SOP 2021", "vietnam" to "Việt Nam — dung tích = lưu lượng × thời gian cấp nước theo đầu vào (tham khảo BS EN 12845)",
     "europe" to "BS EN 12845:2015+A1 / FM Global DS 10-2", "india" to "NBC 2016 Part 4 / IS 3844 / TAC Guidelines",
     "australia" to "AS 2118 series / NCC Spec C2.3 / AS 2941",
 )
 private val STANDPIPE_STANDARDS = mapOf(
-    "gcc" to "NFPA 14 / UAE Civil Defence SOP / BS 5306-1", "vietnam" to "Việt Nam — TCVN 3890:2023 & QCVN 06:2022/BXD (Họng nước vách tường, lưu lượng 2.5–5.0 l/s)",
+    "gcc" to "NFPA 14 / UAE Civil Defence SOP / BS 5306-1", "vietnam" to "Việt Nam — giả thiết sơ bộ của công cụ (tham khảo NFPA 14)",
     "europe" to "BS 5306-1:2016 / BS EN 671 / PD 7974-1", "india" to "NBC 2016 Part 4 / IS 3844 / NFPA 14",
     "australia" to "AS 2118.1:2017 / NCC Spec C2.3 / AFAC",
 )

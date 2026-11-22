@@ -23,7 +23,9 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -44,6 +46,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -70,6 +73,7 @@ import com.mamepf.app.engine.StandardsData
 import com.mamepf.app.engine.VietnamEngine
 
 private const val HOME = "home"
+private const val ABOUT = "about"
 private const val CALC = "calc/{id}"
 private fun listRoute(d: Discipline) = "list/${d.name}"
 
@@ -92,15 +96,24 @@ fun MaMEPFApp() {
         bottomBar = { if (showBar) BottomTabs(nav, route) },
     ) { padding ->
         NavHost(nav, startDestination = HOME, modifier = Modifier.padding(padding)) {
-            composable(HOME) { HomeScreen(tools, recent) { openTool(nav, recent, it) } }
+            composable(HOME) {
+                HomeScreen(
+                    tools = tools,
+                    recent = recent,
+                    onOpen = { openTool(nav, recent, it) },
+                    onSelectDiscipline = { switchTab(nav, listRoute(it)) },
+                    onOpenAbout = { nav.navigate(ABOUT) },
+                )
+            }
             // One destination per discipline: tabs sharing a route pattern would be treated as the same screen.
             Discipline.entries.forEach { discipline ->
                 composable(listRoute(discipline)) { ToolListScreen(tools, discipline) { openTool(nav, recent, it) } }
             }
-            composable(Tools.VIETNAM_ROUTE) { VietnamScreen(engine) { nav.popBackStack() } }
+            composable(ABOUT) { AboutScreen { if (!nav.popBackStack()) nav.navigate(HOME) } }
+            composable(Tools.VIETNAM_ROUTE) { VietnamScreen(engine) { if (!nav.popBackStack()) nav.navigate(HOME) } }
             composable(CALC) { back ->
                 val spec = registry.find(back.arguments!!.getString("id")!!)
-                if (spec != null) CalculatorScreen(spec) { nav.popBackStack() }
+                if (spec != null) CalculatorScreen(spec) { if (!nav.popBackStack()) nav.navigate(HOME) }
             }
         }
     }
@@ -115,19 +128,28 @@ private fun openTool(nav: NavHostController, recent: RecentTools, tool: Tool) {
 @Composable
 private fun BottomTabs(nav: NavHostController, route: String?) {
     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-        val itemColors = NavigationBarItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.primaryContainer)
+        val defaultColor = MaterialTheme.colorScheme.primary
         NavigationBarItem(
             selected = route == HOME,
             onClick = { switchTab(nav, HOME) },
-            colors = itemColors,
+            colors = NavigationBarItemDefaults.colors(
+                indicatorColor = defaultColor.copy(alpha = 0.16f),
+                selectedIconColor = defaultColor,
+                selectedTextColor = defaultColor,
+            ),
             icon = { Icon(Icons.Outlined.Home, null) },
             label = { Text("Trang chủ", fontSize = 11.sp, maxLines = 1) },
         )
         Discipline.entries.forEach { d ->
+            val dColor = d.themeColor()
             NavigationBarItem(
                 selected = route == listRoute(d),
                 onClick = { switchTab(nav, listRoute(d)) },
-                colors = itemColors,
+                colors = NavigationBarItemDefaults.colors(
+                    indicatorColor = dColor.copy(alpha = 0.18f),
+                    selectedIconColor = dColor,
+                    selectedTextColor = dColor,
+                ),
                 icon = { Icon(d.icon, null) },
                 label = { Text(d.label, fontSize = 11.sp, maxLines = 1) },
             )
@@ -144,71 +166,148 @@ private fun switchTab(nav: NavHostController, route: String) {
 }
 
 @Composable
-private fun Header() {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .statusBarsPadding()
-            .padding(horizontal = 20.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun Header(onOpenAbout: (() -> Unit)? = null) {
+    Surface(
+        color = MaterialTheme.colorScheme.background,
+        modifier = Modifier.fillMaxWidth(),
     ) {
-        Box(
-            Modifier.size(34.dp).background(MaterialTheme.colorScheme.primary, RoundedCornerShape(10.dp)),
-            contentAlignment = Alignment.Center,
-        ) { Text("M", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Black) }
-        Spacer(Modifier.size(10.dp))
-        Text("MaMEPF", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 20.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier
+                    .size(38.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Brush.linearGradient(listOf(Color(0xFF2563EB), Color(0xFF1D4ED8)))),
+                contentAlignment = Alignment.Center,
+            ) { Text("M", color = Color.White, fontWeight = FontWeight.Black, fontSize = 20.sp) }
+            Spacer(Modifier.size(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text("MaMEPF", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp)
+                Text("Kỹ thuật MEP · Chuẩn TCVN 7447 & Quốc tế", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (onOpenAbout != null) {
+                Box(
+                    Modifier
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .clickable { onOpenAbout() },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        Icons.Outlined.Info,
+                        contentDescription = "Giới thiệu & Gói Pro",
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            }
+        }
     }
 }
 
 @Composable
-private fun HomeScreen(tools: List<Tool>, recent: RecentTools, onOpen: (Tool) -> Unit) {
+private fun HomeScreen(
+    tools: List<Tool>,
+    recent: RecentTools,
+    onOpen: (Tool) -> Unit,
+    onSelectDiscipline: (Discipline) -> Unit,
+    onOpenAbout: () -> Unit = {},
+) {
     val recentTools = recent.get().mapNotNull { id -> tools.firstOrNull { it.id == id } }.filter { it.route != null }
     val featured = Tools.featuredIds.mapNotNull { id -> tools.firstOrNull { it.id == id } }.filter { it.route != null }
     val shown = recentTools.ifEmpty { featured }
     val vietnam = tools.first { it.id == "vietnam-electrical" }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
-        item { Header() }
-        item {
-            Box(
-                Modifier
-                    .padding(horizontal = 16.dp)
-                    .fillMaxWidth()
-                    .background(Brush.linearGradient(listOf(Color(0xFF2563EB), Color(0xFF3730A3))), RoundedCornerShape(24.dp))
-                    .clickable { onOpen(vietnam) }
-                    .padding(20.dp),
-            ) {
+    Column(Modifier.fillMaxSize()) {
+        Header(onOpenAbout = onOpenAbout)
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
+        ) {
+            item {
+                Box(
+                    Modifier
+                        .padding(horizontal = 16.dp)
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(Brush.linearGradient(listOf(Color(0xFF1E3A8A), Color(0xFF2563EB))))
+                        .clickable { onOpen(vietnam) }
+                        .padding(20.dp),
+                ) {
                 Column {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(44.dp).background(Color.White.copy(alpha = 0.15f), RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
                             Icon(Icons.Outlined.Bolt, null, tint = Color.White)
                         }
                         Text(
-                            "TCVN · Ngoại tuyến", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.background(Color.White.copy(alpha = 0.15f), RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 5.dp),
+                            "TCVN 7447 · NGOẠI TUYẾN", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                            modifier = Modifier.background(Color.White.copy(alpha = 0.2f), RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 5.dp),
                         )
                     }
                     Spacer(Modifier.height(16.dp))
                     Text("Chọn dây dẫn & CB", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(4.dp))
-                    Text("Tính chọn cáp điện theo điều kiện lắp đặt và tiêu chuẩn Việt Nam.", color = Color(0xFFDBEAFE), fontSize = 14.sp)
+                    Text("Tính chọn cáp điện, CB bảo vệ, kiểm tra sụt áp, quá tải và ngắn mạch theo TCVN 7447.", color = Color(0xFFDBEAFE), fontSize = 13.sp)
                     Spacer(Modifier.height(16.dp))
                     Row(
-                        Modifier.background(Color.White, RoundedCornerShape(14.dp)).padding(horizontal = 16.dp, vertical = 12.dp),
+                        Modifier.background(Color.White, RoundedCornerShape(14.dp)).padding(horizontal = 16.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("Bắt đầu tính toán", color = Color(0xFF1E40AF), fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        Text("Bắt đầu tính toán", color = Color(0xFF1E40AF), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         Spacer(Modifier.size(8.dp))
-                        Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, tint = Color(0xFF1E40AF), modifier = Modifier.size(18.dp))
+                        Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, tint = Color(0xFF1E40AF), modifier = Modifier.size(16.dp))
                     }
                 }
             }
         }
+
+        // Lưới 4 phân ngành MEP
+        item {
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 16.dp)) {
+                Text("Phân ngành kỹ thuật MEP", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(10.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    DisciplineCard(
+                        discipline = Discipline.ELECTRICAL,
+                        count = tools.count { it.discipline == Discipline.ELECTRICAL },
+                        modifier = Modifier.weight(1f),
+                        onClick = { onSelectDiscipline(Discipline.ELECTRICAL) },
+                    )
+                    DisciplineCard(
+                        discipline = Discipline.PLUMBING,
+                        count = tools.count { it.discipline == Discipline.PLUMBING },
+                        modifier = Modifier.weight(1f),
+                        onClick = { onSelectDiscipline(Discipline.PLUMBING) },
+                    )
+                }
+                Spacer(Modifier.height(10.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    DisciplineCard(
+                        discipline = Discipline.MECHANICAL,
+                        count = tools.count { it.discipline == Discipline.MECHANICAL },
+                        modifier = Modifier.weight(1f),
+                        onClick = { onSelectDiscipline(Discipline.MECHANICAL) },
+                    )
+                    DisciplineCard(
+                        discipline = Discipline.FIRE,
+                        count = tools.count { it.discipline == Discipline.FIRE },
+                        modifier = Modifier.weight(1f),
+                        onClick = { onSelectDiscipline(Discipline.FIRE) },
+                    )
+                }
+            }
+        }
+
         item {
             Text(
                 if (recentTools.isEmpty()) "Công cụ nổi bật" else "Dùng gần đây",
-                fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 20.dp, top = 24.dp, bottom = 8.dp),
+                fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 20.dp, top = 8.dp, bottom = 8.dp),
             )
         }
         item {
@@ -225,6 +324,84 @@ private fun HomeScreen(tools: List<Tool>, recent: RecentTools, onOpen: (Tool) ->
                 }
             }
         }
+
+        // Banner Giới thiệu app, Gói Pro, Pháp lý & Bảo mật
+        item {
+            Spacer(Modifier.height(10.dp))
+            Card(
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .fillMaxWidth()
+                    .clickable { onOpenAbout() },
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+            ) {
+                Row(
+                    Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        Modifier
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(Brush.linearGradient(listOf(Color(0xFFD97706), Color(0xFFF59E0B)))),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(Icons.Outlined.WorkspacePremium, null, tint = Color.White, modifier = Modifier.size(24.dp))
+                    }
+                    Spacer(Modifier.size(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("MaMEPF Pro & Bản quyền", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Pill("Mới", WarningColor)
+                        }
+                        Text(
+                            "Gói dịch vụ, quyền hạn, chính sách bảo mật & hỗ trợ",
+                            fontSize = 11.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 2.dp),
+                        )
+                    }
+                    Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+}
+}
+
+@Composable
+private fun DisciplineCard(
+    discipline: Discipline,
+    count: Int,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val color = discipline.themeColor()
+    Card(
+        modifier = modifier.clickable { onClick() },
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Row(
+            Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier
+                    .size(42.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(color.copy(alpha = 0.16f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(discipline.icon, null, tint = color, modifier = Modifier.size(22.dp))
+            }
+            Spacer(Modifier.size(10.dp))
+            Column {
+                Text(discipline.label, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text("$count công cụ", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
     }
 }
 
@@ -234,35 +411,36 @@ private fun ToolListScreen(tools: List<Tool>, discipline: Discipline, onOpen: (T
     val q = query.trim().lowercase()
     val items = tools.filter { it.discipline == discipline && (q.isEmpty() || "${it.nameVi} ${it.standard}".lowercase().contains(q)) }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
-        item { Header() }
-        item {
-            Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(discipline.icon, null, tint = MaterialTheme.colorScheme.primary)
-                Spacer(Modifier.size(8.dp))
-                Text(discipline.label, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                Text("  · ${items.size} công cụ", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+    Column(Modifier.fillMaxSize()) {
+        Header()
+        Row(Modifier.padding(horizontal = 20.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(discipline.icon, null, tint = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.size(8.dp))
+            Text(discipline.label, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text("  · ${items.size} công cụ", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        item {
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                placeholder = { Text("Tìm công cụ…") },
-                leadingIcon = { Icon(Icons.Outlined.Search, null) },
-                singleLine = true,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
-            )
-        }
-        if (items.isEmpty()) {
-            item { Text("Không tìm thấy công cụ phù hợp.", modifier = Modifier.padding(24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        } else {
-            item {
-                ToolCard(Modifier.padding(horizontal = 16.dp)) {
-                    items.forEachIndexed { i, tool ->
-                        if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                        ToolRow(tool, showDiscipline = false, onOpen)
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            placeholder = { Text("Tìm công cụ…") },
+            leadingIcon = { Icon(Icons.Outlined.Search, null) },
+            singleLine = true,
+            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        )
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            contentPadding = PaddingValues(bottom = 16.dp),
+        ) {
+            if (items.isEmpty()) {
+                item { Text("Không tìm thấy công cụ phù hợp.", modifier = Modifier.padding(24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            } else {
+                item {
+                    ToolCard(Modifier.padding(horizontal = 16.dp)) {
+                        items.forEachIndexed { i, tool ->
+                            if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            ToolRow(tool, showDiscipline = false, onOpen)
+                        }
                     }
                 }
             }
@@ -282,14 +460,15 @@ private fun ToolCard(modifier: Modifier = Modifier, content: @Composable () -> U
 @Composable
 private fun ToolRow(tool: Tool, showDiscipline: Boolean, onOpen: (Tool) -> Unit) {
     val ready = tool.route != null
+    val discColor = tool.discipline.themeColor()
     Row(
         Modifier.fillMaxWidth().clickable(enabled = ready) { onOpen(tool) }.padding(horizontal = 12.dp, vertical = 10.dp).height(44.dp + 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            Modifier.size(40.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(12.dp)),
+            Modifier.size(40.dp).background(discColor.copy(alpha = 0.16f), RoundedCornerShape(12.dp)),
             contentAlignment = Alignment.Center,
-        ) { Icon(tool.discipline.icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp)) }
+        ) { Icon(tool.discipline.icon, null, tint = discColor, modifier = Modifier.size(20.dp)) }
         Spacer(Modifier.size(12.dp))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -298,7 +477,7 @@ private fun ToolRow(tool: Tool, showDiscipline: Boolean, onOpen: (Tool) -> Unit)
                     color = if (ready) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                if (tool.tcvn) Pill("TCVN", MaterialTheme.colorScheme.primary)
+                if (tool.tcvn) Pill("TCVN", SuccessColor)
                 if (!ready) Pill("Sắp có", MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(

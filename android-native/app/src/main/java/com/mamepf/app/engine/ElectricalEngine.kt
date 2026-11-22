@@ -29,7 +29,7 @@ private val LPD = mapOf("gcc" to GCC_LPD, "vietnam" to VN_LPD, "europe" to EU_LP
 private val UF_K = d(0.6, 0.8, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0)
 private val UF_V = d(0.33, 0.4, 0.46, 0.52, 0.57, 0.64, 0.69, 0.73, 0.79, 0.82)
 private val LIGHTING_STANDARDS = mapOf(
-    "vietnam" to "Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)",
+    "vietnam" to "Việt Nam — độ rọi tham khảo EN 12464-1",
     "gcc" to "EN 12464-1:2021 / DEWA Circular / CIBSE LG Series",
     "europe" to "EN 12464-1:2021 (CEN) / CIBSE Lighting Guide",
     "india" to "NBC 2016 Part 8 / SP:72 (S&T):2010 / IS 3646",
@@ -60,7 +60,7 @@ private class GenRule(val standard: String, val note: String, val oversizing: Do
 
 private val GEN_NOTES = mapOf(
     "gcc" to GenRule("ISO 8528 / BS 7671 / IEC 60034", "GCC: Giảm định mức cho nhiệt độ môi trường hiện trường 50°C. Nhiên liệu: diesel, LFO. Định mức tối thiểu 110% cho chế độ sự cố.", 1.25),
-    "vietnam" to GenRule("Việt Nam — TCVN 9729 (ISO 8528) / IEC 60034", "Hệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng.", 1.2),
+    "vietnam" to GenRule("Việt Nam — ISO 8528 / IEC 60034", "Hệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng.", 1.2),
     "europe" to GenRule("ISO 8528 / BS 7671 / EN 12601", "UK/EU: Định mức IEC 60034. Phần M của Quy chuẩn xây dựng để tuân thủ phòng cháy.", 1.2),
     "india" to GenRule("IS 4722 / IS 3043 / CPWD Spec 2019", "Ấn Độ: IS 4722 cho máy phát. CPWD khuyến nghị công suất dự phòng 1.25× tải cho bộ máy phát dự phòng.", 1.25),
     "australia" to GenRule("ISO 8528 / AS 3010 / AS/NZS 4509", "Úc: Dây dẫn máy phát theo AS 3010. Yêu cầu năng lượng Mục J của NCC.", 1.2),
@@ -85,7 +85,7 @@ private class UpsRule(val standard: String, val note: String, val autonomy: Doub
 
 private val UPS_NOTES = mapOf(
     "gcc" to UpsRule("IEC 62040-1 / IEC 62040-3 / BS 6290", "GCC: Trung tâm dữ liệu thường yêu cầu dự phòng N+1. DEWA: 50Hz. Thông gió phòng ắc quy theo BS 6290.", 10.0),
-    "vietnam" to UpsRule("Việt Nam — TCVN 11324 (IEC 62040) / IEC 62040-3", "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.", 10.0),
+    "vietnam" to UpsRule("Việt Nam — IEC 62040 / IEC 62040-3", "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.", 10.0),
     "europe" to UpsRule("IEC 62040-1 / IEC 62040-3 / EN 50171", "EU: EN 50171 cho hệ ắc quy trung tâm. BS 6290 cho phòng ắc quy chì - axit. Bắt buộc gắn nhãn CE.", 10.0),
     "india" to UpsRule("IS 1885 / IEC 62040-1 / IS 16282", "Ấn Độ: IS 16282 cho hệ thống UPS. NBC 2016 khuyến nghị thời gian cấp điện tối thiểu 30 phút cho tải y tế quan trọng.", 30.0),
     "australia" to UpsRule("AS/NZS 62040.1 / AS 3011", "Úc: AS 3011 cho ắc quy thứ cấp. Tối thiểu 10 phút cho văn phòng, khuyến nghị 60 phút cho trung tâm dữ liệu.", 10.0),
@@ -229,7 +229,7 @@ class ElectricalEngine(data: StandardsData) {
         val transformerKva = b.float("transformer_kva", Rng(gt = 0.0))
         val impedance = b.float("transformer_impedance_pct", Rng(ge = 1.0, le = 20.0), 5.5)
         val lv = b.float("lv_voltage", Rng(gt = 0.0), 400.0)
-        b.string("cable_type", "XLPE_CU")
+        val scCableType = b.string("cable_type", "XLPE_CU")
         val cableSize = b.float("cable_size_mm2", Rng(gt = 0.0))
         val lengthM = b.float("cable_length_m", Rng(gt = 0.0))
         val upstream = b.optFloat("upstream_fault_level_ka")
@@ -253,7 +253,8 @@ class ElectricalEngine(data: StandardsData) {
         val zFault = sqrt(zTotal * zTotal + rLoop * rLoop)
         val ief = (lv / sqrt(3.0)) / zFault
         val earth = adapters.forRegion(region).earth(cableSize)
-        val k = 143.0
+        // k theo TCVN 7447-4-43 Bảng 43A (đồng): PVC 115, XLPE 143.
+        val k = if (scCableType.uppercase().startsWith("PVC")) 115.0 else 143.0
         val tMax = if (isc3End > 0) Math.pow((k * earth) / isc3End, 2.0) else 999.0
         val sMin = sqrt(isc3End * isc3End * 0.4) / k
         result(

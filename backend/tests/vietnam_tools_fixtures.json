@@ -724,18 +724,18 @@
     "offline": {
       "status": "success",
       "hazard_class": "OH1",
-      "design_standard": "Việt Nam — tham khảo BS EN 12845:2015 / BS 9251",
-      "num_sprinklers_design_area": 24,
-      "design_flow_l_min": 1080,
+      "design_standard": "Việt Nam — bảng mật độ phun tham khảo BS EN 12845:2015 (Bảng 3)",
+      "num_sprinklers_design_area": 8,
+      "design_flow_l_min": 360,
       "hose_allowance_l_min": 500,
-      "total_system_flow_l_min": 1580,
+      "total_system_flow_l_min": 860,
       "residual_pressure_bar": 0.5,
-      "pump_flow_l_min": 1580,
+      "pump_flow_l_min": 860,
       "pump_head_m": 43.2,
-      "pump_power_kw": 17.17,
-      "tank_capacity_m3": 104.3,
+      "pump_power_kw": 9.35,
+      "tank_capacity_m3": 56.8,
       "supply_duration_min": 60,
-      "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp OH1\n  Tiêu chuẩn: Việt Nam — tham khảo BS EN 12845:2015 / BS 9251\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 216 m²  |  24 đầu phun\n  Cường độ thiết kế: 5.0 mm/phút\n  Lưu lượng thiết kế: 1080.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 1580.0 L/phút\n  Áp suất dư (đầu xa): 0.32 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 1580 L/phút @ 43.2 m TDH\n  Công suất bơm: 17.17 kW (η = 65%)\n  Bể chứa: 104.3 m³ (60 phút cấp nước)\n═══════════════════════════════════════════════════════════"
+      "summary": "═══════════════════════════════════════════════════════════\n  HỆ THỐNG SPRINKLER — Nguy hiểm cấp OH1\n  Tiêu chuẩn: Việt Nam — bảng mật độ phun tham khảo BS EN 12845:2015 (Bảng 3)\n───────────────────────────────────────────────────────────\n  Vùng thiết kế: 72 m²  |  8 đầu phun\n  Cường độ thiết kế: 5.0 mm/phút\n  Lưu lượng thiết kế: 360.0 L/phút\n  Phân bổ vòi: 500.0 L/phút\n  TỔNG LƯU LƯỢNG HỆ THỐNG: 860.0 L/phút\n  Áp suất dư (đầu xa): 0.32 bar\n───────────────────────────────────────────────────────────\n  Bơm PCCC: 860 L/phút @ 43.2 m TDH\n  Công suất bơm: 9.35 kW (η = 65%)\n  Bể chứa: 56.8 m³ (60 phút cấp nước)\n═══════════════════════════════════════════════════════════"
     }
   },
   {

@@ -18,7 +18,7 @@ class ShortCircuitInput:
     cable_type: str = "XLPE_CU"
     cable_size_mm2: float = 150.0
     cable_length_m: float = 100.0
-    cable_resistivity: float = 0.0193  # Ω·mm²/m for copper at 90°C
+    cable_resistivity: float = 0.0193  # Ω·mm²/m: giá trị trung gian (~50 °C), không phải 90 °C
     upstream_fault_level_ka: Optional[float] = None
 
 
@@ -106,8 +106,8 @@ def calculate_short_circuit(inp: ShortCircuitInput) -> ShortCircuitResult:
     res.ief_min_ka = round(ief_min / 1000, 3)
 
     # Adiabatic check on CPC (max duration before exceeding thermal limit)
-    # t_max = (k × S)² / I²   where k=143 for XLPE-Cu
-    k = 143
+    # t_max = (k × S)² / I²;  k theo TCVN 7447-4-43 Bảng 43A (đồng): PVC 115, XLPE 143
+    k = 115 if inp.cable_type.upper().startswith("PVC") else 143
     # For the selected cable as CPC proxy:
     from backend.engines.adapters_factory import get_electrical_adapter
     adapter = get_electrical_adapter(inp.region)

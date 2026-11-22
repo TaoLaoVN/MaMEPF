@@ -1,95 +1,17 @@
 import VietnamBasisNote from "./VietnamBasisNote.tsx";
-import { AlertTriangle, Check, CheckCircle2, Copy, Plus, RotateCcw, Trash2, XCircle } from "lucide-react";
+import { AlertTriangle, Check, CheckCircle2, Copy, Download, Plus, Printer, RotateCcw, Trash2, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 
 import { DISCIPLINE_LABELS } from "../data/modules.ts";
 import { api, ApiError } from "../lib/api.ts";
-import type { CalculatorConfig, Field, ResultView } from "../data/calculators.tsx";
+import type { Field, ResultView } from "../data/calculators.tsx";
 import { getCalculator } from "../data/calculators.tsx";
 import { Badge, Button, Field as FieldWrap, Input, Select, Spinner, Stat } from "./ui.tsx";
 
-type Values = Record<string, unknown>;
-type Errors = Record<string, string>;
+import { coerce, initialValues, loadValues, normalize, storageKey, validate } from "../lib/calcForm.ts";
+import type { Errors, Values } from "../lib/calcForm.ts";
 
-// Ô số giữ nguyên chuỗi người dùng gõ (kể cả rỗng) để kiểm tra được; chỉ đổi sang số khi gửi đi.
-function coerce(field: Field, raw: string): string | number {
-  if (field.type === "select") {
-    const match = field.options?.find((o) => String(o.value) === raw);
-    return match ? match.value : raw;
-  }
-  return raw;
-}
-
-function initialValues(cfg: CalculatorConfig): Values {
-  const v: Values = {};
-  for (const f of cfg.fields) v[f.name] = f.default;
-  if (cfg.rows) v[cfg.rows.name] = cfg.rows.default.map((r) => ({ ...r }));
-  return v;
-}
-
-function parseNumber(raw: unknown): number {
-  if (typeof raw === "number") return raw;
-  const t = String(raw ?? "").trim().replace(",", ".");
-  return t === "" ? NaN : Number(t);
-}
-
-/** Kiểm tra các ô số; khóa lỗi là `name` hoặc `rows.<chỉ số>.<name>`. */
-function validate(cfg: CalculatorConfig, values: Values): Errors {
-  const errs: Errors = {};
-  const check = (f: Field, raw: unknown, key: string) => {
-    if (f.type !== "number") return;
-    if (!Number.isFinite(parseNumber(raw))) {
-      errs[key] = String(raw ?? "").trim() === "" ? "Vui lòng nhập giá trị" : "Giá trị phải là một số hợp lệ";
-    }
-  };
-  for (const f of cfg.fields) check(f, values[f.name], f.name);
-  if (cfg.rows) {
-    const rows = (values[cfg.rows.name] as Record<string, unknown>[]) ?? [];
-    rows.forEach((r, i) => cfg.rows!.itemFields.forEach((f) => check(f, r[f.name], `rows.${i}.${f.name}`)));
-  }
-  return errs;
-}
-
-/** Đổi chuỗi số sang số thực trước khi gửi đến bộ máy tính toán. */
-function normalize(cfg: CalculatorConfig, values: Values): Values {
-  const out: Values = { ...values };
-  for (const f of cfg.fields) if (f.type === "number") out[f.name] = parseNumber(values[f.name]);
-  if (cfg.rows) {
-    out[cfg.rows.name] = ((values[cfg.rows.name] as Record<string, unknown>[]) ?? []).map((r) => {
-      const row = { ...r };
-      for (const f of cfg.rows!.itemFields) if (f.type === "number") row[f.name] = parseNumber(r[f.name]);
-      return row;
-    });
-  }
-  return out;
-}
-
-const storageKey = (slug: string) => `mamepf:calc:${slug}:v1`;
-
-/** Khôi phục giá trị đã nhập lần trước; bỏ qua dữ liệu không còn khớp cấu hình. */
-function loadValues(cfg: CalculatorConfig): Values {
-  const base = initialValues(cfg);
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey(cfg.slug)) ?? "null") as Values | null;
-    if (!saved || typeof saved !== "object") return base;
-    const ok = (f: Field, v: unknown) =>
-      (typeof v === "string" || typeof v === "number") &&
-      (f.type !== "select" || !!f.options?.some((o) => String(o.value) === String(v)));
-    for (const f of cfg.fields) if (ok(f, saved[f.name])) base[f.name] = saved[f.name] as string | number;
-    const savedRows = cfg.rows ? saved[cfg.rows.name] : undefined;
-    if (cfg.rows && Array.isArray(savedRows) && savedRows.length > 0) {
-      base[cfg.rows.name] = (savedRows as Record<string, unknown>[]).map((r) => {
-        const row: Record<string, unknown> = { ...cfg.rows!.default[0] };
-        for (const f of cfg.rows!.itemFields) if (r && ok(f, r[f.name])) row[f.name] = r[f.name];
-        return row;
-      });
-    }
-  } catch {
-    /* localStorage không dùng được: dùng giá trị mặc định */
-  }
-  return base;
-}
 
 function FieldInput({
   field,
@@ -254,6 +176,37 @@ function CalculatorForm() {
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);
+  }
+
+  function exportCsv() {
+    if (!result) return;
+    const rows: string[][] = [
+      ["BẢNG KẾT QUẢ TÍNH TOÁN KỸ THUẬT MEP - MaMEPF"],
+      ["Công cụ:", cfg!.name],
+      ["Tiêu chuẩn áp dụng:", cfg!.standard],
+      ["Ngày tính:", new Date().toLocaleDateString("vi-VN")],
+      [],
+      ["THÔNG SỐ ĐẦU VÀO"],
+    ];
+    cfg!.fields.forEach((f) => {
+      rows.push([f.label, String(values[f.name] ?? "")]);
+    });
+    rows.push([]);
+    rows.push(["KẾT QUẢ TÍNH TOÁN"]);
+    if (result.stats) {
+      result.stats.forEach((s) => {
+        rows.push([s.label, typeof s.value === "object" ? "" : String(s.value), s.unit ?? ""]);
+      });
+    }
+    const csvContent = "\uFEFF" + rows.map((e) => e.map((val) => `"${val}"`).join(",")).join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", `${cfg!.slug}_result.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   }
 
   async function calculate() {
@@ -423,9 +376,17 @@ function CalculatorForm() {
                   ) : (
                     <span />
                   )}
-                  <Button type="button" variant="outline" size="sm" onClick={() => void copyResult()}>
-                    {copied ? <><Check size={15} /> Đã sao chép</> : <><Copy size={15} /> Sao chép kết quả</>}
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button type="button" variant="outline" size="sm" onClick={exportCsv}>
+                      <Download size={14} /> Xuất CSV
+                    </Button>
+                    <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
+                      <Printer size={14} /> In / PDF
+                    </Button>
+                    <Button type="button" variant="outline" size="sm" onClick={() => void copyResult()}>
+                      {copied ? <><Check size={14} /> Đã sao chép</> : <><Copy size={14} /> Sao chép</>}
+                    </Button>
+                  </div>
                 </div>
                 <div ref={resultBodyRef} className={`transition-opacity ${stale ? "opacity-50" : ""}`}>
                   <ResultBlock view={result} />

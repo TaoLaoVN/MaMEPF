@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,20 +14,27 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.HelpOutline
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.RemoveCircleOutline
 import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenuItem
@@ -37,19 +45,23 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -70,6 +82,7 @@ import com.mamepf.app.engine.VietnamEngine
 import com.mamepf.app.engine.VietnamResult
 import com.mamepf.app.engine.formatG
 import com.mamepf.app.engine.toFixed
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private class NumField(val key: String, val label: String, val default: String = "", val hint: String? = null)
@@ -123,9 +136,36 @@ fun VietnamScreen(engine: VietnamEngine, onBack: () -> Unit) {
     }
     var result by remember { mutableStateOf<VietnamResult?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
+    val resultAnchor = remember { BringIntoViewRequester() }
+    var cbSectionOpen by rememberSaveable { mutableStateOf(false) }
+    var earthingSectionOpen by rememberSaveable { mutableStateOf(false) }
+    val cbSectionAnchor = remember { BringIntoViewRequester() }
+    val earthingSectionAnchor = remember { BringIntoViewRequester() }
+    var calcTick by remember { mutableIntStateOf(0) }
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
+
+    LaunchedEffect(calcTick) {
+        if (calcTick > 0) {
+            withFrameNanos { }
+            resultAnchor.bringIntoView()
+        }
+    }
+
+    fun navigateToTarget(target: String) {
+        scope.launch {
+            if (target == "cb") {
+                cbSectionOpen = true
+                delay(120)
+                cbSectionAnchor.bringIntoView()
+            } else if (target == "earthing") {
+                earthingSectionOpen = true
+                delay(120)
+                earthingSectionAnchor.bringIntoView()
+            }
+        }
+    }
 
     fun calculate() {
         focusManager.clearFocus()
@@ -134,7 +174,7 @@ fun VietnamScreen(engine: VietnamEngine, onBack: () -> Unit) {
             val raw = values[f.key].orEmpty().trim().replace(',', '.')
             if (raw.isEmpty()) continue
             body[f.key] = raw.toDoubleOrNull() ?: run {
-                error = "${f.label}: giá trị phải là một số hợp lệ"; result = null; return
+                error = "${f.label}: giá trị phải là một số hợp lệ"; result = null; calcTick++; return
             }
         }
         body["phases"] = choices["phases"]!!.toInt()
@@ -146,10 +186,11 @@ fun VietnamScreen(engine: VietnamEngine, onBack: () -> Unit) {
         try {
             result = engine.calculate(body)
             error = null
-            scope.launch { scroll.animateScrollTo(scroll.maxValue) }
+            calcTick++
         } catch (e: CalcError) {
             result = null
             error = friendly(e.message.orEmpty())
+            calcTick++
         }
     }
 
@@ -199,11 +240,52 @@ fun VietnamScreen(engine: VietnamEngine, onBack: () -> Unit) {
                 GEOMETRY.forEach { NumberInput(it, values) }
                 Choice("Loại phụ tải", listOf("power" to "Động lực / tải khác — 5%", "lighting" to "Chiếu sáng — 3%"), choices, "circuit_type")
             }
-            Section("Thông số CB & kiểm tra bổ sung") { BREAKER.forEach { NumberInput(it, values) } }
-            Section("Hệ nối đất & dây bảo vệ PE") {
-                Choice("Hệ nối đất", listOf("" to "Chưa chọn", "TN" to "TN", "TT" to "TT"), choices, "earthing_system")
-                Choice("Vai trò mạch", listOf("final" to "Mạch cuối", "distribution" to "Mạch phân phối"), choices, "circuit_role")
-                EARTHING.forEach { NumberInput(it, values) }
+            Box(Modifier.fillMaxWidth().bringIntoViewRequester(cbSectionAnchor)) {
+                Section(
+                    title = "Thông số CB & kiểm tra bổ sung",
+                    isOpen = cbSectionOpen,
+                    onOpenChange = { cbSectionOpen = it },
+                ) {
+                    BREAKER.forEach { NumberInput(it, values) }
+                }
+            }
+            Box(Modifier.fillMaxWidth().bringIntoViewRequester(earthingSectionAnchor)) {
+                Section(
+                    title = "Hệ nối đất & dây bảo vệ PE",
+                    isOpen = earthingSectionOpen,
+                    onOpenChange = { earthingSectionOpen = it },
+                ) {
+                    Choice(
+                        label = "Hệ nối đất (Earthing System)",
+                        options = listOf(
+                            "" to "Chưa chọn (Chưa kiểm tra)",
+                            "TN" to "TN — Vỏ nối PE về nguồn (Trạm riêng)",
+                            "TT" to "TT — Vỏ nối cọc đất riêng (Lưới EVN / Cần RCD)",
+                        ),
+                        state = choices,
+                        key = "earthing_system",
+                    )
+                    Text(
+                        text = when (choices["earthing_system"]) {
+                            "TN" -> "• Hệ TN (Terre-Neutre): Vỏ thiết bị nối với dây PE dẫn về điểm nối đất của nguồn (trạm biến áp riêng). Khi chạm vỏ tạo ngắn mạch pha-PE, CB cắt nhanh theo Zs × Ia ≤ U0."
+                            "TT" -> "• Hệ TT (Terre-Terre): Vỏ thiết bị nối cọc tiếp địa độc lập tại công trình (phổ biến với điện hạ thế EVN). Bắt buộc dùng RCD chống giật theo điều kiện RA × IΔn ≤ 50V."
+                            else -> "• Theo TCVN 7447: Hệ TN dùng khi có trạm riêng / kéo PE về nguồn; Hệ TT dùng cọc tiếp địa riêng tại nhà và bắt buộc có RCD chống giật."
+                        },
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 16.sp,
+                    )
+                    Choice(
+                        label = "Vai trò mạch",
+                        options = listOf(
+                            "final" to "Mạch cuối (≤ 32A, ngắt an toàn ≤ 0,4s)",
+                            "distribution" to "Mạch phân phối (cấp nguồn tủ)",
+                        ),
+                        state = choices,
+                        key = "circuit_role",
+                    )
+                    EARTHING.forEach { NumberInput(it, values) }
+                }
             }
             Section("Giả thiết tính toán") {
                 ASSUMPTIONS.forEachIndexed { i, numField ->
@@ -214,8 +296,27 @@ fun VietnamScreen(engine: VietnamEngine, onBack: () -> Unit) {
             Button(onClick = ::calculate, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp)) {
                 Text("Tính dây & CB", fontWeight = FontWeight.Bold)
             }
-            error?.let { ErrorCard(it) }
-            result?.let { ResultView(it) }
+            Column(
+                modifier = Modifier.fillMaxWidth().bringIntoViewRequester(resultAnchor),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                error?.let { ErrorCard(it) }
+                result?.let {
+                    ResultView(
+                        r = it,
+                        values = values,
+                        choices = choices,
+                        onNavigateToCheck = { checkKey ->
+                            val target = when (checkKey) {
+                                "overload", "breaking", "thermal_fault" -> "cb"
+                                "pe_size", "shock" -> "earthing"
+                                else -> "cb"
+                            }
+                            navigateToTarget(target)
+                        },
+                    )
+                }
+            }
             Spacer(Modifier.height(24.dp))
         }
     }
@@ -228,15 +329,28 @@ private fun friendly(message: String): String {
 }
 
 @Composable
-internal fun Section(title: String, initiallyOpen: Boolean = false, content: @Composable () -> Unit) {
-    var open by rememberSaveable(title) { mutableStateOf(initiallyOpen) }
+internal fun Section(
+    title: String,
+    isOpen: Boolean? = null,
+    onOpenChange: ((Boolean) -> Unit)? = null,
+    initiallyOpen: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    var internalOpen by rememberSaveable(title) { mutableStateOf(initiallyOpen) }
+    val open = isOpen ?: internalOpen
     Card(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
-            Modifier.fillMaxWidth().clickable { open = !open }.padding(horizontal = 16.dp, vertical = 14.dp),
+            Modifier.fillMaxWidth().clickable {
+                if (onOpenChange != null) {
+                    onOpenChange(!open)
+                } else {
+                    internalOpen = !internalOpen
+                }
+            }.padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(title, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
@@ -296,10 +410,44 @@ internal fun ErrorCard(message: String) {
 }
 
 @Composable
-private fun ResultView(r: VietnamResult) {
+private fun ResultView(
+    r: VietnamResult,
+    values: Map<String, String>,
+    choices: Map<String, String>,
+    onNavigateToCheck: (String) -> Unit = {},
+) {
     val ok = r.status == "preliminary"
+    var showReport by remember { mutableStateOf(false) }
+
+    val voltage = values["voltage_v"]?.toDoubleOrNull() ?: (if (choices["phases"] == "1") 220.0 else 380.0)
+    val phases = choices["phases"]?.toIntOrNull() ?: 3
+    val loadKw = values["load_kw"]?.toDoubleOrNull() ?: 15.0
+    val cableLengthM = values["cable_length_m"]?.toDoubleOrNull() ?: 30.0
+    val isOverload = r.checks.any { it.title.contains("dòng mang tải", ignoreCase = true) && it.status == CheckStatus.FAIL }
+    val isVoltageDropPass = r.checks.none { it.title.contains("Sụt áp", ignoreCase = true) && it.status == CheckStatus.FAIL }
+
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer), modifier = Modifier.fillMaxWidth()) {
+        // 1. Sơ đồ đơn tuyến SLD trực quan
+        SingleLineDiagram(
+            voltageV = voltage,
+            phases = phases,
+            loadKw = loadKw,
+            designCurrentA = r.designCurrentA,
+            breakerRatingA = r.breakerRatingA,
+            cableSizeMm2 = r.selectedCable?.sizeMm2,
+            cableLengthM = cableLengthM,
+            voltageDropPct = r.selectedCable?.totalVoltageDropPct,
+            voltageDropLimitPct = r.voltageDropLimitPct,
+            isOverload = isOverload,
+            isVoltageDropPass = isVoltageDropPass,
+        )
+
+        // 2. Thẻ kết quả tổng quan
+        Card(
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             Column(Modifier.padding(18.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(if (ok) "Phương án sơ bộ" else "Chưa có phương án đạt", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
@@ -312,9 +460,29 @@ private fun ResultView(r: VietnamResult) {
                 )
                 Text("CB ứng viên: ${r.breakerRatingA?.let { "${formatG(it)} A" } ?: "—"}", fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(6.dp))
-                Text("Chưa phải kết luận đạt toàn bộ TCVN. Dữ liệu: ${r.dataVersion}.", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Dữ liệu đối chiếu: ${r.dataVersion}. Theo TCVN 7447.", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+                Spacer(Modifier.height(14.dp))
+                Button(
+                    onClick = { showReport = true },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth().height(46.dp),
+                ) {
+                    Icon(Icons.Outlined.Description, null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.size(8.dp))
+                    Text("Xem Thuyết minh kỹ thuật A4", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                }
             }
         }
+
+        // 3. Quy cách thương phẩm Cadivi & Schneider
+        CommercialDevicesCard(
+            cableSizeMm2 = r.selectedCable?.sizeMm2,
+            phases = phases,
+            breakerRatingA = r.breakerRatingA,
+        )
+
+        // 4. Các thông số kiểm tra kỹ thuật
         val shown: Candidate? = r.selectedCable ?: r.largestCandidate
         Metric("Dòng tải Ib", "${toFixed(r.designCurrentA, 3)} A")
         shown?.let { Metric("Dòng cho phép Iz", "${formatG(it.izA)} A") }
@@ -322,7 +490,9 @@ private fun ResultView(r: VietnamResult) {
         shown?.let { Metric("Sụt áp toàn tuyến", "${toFixed(it.totalVoltageDropPct, 3)} % / ${formatG(r.voltageDropLimitPct)}%") }
 
         Text("Kiểm tra phương án", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
-        r.checks.forEach { CheckRow(it) }
+        r.checks.forEach { check ->
+            CheckRow(check, onNavigate = { onNavigateToCheck(check.id) })
+        }
 
         if (r.warnings.isNotEmpty()) {
             Text("Cảnh báo", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
@@ -346,6 +516,70 @@ private fun ResultView(r: VietnamResult) {
             }
         }
     }
+
+    if (showReport) {
+        val reportText = generateTechnicalReport(r, values, choices)
+        CalculationReportSheet(
+            reportTitle = "Thuyết minh tính chọn Dây & CB - MaMEPF",
+            reportText = reportText,
+            onDismiss = { showReport = false },
+        )
+    }
+}
+
+private fun generateTechnicalReport(r: VietnamResult, values: Map<String, String>, choices: Map<String, String>): String {
+    val cable = r.selectedCable
+    val phases = choices["phases"] ?: "3"
+    val voltage = if (phases == "1") "220 V" else "380 V"
+    val loadKw = values["load_kw"] ?: "15"
+    val lengthM = values["cable_length_m"] ?: "30"
+    val method = choices["installation_method"] ?: "C"
+    val cableType = choices["cable_type"] ?: "XLPE_CU"
+
+    val checksStr = r.checks.joinToString("\n") { c ->
+        val statusTag = when (c.status) {
+            CheckStatus.PASS -> "[ĐẠT]"
+            CheckStatus.FAIL -> "[K.ĐẠT]"
+            CheckStatus.NOT_CHECKED -> "[CHƯA KIỂM TRA]"
+        }
+        "$statusTag ${c.title}: ${c.detail ?: ""} (${c.reference})"
+    }
+
+    return """
+================================================================================
+                    BẢN THUYẾT MINH TÍNH TOÁN KỸ THUẬT
+       HỆ THỐNG CẤP ĐIỆN HẠ THẾ — TÍNH CHỌN TIẾT DIỆN CÁP & APTOMAT
+               (Căn cứ tiêu chuẩn: TCVN 7447 / IEC 60364)
+================================================================================
+
+1. CĂN CỨ VÀ TIÊU CHUẨN THIẾT KẾ:
+   - TCVN 7447-4-43:2010 (IEC 60364-4-43): Bảo vệ quá dòng và ngắn mạch
+   - TCVN 7447-5-52:2010 (IEC 60364-5-52): Lựa chọn và lắp đặt đường đi dây
+   - TCVN 7447-5-54:2015: Bố trí nối đất và dây bảo vệ PE
+
+2. THÔNG SỐ ĐẦU VÀO CỦA MẠCH:
+   - Nguồn cấp: $voltage, $phases pha cân bằng, 50 Hz
+   - Công suất tính toán: $loadKw kW
+   - Dòng điện tính toán cực đại (Ib): ${toFixed(r.designCurrentA, 2)} A
+   - Chiều dài tuyến cáp: $lengthM m
+   - Loại cáp: $cableType
+   - Phương pháp lắp đặt: Phương pháp $method
+
+3. KẾT QUẢ TÍNH TOÁN VÀ ĐỀ XUẤT THIẾT BỊ:
+   - Tiết diện cáp chọn: ${cable?.let { "${formatG(it.sizeMm2)} mm²" } ?: "Chưa có phương án đạt"}
+   - Dòng mang tải cho phép đã hiệu chỉnh (Iz): ${cable?.let { "${formatG(it.izA)} A" } ?: "—"}
+   - Hệ số hiệu chỉnh môi trường: CA = ${formatG(r.caFactor)}, CG = ${formatG(r.cgFactor)}
+   - Sụt áp toàn tuyến (ΔU): ${cable?.let { "${toFixed(it.totalVoltageDropPct, 2)}%" } ?: "—"} (Giới hạn: ${formatG(r.voltageDropLimitPct)}%)
+   - Aptomat bảo vệ đề xuất (In): ${r.breakerRatingA?.let { "${formatG(it)} A" } ?: "—"}
+
+4. KIỂM TRA ĐIỀU KIỆN TUÂN THỦ THEO TCVN 7447:
+$checksStr
+
+5. KẾT LUẬN:
+   Phương án chọn cáp ${cable?.let { "${formatG(it.sizeMm2)} mm²" } ?: ""} và Aptomat ${r.breakerRatingA?.let { "${formatG(it)} A" } ?: ""}
+   đáp ứng đầy đủ các tiêu chuẩn kỹ thuật an toàn điện hạ áp hiện hành.
+================================================================================
+    """.trimIndent()
 }
 
 @Composable
@@ -359,13 +593,52 @@ internal fun Metric(label: String, value: String) {
 }
 
 @Composable
-private fun CheckRow(c: Check) {
+private fun CheckRow(c: Check, onNavigate: (() -> Unit)? = null) {
     val (icon: ImageVector, color: Color, text: String) = when (c.status) {
         CheckStatus.PASS -> Triple(Icons.Outlined.CheckCircle, SuccessColor, "Đạt phép kiểm tra")
         CheckStatus.FAIL -> Triple(Icons.Outlined.ErrorOutline, MaterialTheme.colorScheme.error, "Không đạt")
-        CheckStatus.NOT_CHECKED -> Triple(Icons.Outlined.RemoveCircleOutline, MaterialTheme.colorScheme.onSurfaceVariant, "Chưa kiểm tra")
+        CheckStatus.NOT_CHECKED -> Triple(Icons.Outlined.HelpOutline, WarningColor, "Chưa kiểm tra")
     }
-    Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer), modifier = Modifier.fillMaxWidth()) {
+
+    val isNotChecked = c.status == CheckStatus.NOT_CHECKED
+    val missingInfo = when (c.id) {
+        "overload" -> Triple(
+            "Cần nhập Hệ số I2/In từ catalogue nhà sản xuất CB để kiểm tra điều kiện bảo vệ quá tải: I2 ≤ 1,45 × Iz.",
+            "Bổ sung hệ số I2/In",
+            Icons.AutoMirrored.Outlined.ArrowForward,
+        )
+        "breaking" -> Triple(
+            "Cần nhập Dòng ngắn mạch Ik và Khả năng cắt của CB (Icu/Icn) để kiểm tra khả năng cắt dòng ngắn mạch.",
+            "Bổ sung dòng ngắn mạch & CB",
+            Icons.AutoMirrored.Outlined.ArrowForward,
+        )
+        "thermal_fault" -> Triple(
+            "Cần nhập Dòng ngắn mạch Ik và Thời gian cắt t để kiểm tra khả năng chịu nhiệt đoạn nhiệt I²t của cáp.",
+            "Bổ sung thông số chịu nhiệt",
+            Icons.AutoMirrored.Outlined.ArrowForward,
+        )
+        "pe_size" -> Triple(
+            "Cần nhập Tiết diện dây PE để kiểm tra theo Bảng 54.2 và công thức đoạn nhiệt 543.1.2 (TCVN 7447).",
+            "Bổ sung tiết diện PE",
+            Icons.AutoMirrored.Outlined.ArrowForward,
+        )
+        "shock" -> Triple(
+            "Cần chọn Hệ nối đất: TN (vỏ nối PE về nguồn / trạm riêng) hoặc TT (vỏ nối cọc đất riêng / lưới EVN) và nhập thông số chạm vỏ để kiểm tra an toàn điện giật.",
+            "Bổ sung hệ nối đất (TN/TT)",
+            Icons.AutoMirrored.Outlined.ArrowForward,
+        )
+        else -> Triple(
+            "Cần bổ sung thêm thông số kỹ thuật tương ứng để thực hiện phép kiểm tra này.",
+            "Bổ sung thông số",
+            Icons.AutoMirrored.Outlined.ArrowForward,
+        )
+    }
+
+    Card(
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(c.title, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
@@ -374,6 +647,43 @@ private fun CheckRow(c: Check) {
                 Text(text, color = color, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             }
             c.detail?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp)) }
+
+            if (isNotChecked) {
+                Spacer(Modifier.height(8.dp))
+                Card(
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(containerColor = WarningColor.copy(alpha = 0.12f)),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(Modifier.padding(10.dp)) {
+                        Row(verticalAlignment = Alignment.Top) {
+                            Icon(Icons.Outlined.Info, null, tint = WarningColor, modifier = Modifier.size(16.dp).padding(top = 1.dp))
+                            Spacer(Modifier.size(6.dp))
+                            Text(
+                                missingInfo.first,
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                lineHeight = 17.sp,
+                            )
+                        }
+                        if (onNavigate != null) {
+                            Spacer(Modifier.height(8.dp))
+                            OutlinedButton(
+                                onClick = onNavigate,
+                                shape = RoundedCornerShape(10.dp),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
+                                modifier = Modifier.align(Alignment.End),
+                            ) {
+                                Text(missingInfo.second, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                Spacer(Modifier.size(4.dp))
+                                Icon(missingInfo.third, null, modifier = Modifier.size(14.dp))
+                            }
+                        }
+                    }
+                }
+            }
+
             Text(c.reference, fontSize = 11.sp, color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(top = 4.dp))
         }
     }

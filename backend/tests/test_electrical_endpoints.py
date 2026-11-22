@@ -371,3 +371,36 @@ class TestPanelSchedule:
         d = client.post("/api/electrical/panel-schedule", json=self._payload("gcc")).json()
         assert d.get("incomer_current_a") is not None
         assert d.get("incomer_current_a") > 0
+
+
+class TestMotorStarting:
+    def test_dol_motor_starting_calculation(self):
+        resp = client.post("/api/electrical/motor-starting", json={
+            "region": "vietnam",
+            "motor_kw": 30.0,
+            "voltage_v": 380.0,
+            "phases": 3,
+            "starting_method": "dol",
+            "conductor_size_mm2": 25.0,
+            "cable_length_m": 50.0,
+        })
+        assert resp.status_code == 200
+        d = resp.json()
+        assert d["status"] == "success"
+        assert d["rated_current_a"] > 0
+        assert d["starting_current_a"] > d["rated_current_a"] * 5.0
+        assert d["starting_vd_pct"] > d["running_vd_pct"]
+        assert "TCVN" in d["standard_reference"]
+
+    def test_soft_starter_reduces_starting_current(self):
+        dol = client.post("/api/electrical/motor-starting", json={
+            "region": "vietnam", "motor_kw": 45.0, "starting_method": "dol",
+            "conductor_size_mm2": 35.0, "cable_length_m": 80.0,
+        }).json()
+        soft = client.post("/api/electrical/motor-starting", json={
+            "region": "vietnam", "motor_kw": 45.0, "starting_method": "soft_starter",
+            "conductor_size_mm2": 35.0, "cable_length_m": 80.0,
+        }).json()
+        assert soft["starting_current_a"] < dol["starting_current_a"]
+        assert soft["starting_vd_pct"] < dol["starting_vd_pct"]
+

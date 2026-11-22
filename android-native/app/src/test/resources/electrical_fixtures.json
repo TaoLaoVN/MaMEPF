@@ -15,7 +15,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "standard": "Việt Nam — bảng tham khảo BS 7671",
    "authority": "Việt Nam — tính sơ bộ theo BS 7671 / IEC",
    "project_name": "",
    "circuit_from": "",
@@ -44,18 +44,18 @@
    "protection_device_a": 100,
    "protection_standard": "BS EN 60898 (MCB) / BS EN 60947-2 (MCCB)",
    "earth_conductor_mm2": 16,
-   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364",
    "fault_level_ka": null,
    "min_cpc_adiabatic_mm2": null,
    "fault_protection_pass": null,
    "current_check_pass": true,
    "overall_compliant": true,
    "compliance_statements": [
-    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | Iz = 94.8A ≥ Ib = 80.44A (Ca=0.960 × Cg=0.700 × It=141.0A)",
-    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | VD = 1.57% ≤ 5.0% (5984mV trên 80.0m)"
+    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364 | Iz = 94.8A ≥ Ib = 80.44A (Ca=0.960 × Cg=0.700 × It=141.0A)",
+    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364 | VD = 1.57% ≤ 5.0% (5984mV trên 80.0m)"
    ],
    "warnings": [],
-   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 45.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 80.44 A\n───────────────────────────────────────────────────────────\n  Cáp: 50mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Trong ống đặt trong tường cách nhiệt (trường hợp xấu nhất)\n  Nhiệt độ môi trường: 35.0°C  |  Ca = 0.96\n  Số mạch ghép nhóm: 3  |  Cg = 0.7\n  Định mức tra bảng (It): 141.0 A\n  Định mức sau hiệu chỉnh (Iz): 94.8 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 80.0 m\n  Sụt áp: 1.57% (5984 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 100A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 16.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n═══════════════════════════════════════════════════════════"
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 45.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 80.44 A\n───────────────────────────────────────────────────────────\n  Cáp: 50mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Trong ống đặt trong tường cách nhiệt (trường hợp xấu nhất)\n  Nhiệt độ môi trường: 35.0°C  |  Ca = 0.96\n  Số mạch ghép nhóm: 3  |  Cg = 0.7\n  Định mức tra bảng (It): 141.0 A\n  Định mức sau hiệu chỉnh (Iz): 94.8 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 80.0 m\n  Sụt áp: 1.57% (5984 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 100A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 16.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -74,7 +74,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "standard": "Việt Nam — bảng tham khảo BS 7671",
    "authority": "Việt Nam — tính sơ bộ theo BS 7671 / IEC",
    "project_name": "",
    "circuit_from": "",
@@ -103,18 +103,18 @@
    "protection_device_a": 100,
    "protection_standard": "BS EN 60898 (MCB) / BS EN 60947-2 (MCCB)",
    "earth_conductor_mm2": 10,
-   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364",
    "fault_level_ka": null,
    "min_cpc_adiabatic_mm2": null,
    "fault_protection_pass": null,
    "current_check_pass": true,
    "overall_compliant": true,
    "compliance_statements": [
-    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | Iz = 89.4A ≥ Ib = 80.44A (Ca=0.960 × Cg=0.700 × It=133.0A)",
-    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | VD = 2.96% ≤ 5.0% (11261mV trên 80.0m)"
+    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364 | Iz = 89.4A ≥ Ib = 80.44A (Ca=0.960 × Cg=0.700 × It=133.0A)",
+    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364 | VD = 2.96% ≤ 5.0% (11261mV trên 80.0m)"
    ],
    "warnings": [],
-   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 45.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 80.44 A\n───────────────────────────────────────────────────────────\n  Cáp: 25mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Kẹp trực tiếp lên bề mặt\n  Nhiệt độ môi trường: 35.0°C  |  Ca = 0.96\n  Số mạch ghép nhóm: 3  |  Cg = 0.7\n  Định mức tra bảng (It): 133.0 A\n  Định mức sau hiệu chỉnh (Iz): 89.4 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 80.0 m\n  Sụt áp: 2.96% (11261 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 100A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 10.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n═══════════════════════════════════════════════════════════"
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 45.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 80.44 A\n───────────────────────────────────────────────────────────\n  Cáp: 25mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Kẹp trực tiếp lên bề mặt\n  Nhiệt độ môi trường: 35.0°C  |  Ca = 0.96\n  Số mạch ghép nhóm: 3  |  Cg = 0.7\n  Định mức tra bảng (It): 133.0 A\n  Định mức sau hiệu chỉnh (Iz): 89.4 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 80.0 m\n  Sụt áp: 2.96% (11261 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 100A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 10.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -133,7 +133,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "standard": "Việt Nam — bảng tham khảo BS 7671",
    "authority": "Việt Nam — tính sơ bộ theo BS 7671 / IEC",
    "project_name": "",
    "circuit_from": "",
@@ -162,18 +162,18 @@
    "protection_device_a": 100,
    "protection_standard": "BS EN 60898 (MCB) / BS EN 60947-2 (MCCB)",
    "earth_conductor_mm2": 10,
-   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364",
    "fault_level_ka": null,
    "min_cpc_adiabatic_mm2": null,
    "fault_protection_pass": null,
    "current_check_pass": true,
    "overall_compliant": true,
    "compliance_statements": [
-    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | Iz = 86.0A ≥ Ib = 80.44A (Ca=0.960 × Cg=0.700 × It=128.0A)",
-    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | VD = 2.96% ≤ 5.0% (11261mV trên 80.0m)"
+    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364 | Iz = 86.0A ≥ Ib = 80.44A (Ca=0.960 × Cg=0.700 × It=128.0A)",
+    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364 | VD = 2.96% ≤ 5.0% (11261mV trên 80.0m)"
    ],
    "warnings": [],
-   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 45.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 80.44 A\n───────────────────────────────────────────────────────────\n  Cáp: 25mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Chôn trực tiếp\n  Nhiệt độ môi trường: 35.0°C  |  Ca = 0.96\n  Số mạch ghép nhóm: 3  |  Cg = 0.7\n  Định mức tra bảng (It): 128.0 A\n  Định mức sau hiệu chỉnh (Iz): 86.0 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 80.0 m\n  Sụt áp: 2.96% (11261 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 100A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 10.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n═══════════════════════════════════════════════════════════"
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 45.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 80.44 A\n───────────────────────────────────────────────────────────\n  Cáp: 25mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Chôn trực tiếp\n  Nhiệt độ môi trường: 35.0°C  |  Ca = 0.96\n  Số mạch ghép nhóm: 3  |  Cg = 0.7\n  Định mức tra bảng (It): 128.0 A\n  Định mức sau hiệu chỉnh (Iz): 86.0 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 80.0 m\n  Sụt áp: 2.96% (11261 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 100A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 10.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -192,7 +192,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "standard": "Việt Nam — bảng tham khảo BS 7671",
    "authority": "Việt Nam — tính sơ bộ theo BS 7671 / IEC",
    "project_name": "",
    "circuit_from": "",
@@ -221,18 +221,18 @@
    "protection_device_a": 100,
    "protection_standard": "BS EN 60898 (MCB) / BS EN 60947-2 (MCCB)",
    "earth_conductor_mm2": 10,
-   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364",
    "fault_level_ka": null,
    "min_cpc_adiabatic_mm2": null,
    "fault_protection_pass": null,
    "current_check_pass": true,
    "overall_compliant": true,
    "compliance_statements": [
-    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | Iz = 102.1A ≥ Ib = 80.44A (Ca=0.960 × Cg=0.700 × It=152.0A)",
-    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | VD = 2.96% ≤ 5.0% (11261mV trên 80.0m)"
+    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364 | Iz = 102.1A ≥ Ib = 80.44A (Ca=0.960 × Cg=0.700 × It=152.0A)",
+    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364 | VD = 2.96% ≤ 5.0% (11261mV trên 80.0m)"
    ],
    "warnings": [],
-   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 45.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 80.44 A\n───────────────────────────────────────────────────────────\n  Cáp: 25mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Trong không khí tự do / khay cáp (nằm ngang)\n  Nhiệt độ môi trường: 35.0°C  |  Ca = 0.96\n  Số mạch ghép nhóm: 3  |  Cg = 0.7\n  Định mức tra bảng (It): 152.0 A\n  Định mức sau hiệu chỉnh (Iz): 102.1 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 80.0 m\n  Sụt áp: 2.96% (11261 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 100A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 10.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n═══════════════════════════════════════════════════════════"
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 45.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 80.44 A\n───────────────────────────────────────────────────────────\n  Cáp: 25mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Trong không khí tự do / khay cáp (nằm ngang)\n  Nhiệt độ môi trường: 35.0°C  |  Ca = 0.96\n  Số mạch ghép nhóm: 3  |  Cg = 0.7\n  Định mức tra bảng (It): 152.0 A\n  Định mức sau hiệu chỉnh (Iz): 102.1 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 80.0 m\n  Sụt áp: 2.96% (11261 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 100A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 10.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -251,7 +251,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "standard": "Việt Nam — bảng tham khảo BS 7671",
    "authority": "Việt Nam — tính sơ bộ theo BS 7671 / IEC",
    "project_name": "",
    "circuit_from": "",
@@ -280,18 +280,18 @@
    "protection_device_a": 100,
    "protection_standard": "BS EN 60898 (MCB) / BS EN 60947-2 (MCCB)",
    "earth_conductor_mm2": 6,
-   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364",
    "fault_level_ka": null,
    "min_cpc_adiabatic_mm2": null,
    "fault_protection_pass": null,
    "current_check_pass": true,
    "overall_compliant": true,
    "compliance_statements": [
-    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | Iz = 88.7A ≥ Ib = 80.44A (Ca=0.960 × Cg=0.700 × It=132.0A)",
-    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | VD = 4.74% ≤ 5.0% (18018mV trên 80.0m)"
+    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364 | Iz = 88.7A ≥ Ib = 80.44A (Ca=0.960 × Cg=0.700 × It=132.0A)",
+    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364 | VD = 4.74% ≤ 5.0% (18018mV trên 80.0m)"
    ],
    "warnings": [],
-   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 45.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 80.44 A\n───────────────────────────────────────────────────────────\n  Cáp: 16mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Trên khay cáp (đặt dọc)\n  Nhiệt độ môi trường: 35.0°C  |  Ca = 0.96\n  Số mạch ghép nhóm: 3  |  Cg = 0.7\n  Định mức tra bảng (It): 132.0 A\n  Định mức sau hiệu chỉnh (Iz): 88.7 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 80.0 m\n  Sụt áp: 4.74% (18018 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 100A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 6.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n═══════════════════════════════════════════════════════════"
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 45.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 80.44 A\n───────────────────────────────────────────────────────────\n  Cáp: 16mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Trên khay cáp (đặt dọc)\n  Nhiệt độ môi trường: 35.0°C  |  Ca = 0.96\n  Số mạch ghép nhóm: 3  |  Cg = 0.7\n  Định mức tra bảng (It): 132.0 A\n  Định mức sau hiệu chỉnh (Iz): 88.7 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 80.0 m\n  Sụt áp: 4.74% (18018 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 100A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 6.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -311,7 +311,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "standard": "Việt Nam — bảng tham khảo BS 7671",
    "authority": "Việt Nam — tính sơ bộ theo BS 7671 / IEC",
    "project_name": "",
    "circuit_from": "",
@@ -340,20 +340,20 @@
    "protection_device_a": 50,
    "protection_standard": "BS EN 60898 (MCB) / BS EN 60947-2 (MCCB)",
    "earth_conductor_mm2": 16,
-   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364",
    "fault_level_ka": 10,
    "min_cpc_adiabatic_mm2": 38.9,
    "fault_protection_pass": false,
    "current_check_pass": true,
    "overall_compliant": false,
    "compliance_statements": [
-    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | Iz = 163.0A ≥ Ib = 40.11A (Ca=1.000 × Cg=1.000 × It=163.0A)",
-    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | VD = 2.48% ≤ 3.0% (5446mV trên 120.0m)"
+    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364 | Iz = 163.0A ≥ Ib = 40.11A (Ca=1.000 × Cg=1.000 × It=163.0A)",
+    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364 | VD = 2.48% ≤ 3.0% (5446mV trên 120.0m)"
    ],
    "warnings": [
     "⚠️ Cáp được nâng lên 50mm² để đạt giới hạn sụt áp 3.0% (6mm² cho 19.96%, 50mm² cho 2.48%)."
    ],
-   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 7.5 kW  |  PF: 0.85  |  Điện áp: 220V 1 pha\n  Dòng thiết kế (Ib): 40.11 A\n───────────────────────────────────────────────────────────\n  Cáp: 50mm² — Đồng PVC/SWA/PVC — BS 6346\n  Phương pháp lắp đặt: Kẹp trực tiếp lên bề mặt\n  Nhiệt độ môi trường: 30.0°C  |  Ca = 1.0\n  Số mạch ghép nhóm: 1  |  Cg = 1.0\n  Định mức tra bảng (It): 163.0 A\n  Định mức sau hiệu chỉnh (Iz): 163.0 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 120.0 m\n  Sụt áp: 2.48% (5446 mV)  ✅ ≤ giới hạn 3.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 50A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 16.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN)\n  Mức dòng ngắn mạch: 10.0kA  |  CPC nhỏ nhất: 38.9mm²  ❌\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ❌ KHÔNG TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n═══════════════════════════════════════════════════════════\n\n  CẢNH BÁO:\n  ⚠️ Cáp được nâng lên 50mm² để đạt giới hạn sụt áp 3.0% (6mm² cho 19.96%, 50mm² cho 2.48%)."
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 7.5 kW  |  PF: 0.85  |  Điện áp: 220V 1 pha\n  Dòng thiết kế (Ib): 40.11 A\n───────────────────────────────────────────────────────────\n  Cáp: 50mm² — Đồng PVC/SWA/PVC — BS 6346\n  Phương pháp lắp đặt: Kẹp trực tiếp lên bề mặt\n  Nhiệt độ môi trường: 30.0°C  |  Ca = 1.0\n  Số mạch ghép nhóm: 1  |  Cg = 1.0\n  Định mức tra bảng (It): 163.0 A\n  Định mức sau hiệu chỉnh (Iz): 163.0 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 120.0 m\n  Sụt áp: 2.48% (5446 mV)  ✅ ≤ giới hạn 3.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 50A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 16.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364)\n  Mức dòng ngắn mạch: 10.0kA  |  CPC nhỏ nhất: 38.9mm²  ❌\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ❌ KHÔNG TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671\n═══════════════════════════════════════════════════════════\n\n  CẢNH BÁO:\n  ⚠️ Cáp được nâng lên 50mm² để đạt giới hạn sụt áp 3.0% (6mm² cho 19.96%, 50mm² cho 2.48%)."
   }
  },
  {
@@ -374,7 +374,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "standard": "Việt Nam — bảng tham khảo BS 7671",
    "authority": "Việt Nam — tính sơ bộ theo BS 7671 / IEC",
    "project_name": "P",
    "circuit_from": "A",
@@ -403,20 +403,20 @@
    "protection_device_a": 1600,
    "protection_standard": "BS EN 60898 (MCB) / BS EN 60947-2 (MCCB)",
    "earth_conductor_mm2": 150,
-   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364",
    "fault_level_ka": null,
    "min_cpc_adiabatic_mm2": null,
    "fault_protection_pass": null,
    "current_check_pass": true,
    "overall_compliant": true,
    "compliance_statements": [
-    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | Iz = 1005.0A ≥ Ib = 1286.97A (Ca=1.000 × Cg=1.000 × It=1005.0A)",
-    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | VD = 3.91% ≤ 5.0% (14864mV trên 300.0m)"
+    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364 | Iz = 1005.0A ≥ Ib = 1286.97A (Ca=1.000 × Cg=1.000 × It=1005.0A)",
+    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364 | VD = 3.91% ≤ 5.0% (14864mV trên 300.0m)"
    ],
    "warnings": [
     "⚠️ Cáp được nâng lên 630mm² để đạt giới hạn sụt áp 5.0% (400mm² cho 6.10%, 630mm² cho 3.91%)."
    ],
-   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n  Dự án: P\n  Mạch: A → B\n───────────────────────────────────────────────────────────\n  Tải: 900.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 1286.97 A\n───────────────────────────────────────────────────────────\n  Cáp: 630mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Kẹp trực tiếp lên bề mặt\n  Nhiệt độ môi trường: 30.0°C  |  Ca = 1.0\n  Số mạch ghép nhóm: 1  |  Cg = 1.0\n  Định mức tra bảng (It): 1005.0 A\n  Định mức sau hiệu chỉnh (Iz): 1005.0 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 300.0 m\n  Sụt áp: 3.91% (14864 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 1600A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 150.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n═══════════════════════════════════════════════════════════\n\n  CẢNH BÁO:\n  ⚠️ Cáp được nâng lên 630mm² để đạt giới hạn sụt áp 5.0% (400mm² cho 6.10%, 630mm² cho 3.91%)."
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n  Dự án: P\n  Mạch: A → B\n───────────────────────────────────────────────────────────\n  Tải: 900.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 1286.97 A\n───────────────────────────────────────────────────────────\n  Cáp: 630mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Kẹp trực tiếp lên bề mặt\n  Nhiệt độ môi trường: 30.0°C  |  Ca = 1.0\n  Số mạch ghép nhóm: 1  |  Cg = 1.0\n  Định mức tra bảng (It): 1005.0 A\n  Định mức sau hiệu chỉnh (Iz): 1005.0 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 300.0 m\n  Sụt áp: 3.91% (14864 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 1600A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 150.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671\n═══════════════════════════════════════════════════════════\n\n  CẢNH BÁO:\n  ⚠️ Cáp được nâng lên 630mm² để đạt giới hạn sụt áp 5.0% (400mm² cho 6.10%, 630mm² cho 3.91%)."
   }
  },
  {
@@ -432,7 +432,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "standard": "Việt Nam — bảng tham khảo BS 7671",
    "authority": "Việt Nam — tính sơ bộ theo BS 7671 / IEC",
    "project_name": "",
    "circuit_from": "",
@@ -461,20 +461,20 @@
    "protection_device_a": 800,
    "protection_standard": "BS EN 60898 (MCB) / BS EN 60947-2 (MCCB)",
    "earth_conductor_mm2": 150,
-   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364",
    "fault_level_ka": null,
    "min_cpc_adiabatic_mm2": null,
    "fault_protection_pass": null,
    "current_check_pass": true,
    "overall_compliant": false,
    "compliance_statements": [
-    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | Iz = 717.0A ≥ Ib = 714.98A (Ca=1.000 × Cg=1.000 × It=717.0A)",
-    "KHÔNG ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | VD = 25.4% > 5.0% (96523mV trên 900.0m)"
+    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364 | Iz = 717.0A ≥ Ib = 714.98A (Ca=1.000 × Cg=1.000 × It=717.0A)",
+    "KHÔNG ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364 | VD = 25.4% > 5.0% (96523mV trên 900.0m)"
    ],
    "warnings": [
     "⚠️ Sụt áp 25.40% vượt giới hạn 5.0% ngay cả với cáp lớn nhất. Cân nhắc tăng số đường cáp chạy song song."
    ],
-   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 400.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 714.98 A\n───────────────────────────────────────────────────────────\n  Cáp: 300mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Trong không khí tự do / khay cáp (nằm ngang)\n  Nhiệt độ môi trường: 30.0°C  |  Ca = 1.0\n  Số mạch ghép nhóm: 1  |  Cg = 1.0\n  Định mức tra bảng (It): 717.0 A\n  Định mức sau hiệu chỉnh (Iz): 717.0 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 900.0 m\n  Sụt áp: 25.4% (96523 mV)  ❌ > giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 800A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 150.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ❌ KHÔNG TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n═══════════════════════════════════════════════════════════\n\n  CẢNH BÁO:\n  ⚠️ Sụt áp 25.40% vượt giới hạn 5.0% ngay cả với cáp lớn nhất. Cân nhắc tăng số đường cáp chạy song song."
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 400.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 714.98 A\n───────────────────────────────────────────────────────────\n  Cáp: 300mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Trong không khí tự do / khay cáp (nằm ngang)\n  Nhiệt độ môi trường: 30.0°C  |  Ca = 1.0\n  Số mạch ghép nhóm: 1  |  Cg = 1.0\n  Định mức tra bảng (It): 717.0 A\n  Định mức sau hiệu chỉnh (Iz): 717.0 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 900.0 m\n  Sụt áp: 25.4% (96523 mV)  ❌ > giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 800A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 150.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ❌ KHÔNG TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671\n═══════════════════════════════════════════════════════════\n\n  CẢNH BÁO:\n  ⚠️ Sụt áp 25.40% vượt giới hạn 5.0% ngay cả với cáp lớn nhất. Cân nhắc tăng số đường cáp chạy song song."
   }
  },
  {
@@ -503,7 +503,7 @@
    "compliant": false,
    "recommended_size_mm2": 25,
    "recommended_vd_pct": 3.68,
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu"
+   "standard": "Việt Nam — bảng tham khảo BS 7671"
   }
  },
  {
@@ -532,7 +532,7 @@
    "compliant": false,
    "recommended_size_mm2": 95,
    "recommended_vd_pct": 2.31,
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu"
+   "standard": "Việt Nam — bảng tham khảo BS 7671"
   }
  },
  {
@@ -660,11 +660,11 @@
    "lpd_w_per_m2": 10,
    "lpd_limit_w_per_m2": 9,
    "lpd_compliant": false,
-   "standard_reference": "Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)",
+   "standard_reference": "Việt Nam — độ rọi tham khảo EN 12464-1",
    "recommendations": [
     "LPD 10.00 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
    ],
-   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 9 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — độ rọi tham khảo EN 12464-1\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 9 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
   }
  },
  {
@@ -697,11 +697,11 @@
    "lpd_w_per_m2": 10,
    "lpd_limit_w_per_m2": 6,
    "lpd_compliant": false,
-   "standard_reference": "Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)",
+   "standard_reference": "Việt Nam — độ rọi tham khảo EN 12464-1",
    "recommendations": [
     "LPD 10.00 W/m² vượt giới hạn 6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
    ],
-   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.7  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 6 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — độ rọi tham khảo EN 12464-1\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.7  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 6 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 6 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
   }
  },
  {
@@ -734,11 +734,11 @@
    "lpd_w_per_m2": 10,
    "lpd_limit_w_per_m2": 7,
    "lpd_compliant": false,
-   "standard_reference": "Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)",
+   "standard_reference": "Việt Nam — độ rọi tham khảo EN 12464-1",
    "recommendations": [
     "LPD 10.00 W/m² vượt giới hạn 7 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
    ],
-   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 7 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 7 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — độ rọi tham khảo EN 12464-1\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ❌ (giới hạn 7 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 10.00 W/m² vượt giới hạn 7 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
   }
  },
  {
@@ -771,9 +771,9 @@
    "lpd_w_per_m2": 10,
    "lpd_limit_w_per_m2": 10,
    "lpd_compliant": true,
-   "standard_reference": "Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)",
+   "standard_reference": "Việt Nam — độ rọi tham khảo EN 12464-1",
    "recommendations": [],
-   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ✅ (giới hạn 10 W/m²)\n═══════════════════════════════════════════════════════════"
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — độ rọi tham khảo EN 12464-1\n───────────────────────────────────────────────────────────\n  Phòng: 10m × 8m × 3m H\n  Diện tích: 80.0 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  2.07\n  Hệ số sử dụng (UF): 0.647\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.7 / ρw=0.5 / ρf=0.2\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (40W / 4000 lm)\n  Độ rọi mục tiêu (Em): 500 lux\n  Số lượng đèn: 20  (4 hàng × 5 đèn/hàng)\n  Độ rọi đạt được: 520 lux  ✅\n  Độ đồng đều (U0): 0.64  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 800.0 W\n  Hiệu suất phát sáng (hệ thống): 0.6 lux/W\n  LPD: 10.00 W/m²  ✅ (giới hạn 10 W/m²)\n═══════════════════════════════════════════════════════════"
   }
  },
  {
@@ -808,11 +808,11 @@
    "lpd_w_per_m2": 9.7,
    "lpd_limit_w_per_m2": 9,
    "lpd_compliant": false,
-   "standard_reference": "Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)",
+   "standard_reference": "Việt Nam — độ rọi tham khảo EN 12464-1",
    "recommendations": [
     "LPD 9.70 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
    ],
-   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — TCVN 7114:2008 (ISO 8995) / QCVN 09:2017/BXD (Chiếu sáng nơi làm việc)\n───────────────────────────────────────────────────────────\n  Phòng: 7.3m × 6.1m × 3.2m H\n  Diện tích: 44.5 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  1.41\n  Hệ số sử dụng (UF): 0.57\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.8 / ρw=0.6 / ρf=0.3\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (36W / 3200 lm)\n  Độ rọi mục tiêu (Em): 300 lux\n  Số lượng đèn: 12  (4 hàng × 3 đèn/hàng)\n  Độ rọi đạt được: 395 lux  ✅\n  Độ đồng đều (U0): 0.63  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 432.0 W\n  Hiệu suất phát sáng (hệ thống): 0.9 lux/W\n  LPD: 9.70 W/m²  ❌ (giới hạn 9 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 9.70 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
+   "summary": "═══════════════════════════════════════════════════════════\n  TÍNH CHIẾU SÁNG — Office\n  Tiêu chuẩn: Việt Nam — độ rọi tham khảo EN 12464-1\n───────────────────────────────────────────────────────────\n  Phòng: 7.3m × 6.1m × 3.2m H\n  Diện tích: 44.5 m²   |   Chiều cao mặt làm việc: 0.85m\n  Chỉ số phòng (K):  1.41\n  Hệ số sử dụng (UF): 0.57\n  Hệ số tổn hao ánh sáng (LLF): 0.804\n  Hệ số phản xạ: ρc=0.8 / ρw=0.6 / ρf=0.3\n───────────────────────────────────────────────────────────\n  Đèn: LED Panel  (36W / 3200 lm)\n  Độ rọi mục tiêu (Em): 300 lux\n  Số lượng đèn: 12  (4 hàng × 3 đèn/hàng)\n  Độ rọi đạt được: 395 lux  ✅\n  Độ đồng đều (U0): 0.63  ✅\n───────────────────────────────────────────────────────────\n  Tổng công suất: 432.0 W\n  Hiệu suất phát sáng (hệ thống): 0.9 lux/W\n  LPD: 9.70 W/m²  ❌ (giới hạn 9 W/m²)\n═══════════════════════════════════════════════════════════\n\n  ĐỀ XUẤT:\n  • LPD 9.70 W/m² vượt giới hạn 9 W/m². Chuyển sang đèn có hiệu suất cao hơn (lm/W lớn hơn)."
   }
  },
  {
@@ -827,7 +827,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "standard": "Việt Nam — bảng tham khảo BS 7671",
    "active_power_kw": 500,
    "existing_pf": 0.8,
    "target_pf": 0.95,
@@ -851,7 +851,7 @@
    "tariff_note": "Việt Nam: ngưỡng PF 0,90 theo quy định Thông tư 39/2015/TT-BCT & Thông tư 30/2019/TT-BCT của Bộ Công Thương (cosφ ≥ 0.90)",
    "loss_reduction_kw": 1.1,
    "annual_saving_kwh": 6577,
-   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\nCông suất tác dụng (P): 500.0 kW\nPF hiện tại: 0.800 | PF mục tiêu: 0.950\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 375.0 kVAr\nCông suất biểu kiến (S1): 625.0 kVA\nDòng điện (I1): 949.6 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 210.7 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 250.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 25 × 10 kVAr mỗi bậc = tổng 250 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 0.9701\nS sau bù: 515.4 kVA\nDòng sau bù: 783.0 A\nMức giảm dòng: 166.5 A (17.5%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nViệt Nam: ngưỡng PF 0,90 theo quy định Thông tư 39/2015/TT-BCT & Thông tư 30/2019/TT-BCT của Bộ Công Thương (cosφ ≥ 0.90)\n\nGiảm tổn thất: ~1.10 kW  |  Tiết kiệm hàng năm: ~6577 kWh"
+   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: Việt Nam — bảng tham khảo BS 7671\nCông suất tác dụng (P): 500.0 kW\nPF hiện tại: 0.800 | PF mục tiêu: 0.950\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 375.0 kVAr\nCông suất biểu kiến (S1): 625.0 kVA\nDòng điện (I1): 949.6 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 210.7 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 250.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 25 × 10 kVAr mỗi bậc = tổng 250 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 0.9701\nS sau bù: 515.4 kVA\nDòng sau bù: 783.0 A\nMức giảm dòng: 166.5 A (17.5%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nViệt Nam: ngưỡng PF 0,90 theo quy định Thông tư 39/2015/TT-BCT & Thông tư 30/2019/TT-BCT của Bộ Công Thương (cosφ ≥ 0.90)\n\nGiảm tổn thất: ~1.10 kW  |  Tiết kiệm hàng năm: ~6577 kWh"
   }
  },
  {
@@ -867,7 +867,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "standard": "Việt Nam — bảng tham khảo BS 7671",
    "active_power_kw": 37,
    "existing_pf": 0.72,
    "target_pf": 0.98,
@@ -891,7 +891,7 @@
    "tariff_note": "Việt Nam: ngưỡng PF 0,90 theo quy định Thông tư 39/2015/TT-BCT & Thông tư 30/2019/TT-BCT của Bộ Công Thương (cosφ ≥ 0.90)",
    "loss_reduction_kw": 0.14,
    "annual_saving_kwh": 863,
-   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\nCông suất tác dụng (P): 37.0 kW\nPF hiện tại: 0.720 | PF mục tiêu: 0.980\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 35.7 kVAr\nCông suất biểu kiến (S1): 51.4 kVA\nDòng điện (I1): 233.6 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 28.2 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 40.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 4 × 10 kVAr mỗi bậc = tổng 40 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 1.0000\nS sau bù: 37.0 kVA\nDòng sau bù: 168.2 A\nMức giảm dòng: 65.4 A (28.0%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nViệt Nam: ngưỡng PF 0,90 theo quy định Thông tư 39/2015/TT-BCT & Thông tư 30/2019/TT-BCT của Bộ Công Thương (cosφ ≥ 0.90)\n\nGiảm tổn thất: ~0.14 kW  |  Tiết kiệm hàng năm: ~863 kWh"
+   "summary": "=== TÍNH BÙ CÔNG SUẤT PHẢN ===\nTiêu chuẩn: Việt Nam — bảng tham khảo BS 7671\nCông suất tác dụng (P): 37.0 kW\nPF hiện tại: 0.720 | PF mục tiêu: 0.980\n\n--- TRẠNG THÁI HIỆN TẠI ---\nCông suất phản kháng (Q1): 35.7 kVAr\nCông suất biểu kiến (S1): 51.4 kVA\nDòng điện (I1): 233.6 A\n\n--- BỘ BÙ CẦN THIẾT ---\nQ_c yêu cầu: 28.2 kVAr  [P × (tan φ₁ − tan φ₂)]\nBộ tụ tiêu chuẩn: 40.0 kVAr  (IEC 60831)\nTủ tụ bù tự động (APFC): 4 × 10 kVAr mỗi bậc = tổng 40 kVAr\n\n--- SAU KHI BÙ ---\nPF sau bù: 1.0000\nS sau bù: 37.0 kVA\nDòng sau bù: 168.2 A\nMức giảm dòng: 65.4 A (28.0%)\n\n--- TUÂN THỦ YÊU CẦU ĐIỆN LỰC ---\nPF tối thiểu yêu cầu: 0.90  |  Đạt yêu cầu: CÓ\nViệt Nam: ngưỡng PF 0,90 theo quy định Thông tư 39/2015/TT-BCT & Thông tư 30/2019/TT-BCT của Bộ Công Thương (cosφ ≥ 0.90)\n\nGiảm tổn thất: ~0.14 kW  |  Tiết kiệm hàng năm: ~863 kWh"
   }
  },
  {
@@ -922,7 +922,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — TCVN 9729 (ISO 8528) / IEC 60034",
+   "standard": "Việt Nam — ISO 8528 / IEC 60034",
    "supply_system": "standby",
    "total_demand_kw": 210,
    "total_demand_kva": 247.06,
@@ -947,7 +947,7 @@
    "tank_capacity_24h_l": 1663,
    "subtransient_fault_ka": 6.01,
    "note": "Hệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng.",
-   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: Việt Nam — TCVN 9729 (ISO 8528) / IEC 60034\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 1500 m so với mực nước biển\nNhiệt độ hiện trường: 45°C\nGiảm định mức theo độ cao: 5.0%\nGiảm định mức theo nhiệt độ: 4.0%\nTổng giảm định mức: 9.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 210.0 kW\nTổng nhu cầu (kVA): 247.1 kVA\nPF bình quân: 0.850\nkVA chạy sau giảm định mức: 288.5 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 90.0 kW (STAR_DELTA)\nkVA khởi động: 264.7 kVA\nDọt áp khi mang tải bậc thang: 6.4% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 487.1 kVA\nMáy phát được chọn: 500 kVA / 400 kW @ PF 0.8\nDòng ngắn mạch quá độ: 6.01 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 63.0 L/h\nDung tích bình nhiên liệu 24 giờ: 1663 L (gồm dự trữ 10%)\n\nHệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng."
+   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: Việt Nam — ISO 8528 / IEC 60034\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 1500 m so với mực nước biển\nNhiệt độ hiện trường: 45°C\nGiảm định mức theo độ cao: 5.0%\nGiảm định mức theo nhiệt độ: 4.0%\nTổng giảm định mức: 9.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 210.0 kW\nTổng nhu cầu (kVA): 247.1 kVA\nPF bình quân: 0.850\nkVA chạy sau giảm định mức: 288.5 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 90.0 kW (STAR_DELTA)\nkVA khởi động: 264.7 kVA\nDọt áp khi mang tải bậc thang: 6.4% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 487.1 kVA\nMáy phát được chọn: 500 kVA / 400 kW @ PF 0.8\nDòng ngắn mạch quá độ: 6.01 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 63.0 L/h\nDung tích bình nhiên liệu 24 giờ: 1663 L (gồm dự trữ 10%)\n\nHệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng."
   }
  },
  {
@@ -967,7 +967,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — TCVN 9729 (ISO 8528) / IEC 60034",
+   "standard": "Việt Nam — ISO 8528 / IEC 60034",
    "supply_system": "standby",
    "total_demand_kw": 30,
    "total_demand_kva": 37.5,
@@ -992,7 +992,7 @@
    "tank_capacity_24h_l": 915,
    "subtransient_fault_ka": 3.31,
    "note": "Hệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng.",
-   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: Việt Nam — TCVN 9729 (ISO 8528) / IEC 60034\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 0 m so với mực nước biển\nNhiệt độ hiện trường: 30°C\nGiảm định mức theo độ cao: 0.0%\nGiảm định mức theo nhiệt độ: 1.0%\nTổng giảm định mức: 1.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 30.0 kW\nTổng nhu cầu (kVA): 37.5 kVA\nPF bình quân: 0.800\nkVA chạy sau giảm định mức: 37.9 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 30.0 kW (DOL)\nkVA khởi động: 211.8 kVA\nDọt áp khi mang tải bậc thang: 9.2% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 256.8 kVA\nMáy phát được chọn: 275 kVA / 220 kW @ PF 0.8\nDòng ngắn mạch quá độ: 3.31 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 34.6 L/h\nDung tích bình nhiên liệu 24 giờ: 915 L (gồm dự trữ 10%)\n\nHệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng."
+   "summary": "=== TÍNH CHỌN MÁY PHÁT ĐIỆN (STANDBY) ===\nTiêu chuẩn: Việt Nam — ISO 8528 / IEC 60034\nDự án: \n\n--- ĐIỀU KIỆN HIỆN TRƯỜNG ---\nĐộ cao hiện trường: 0 m so với mực nước biển\nNhiệt độ hiện trường: 30°C\nGiảm định mức theo độ cao: 0.0%\nGiảm định mức theo nhiệt độ: 1.0%\nTổng giảm định mức: 1.0%\n\n--- TỔNG HỢP TẢI ---\nTổng nhu cầu (kW): 30.0 kW\nTổng nhu cầu (kVA): 37.5 kVA\nPF bình quân: 0.800\nkVA chạy sau giảm định mức: 37.9 kVA\n\n--- KHỞI ĐỘNG ĐỘNG CƠ ---\nĐộng cơ lớn nhất: 30.0 kW (DOL)\nkVA khởi động: 211.8 kVA\nDọt áp khi mang tải bậc thang: 9.2% (ĐẠT)\n\n--- LỰA CHỌN MÁY PHÁT ---\nkVA thiết kế: 256.8 kVA\nMáy phát được chọn: 275 kVA / 220 kW @ PF 0.8\nDòng ngắn mạch quá độ: 3.31 kA\n\n--- NHIÊN LIỆU ---\nMức tiêu hao nhiên liệu @ 75%: 34.6 L/h\nDung tích bình nhiên liệu 24 giờ: 915 L (gồm dự trữ 10%)\n\nHệ số dự phòng 1,20 là giả thiết thiết kế; kiểm tra điều kiện hiện trường và catalogue hãng."
   }
  },
  {
@@ -1021,7 +1021,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — TCVN 11324 (IEC 62040) / IEC 62040-3",
+   "standard": "Việt Nam — IEC 62040 / IEC 62040-3",
    "total_load_kva": 70,
    "total_load_kw": 63,
    "weighted_pf": 0.9,
@@ -1045,7 +1045,7 @@
    "regional_min_autonomy_min": 10,
    "compliant": true,
    "note": "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.",
-   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: Việt Nam — TCVN 11324 (IEC 62040) / IEC 62040-3\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nThời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải."
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: Việt Nam — IEC 62040 / IEC 62040-3\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — AGM (UPS tiêu chuẩn)\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nThời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải."
   }
  },
  {
@@ -1074,7 +1074,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — TCVN 11324 (IEC 62040) / IEC 62040-3",
+   "standard": "Việt Nam — IEC 62040 / IEC 62040-3",
    "total_load_kva": 70,
    "total_load_kw": 63,
    "weighted_pf": 0.9,
@@ -1098,7 +1098,7 @@
    "regional_min_autonomy_min": 10,
    "compliant": true,
    "note": "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.",
-   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: Việt Nam — TCVN 11324 (IEC 62040) / IEC 62040-3\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — Gel\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nThời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải."
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: Việt Nam — IEC 62040 / IEC 62040-3\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N\nĐã chọn: 1 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 70.0%\n\n--- ẮC QUY ---\nCông nghệ: Chì - axit điều tiết van — Gel\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 103 Ah\nCấu hình chuỗi: 120 × bình 2V mắc nối tiếp (chuỗi 240V)\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 10.2 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nThời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải."
   }
  },
  {
@@ -1127,7 +1127,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — TCVN 11324 (IEC 62040) / IEC 62040-3",
+   "standard": "Việt Nam — IEC 62040 / IEC 62040-3",
    "total_load_kva": 70,
    "total_load_kw": 63,
    "weighted_pf": 0.9,
@@ -1151,7 +1151,7 @@
    "regional_min_autonomy_min": 10,
    "compliant": true,
    "note": "Thời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải.",
-   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: Việt Nam — TCVN 11324 (IEC 62040) / IEC 62040-3\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N+1\nĐã chọn: 2 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 35.0%\n\n--- ẮC QUY ---\nCông nghệ: Lithium Ion — LFP hoặc NMC\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 91 Ah\nCấu hình chuỗi: Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 9.1 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nThời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải."
+   "summary": "=== TÍNH CHỌN UPS ===\nTiêu chuẩn: Việt Nam — IEC 62040 / IEC 62040-3\nDự án:   |  Vị trí: \n\n--- TẢI ---\nTổng tải: 70.00 kVA / 63.00 kW\nPF bình quân: 0.900\nkVA thiết kế (gồm 20% dự phòng phát triển): 84.00 kVA\n\n--- LỰA CHỌN UPS ---\nMức dự phòng: N+1\nĐã chọn: 2 × 100 kVA UPS\nĐịnh mức đơn vị: 100 kVA / 90 kW @ PF 0.9\nMức tải: 35.0%\n\n--- ẮC QUY ---\nCông nghệ: Lithium Ion — LFP hoặc NMC\nĐiện áp ắc quy: 240 V DC\nDung lượng yêu cầu: 91 Ah\nCấu hình chuỗi: Module Li-ion — tham khảo nhà sản xuất về cấu hình chuỗi\nThời gian cấp điện yêu cầu: 15 phút\nThời gian cấp điện có thể đạt: 17.2 phút  (ĐẠT)\n\n--- BỘ SẠC ---\nDòng sạc: 9.1 A (tốc độ C10)\nThời gian sạc lại: 10.0 giờ (0→100%)\n\n--- TUÂN THỦ ---\nThời gian cấp điện tối thiểu theo khu vực: 10 phút\nĐạt yêu cầu: CÓ\nThời gian 10 phút là giả thiết sơ bộ, xác nhận theo yêu cầu tải."
   }
  },
  {
@@ -1208,7 +1208,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+   "standard": "Việt Nam — tham khảo BS 7671 / IEC 60364",
    "panel_name": "DB-01",
    "panel_reference": "DB-01",
    "num_circuits": 4,
@@ -1303,7 +1303,7 @@
      "notes": ""
     }
    ],
-   "summary": "=== BẢNG LỊCH TỦ PHÂN ĐIỆN: DB-01 ===\nTiêu chuẩn: Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN\nDự án:   |  Kỹ sư:   |  Số hiệu: \n\n--- ĐƯỜNG CẤP NGUỒN ---\nCấp từ: MLVDB\nTổng nhu cầu: 45.0 kW / 52.9 kVA\nPF tổng thể: 0.850\nDòng đường cấp nguồn: 80.4 A\nBảo vệ đường cấp nguồn: 100 A\n\n--- CÂN BẰNG PHA ---\nPha A: 15.3 kW\nPha B: 17.3 kW\nPha C: 12.3 kW\nMất cân bằng: 17.8%  (CẦN TÁI CÂN BẰNG PHA)\n\nMạch: 4 đang hoạt động + 1 dự phòng = 5 ngáng\nTuân thủ: ĐẠT"
+   "summary": "=== BẢNG LỊCH TỦ PHÂN ĐIỆN: DB-01 ===\nTiêu chuẩn: Việt Nam — tham khảo BS 7671 / IEC 60364\nDự án:   |  Kỹ sư:   |  Số hiệu: \n\n--- ĐƯỜNG CẤP NGUỒN ---\nCấp từ: MLVDB\nTổng nhu cầu: 45.0 kW / 52.9 kVA\nPF tổng thể: 0.850\nDòng đường cấp nguồn: 80.4 A\nBảo vệ đường cấp nguồn: 100 A\n\n--- CÂN BẰNG PHA ---\nPha A: 15.3 kW\nPha B: 17.3 kW\nPha C: 12.3 kW\nMất cân bằng: 17.8%  (CẦN TÁI CÂN BẰNG PHA)\n\nMạch: 4 đang hoạt động + 1 dự phòng = 5 ngáng\nTuân thủ: ĐẠT"
   }
  },
  {
@@ -6432,7 +6432,7 @@
   "expected": {
    "status": "success",
    "region": "vietnam",
-   "standard": "Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu",
+   "standard": "Việt Nam — bảng tham khảo BS 7671",
    "authority": "Việt Nam — tính sơ bộ theo BS 7671 / IEC",
    "project_name": "",
    "circuit_from": "",
@@ -6461,18 +6461,18 @@
    "protection_device_a": 20,
    "protection_standard": "BS EN 60898 (MCB) / BS EN 60947-2 (MCCB)",
    "earth_conductor_mm2": 1,
-   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN",
+   "earthing_standard": "Việt Nam — tham khảo BS 7671 / IEC 60364",
    "fault_level_ka": null,
    "min_cpc_adiabatic_mm2": null,
    "fault_protection_pass": null,
    "current_check_pass": true,
    "overall_compliant": true,
    "compliance_statements": [
-    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | Iz = 24.0A ≥ Ib = 17.87A (Ca=1.000 × Cg=1.000 × It=24.0A)",
-    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN | VD = 0.85% ≤ 5.0% (3217mV trên 10.0m)"
+    "ĐẠT kiểm tra sơ bộ | Khả năng dẫn dòng | Việt Nam — tham khảo BS 7671 / IEC 60364 | Iz = 24.0A ≥ Ib = 17.87A (Ca=1.000 × Cg=1.000 × It=24.0A)",
+    "ĐẠT kiểm tra sơ bộ | Sụt áp | Việt Nam — tham khảo BS 7671 / IEC 60364 | VD = 0.85% ≤ 5.0% (3217mV trên 10.0m)"
    ],
    "warnings": [],
-   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 10.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 17.87 A\n───────────────────────────────────────────────────────────\n  Cáp: 2.5mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Trong ống đặt trong tường cách nhiệt (trường hợp xấu nhất)\n  Nhiệt độ môi trường: 30.0°C  |  Ca = 1.0\n  Số mạch ghép nhóm: 1  |  Cg = 1.0\n  Định mức tra bảng (It): 24.0 A\n  Định mức sau hiệu chỉnh (Iz): 24.0 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 10.0 m\n  Sụt áp: 0.85% (3217 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 20A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 1.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364, chưa xác nhận toàn bộ TCVN)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671; dùng công cụ Điện Việt Nam để tính theo dữ liệu TCVN đã đối chiếu\n═══════════════════════════════════════════════════════════"
+   "calculation_summary": "═══════════════════════════════════════════════════════════\n  TRANG TÍNH CHỌN TIẾT DIỆN CÁP\n  Tiêu chuẩn: Việt Nam — bảng tham khảo BS 7671\n  Cơ quan quản lý: Việt Nam — tính sơ bộ theo BS 7671 / IEC\n───────────────────────────────────────────────────────────\n  Tải: 10.0 kW  |  PF: 0.85  |  Điện áp: 380V 3 pha\n  Dòng thiết kế (Ib): 17.87 A\n───────────────────────────────────────────────────────────\n  Cáp: 2.5mm² — Đồng XLPE/SWA/PVC — BS 5467 / BS 6724 / BS 7846\n  Phương pháp lắp đặt: Trong ống đặt trong tường cách nhiệt (trường hợp xấu nhất)\n  Nhiệt độ môi trường: 30.0°C  |  Ca = 1.0\n  Số mạch ghép nhóm: 1  |  Cg = 1.0\n  Định mức tra bảng (It): 24.0 A\n  Định mức sau hiệu chỉnh (Iz): 24.0 A  ✅ ≥ Ib\n───────────────────────────────────────────────────────────\n  Chiều dài cáp: 10.0 m\n  Sụt áp: 0.85% (3217 mV)  ✅ ≤ giới hạn 5.0%\n───────────────────────────────────────────────────────────\n  Thiết bị bảo vệ: 20A  (BS EN 60898 (MCB) / BS EN 60947-2 (MCCB))\n  Dây tiếp đất: 1.0mm²  (Việt Nam — tham khảo BS 7671 / IEC 60364)\n═══════════════════════════════════════════════════════════\n  TỔNG THỂ: ✅ TUÂN THỦ với Việt Nam — bảng tham khảo BS 7671\n═══════════════════════════════════════════════════════════"
   }
  },
  {

@@ -4,8 +4,21 @@ Simplified Heat Balance Method — ASHRAE/CIBSE/ECBC/NCC aligned.
 Supports all 4 MaMEPF regions with appropriate design conditions.
 """
 
+import json
+import os
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional
+
+# Path to Vietnam climate data
+CLIMATE_DATA_PATH = Path(__file__).parent.parent.parent / "standards_data" / "vietnam" / "climate" / "qcvn_02_2022.json"
+VIETNAM_CLIMATE = {}
+if CLIMATE_DATA_PATH.exists():
+    try:
+        with open(CLIMATE_DATA_PATH, "r", encoding="utf-8") as _f:
+            VIETNAM_CLIMATE = json.load(_f).get("locations", {})
+    except Exception:
+        VIETNAM_CLIMATE = {}
 
 
 @dataclass
@@ -93,7 +106,7 @@ SOLAR_GAIN_W_M2 = {
 }
 
 DESIGN_CONDITIONS = {
-    "vietnam": {"db": 35, "wb": 28, "indoor_db": 24, "indoor_rh": 50, "standard": "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới"},
+    "vietnam": {"db": 35, "wb": 28, "indoor_db": 24, "indoor_rh": 50, "standard": "Việt Nam — giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới (tham khảo ASHRAE)"},
     "gcc":       {"db": 46, "wb": 28, "indoor_db": 24, "indoor_rh": 50, "standard": "ASHRAE 55 / CIBSE A / DEWA"},
     "europe":    {"db": 32, "wb": 23, "indoor_db": 24, "indoor_rh": 50, "standard": "EN 15251 / CIBSE Guide A"},
     "india":     {"db": 42, "wb": 28, "indoor_db": 24, "indoor_rh": 55, "standard": "NBC 2016 Part 8 / ASHRAE 55"},
@@ -105,9 +118,24 @@ def calculate_cooling_load(
     zone: ZoneInput,
     region: str = "vietnam",
     safety_factor: float = 1.10,
+    location: Optional[str] = None,
+    outdoor_db_c: Optional[float] = None,
+    outdoor_wb_c: Optional[float] = None,
 ) -> CoolingLoadResult:
     """Calculate cooling load by simplified heat balance method."""
-    cond = DESIGN_CONDITIONS.get(region, DESIGN_CONDITIONS["gcc"])
+    cond = dict(DESIGN_CONDITIONS.get(region, DESIGN_CONDITIONS["gcc"]))
+
+    if region == "vietnam" and location and location in VIETNAM_CLIMATE:
+        loc = VIETNAM_CLIMATE[location]
+        cond["db"] = loc["summer_db_c"]
+        cond["wb"] = loc["summer_wb_c"]
+        cond["standard"] = f"QCVN 02:2022/BXD & TCVN 5687:2024 ({loc['name']}: {loc['summer_db_c']} °C DB / {loc['summer_wb_c']} °C WB)"
+
+    if outdoor_db_c is not None:
+        cond["db"] = outdoor_db_c
+    if outdoor_wb_c is not None:
+        cond["wb"] = outdoor_wb_c
+
     res = CoolingLoadResult(
         zone_name=zone.zone_name,
         outdoor_db_c=cond["db"],

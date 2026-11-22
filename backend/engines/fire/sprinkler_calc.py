@@ -10,7 +10,7 @@ from dataclasses import dataclass
 @dataclass
 class SprinklerInput:
     region: str = "vietnam"
-    occupancy_hazard: str = "OH1"   # LH, OH1, OH2, EH1, EH2 (BS EN 12845) / Light/Ordinary/Extra (NFPA)
+    occupancy_hazard: str = "OH1"   # LH, OH1-OH4, EH1, EH2 (BS EN 12845) / Light/Ordinary/Extra (NFPA)
     area_protected_m2: float = 3000.0
     ceiling_height_m: float = 4.0
     sprinkler_coverage_m2: float = 9.0  # Max area per sprinkler head
@@ -39,16 +39,20 @@ class SprinklerResult:
 
 SPRINKLER_STANDARDS = {
     "gcc": "BS EN 12845:2015 / NFPA 13 (2022 Ed.) / Civil Defence",
-    "vietnam": "Việt Nam — TCVN 7336:2021 (Hệ thống chữa cháy Sprinkler) / QCVN 06:2022/BXD",
+    "vietnam": "Việt Nam — bảng mật độ phun tham khảo BS EN 12845:2015 (Bảng 3)",
     "europe": "BS EN 12845:2015 / BS 9251",
     "india": "IS 15105:2002 / NBC 2016 Part 4 / TAC",
     "australia": "AS 2118.1:2017 / AS 2118.6",
 }
 
+# BS EN 12845 Table 3: LH, OH1-OH4 (doi chieu hai tom tat thu cap + reports.py).
+# EH1/EH2 la gia thiet cua cong cu, chua doi chieu nguon.
 HAZARD_PARAMS = {
     "LH":  {"density_mm_min": 2.25, "area_m2": 84,  "duration_min": 30},
-    "OH1": {"density_mm_min": 5.0,  "area_m2": 216, "duration_min": 60},
-    "OH2": {"density_mm_min": 5.0,  "area_m2": 360, "duration_min": 60},
+    "OH1": {"density_mm_min": 5.0,  "area_m2": 72,  "duration_min": 60},
+    "OH2": {"density_mm_min": 5.0,  "area_m2": 144, "duration_min": 60},
+    "OH3": {"density_mm_min": 5.0,  "area_m2": 216, "duration_min": 60},
+    "OH4": {"density_mm_min": 5.0,  "area_m2": 360, "duration_min": 60},
     "EH1": {"density_mm_min": 7.5,  "area_m2": 260, "duration_min": 90},
     "EH2": {"density_mm_min": 10.0, "area_m2": 260, "duration_min": 90},
 }

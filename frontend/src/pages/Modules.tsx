@@ -64,11 +64,14 @@ function WebModules() {
             >
               <div className="flex items-start justify-between gap-3">
                 <span className="text-2xl">{DISCIPLINE_META[m.discipline].icon}</span>
-                {live ? (
-                  <Badge tone="success">{OFFLINE ? "Có sẵn" : "Trực tuyến"} {!OFFLINE && <ArrowUpRight size={12} />}</Badge>
-                ) : (
-                  <Badge>API</Badge>
-                )}
+                <div className="flex items-center gap-1.5">
+                  {m.tcvn && <Badge tone="warn" className="font-bold">TCVN</Badge>}
+                  {live ? (
+                    <Badge tone="success">{OFFLINE ? "Có sẵn" : "Trực tuyến"} {!OFFLINE && <ArrowUpRight size={12} />}</Badge>
+                  ) : (
+                    <Badge>API</Badge>
+                  )}
+                </div>
               </div>
               <h3 className="mt-3 font-bold">{m.nameVi}</h3>
               <p className="mt-1 text-sm text-muted">{m.standard}</p>

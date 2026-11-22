@@ -46,6 +46,13 @@ private val Light = lightColorScheme(
 
 val SuccessColor = Color(0xFF22C55E)
 val WarningColor = Color(0xFFF59E0B)
+val DangerColor = Color(0xFFEF4444)
+
+// MEP Discipline Colors
+val ElectricalColor = Color(0xFFD97706)
+val PlumbingColor = Color(0xFF0284C7)
+val MechanicalColor = Color(0xFF0D9488)
+val FireColor = Color(0xFFDC2626)
 
 @Composable
 fun MaMEPFTheme(content: @Composable () -> Unit) {

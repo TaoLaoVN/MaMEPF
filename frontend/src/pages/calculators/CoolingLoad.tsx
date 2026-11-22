@@ -3,11 +3,13 @@ import { XCircle } from "lucide-react";
 import { useState } from "react";
 
 import { Badge, Button, Card, Field, Input, Select, Spinner, Stat } from "../../components/ui.tsx";
+import { VIETNAM_CLIMATE_LOCATIONS } from "../../data/vietnamClimate.ts";
 import { api, ApiError, type CoolingLoadResult } from "../../lib/api.ts";
 import { REGIONS } from "../../lib/regions.ts";
 
 const DEFAULTS = {
   region: "vietnam",
+  location: "hanoi",
   zone_name: "Văn phòng mở",
   floor_area_m2: 200,
   glass_area_m2: 40,
@@ -76,6 +78,17 @@ export default function CoolingLoad() {
                 {REGIONS.map((r) => <option key={r.code} value={r.code}>{r.shortVi}</option>)}
               </Select>
             </Field>
+            {form.region === "vietnam" && (
+              <Field label="Tỉnh / Thành phố (QCVN 02:2022/BXD)">
+                <Select value={form.location} onChange={(e) => set("location", e.target.value)}>
+                  {Object.values(VIETNAM_CLIMATE_LOCATIONS).map((loc) => (
+                    <option key={loc.id} value={loc.id}>
+                      {loc.name} ({loc.summerDbC}°C / {loc.summerWbC}°C WB)
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+            )}
             <Field label="Tên khu vực">
               <Input value={form.zone_name} onChange={(e) => set("zone_name", e.target.value)} />
             </Field>
@@ -127,7 +140,7 @@ export default function CoolingLoad() {
             <Card className="grid min-h-[300px] place-items-center p-10 text-center">
               <div>
                 <div className="text-4xl">❄️</div>
-                <p className="mt-3 text-muted">Nhập thông số khu vực rồi nhấn <b>Tính toán</b>.</p>
+                <p className="mt-3 text-muted">Nhập thông số rồi nhấn <b>Tính toán</b>.</p>
               </div>
             </Card>
           )}

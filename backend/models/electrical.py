@@ -173,3 +173,21 @@ class LightingRequest(BaseModel):
     wall_reflectance: float = Field(default=0.50, ge=0, le=1)
     floor_reflectance: float = Field(default=0.20, ge=0, le=1)
     llf: float = Field(default=0.80, ge=0.1, le=1.0)
+
+
+# ─── Motor Starting ────────────────────────────────────────────────────────
+class MotorStartingRequest(BaseModel):
+    region: RegionEnum = RegionEnum.vietnam
+    sub_region: str = ""
+    motor_kw: float = Field(gt=0, description="Công suất định mức động cơ (kW)")
+    voltage_v: float = Field(default=380.0, gt=0, description="Điện áp định mức (V)")
+    phases: PhasesEnum = PhasesEnum.three
+    power_factor: float = Field(default=0.85, ge=0.1, le=1.0)
+    efficiency: float = Field(default=0.90, ge=0.5, le=1.0)
+    starting_method: str = Field(default="dol", description="Phương pháp khởi động: dol, star_delta, soft_starter, vfd")
+    cable_type: str = "XLPE_CU"
+    conductor_size_mm2: float = Field(gt=0, description="Tiết diện cáp (mm²)")
+    cable_length_m: float = Field(gt=0, description="Chiều dài cáp (m)")
+    max_starting_vd_pct: float = Field(default=10.0, gt=0, le=30.0)
+    max_running_vd_pct: float = Field(default=5.0, gt=0, le=10.0)
+

@@ -1134,6 +1134,108 @@ export function voltageDrop(body: Body): VoltageDropResult {
   }
 }
 
+const STARTING_METHODS: Record<string, { name: string; factor: number; pf: number }> = {
+  dol: { name: "Khởi động trực tiếp (DOL)", factor: 6.0, pf: 0.35 },
+  star_delta: { name: "Khởi động Sao - Tam giác (Y-Δ)", factor: 2.2, pf: 0.35 },
+  soft_starter: { name: "Khởi động mềm (Soft Starter)", factor: 3.0, pf: 0.45 },
+  vfd: { name: "Biến tần (VFD / Inverter)", factor: 1.1, pf: 0.85 },
+};
+
+export interface MotorStartingResult {
+  status: "success";
+  motor_kw: number;
+  rated_current_a: number;
+  starting_current_a: number;
+  starting_method_name: string;
+  starting_power_factor: number;
+  cable_size_mm2: number;
+  cable_length_m: number;
+  running_vd_v: number;
+  running_vd_pct: number;
+  starting_vd_v: number;
+  starting_vd_pct: number;
+  starting_compliant: boolean;
+  running_compliant: boolean;
+  recommended_size_mm2: number | null;
+  recommended_starting_vd_pct: number | null;
+  standard_reference: string;
+}
+
+export function motorStarting(body: Body): MotorStartingResult {
+  try {
+    const region = readRegionEnum(body, "vietnam");
+    const sub = readString(body, "sub_region", "");
+    const motorKw = readFloat(body, "motor_kw", { gt: 0 });
+    const voltageV = readFloat(body, "voltage_v", { gt: 0 }, 380);
+    const phases = readLiteral(body, "phases", [1, 3] as const, 3);
+    const powerFactor = readFloat(body, "power_factor", { ge: 0.1, le: 1.0 }, 0.85);
+    const efficiency = readFloat(body, "efficiency", { ge: 0.5, le: 1.0 }, 0.90);
+    const methodKey = readString(body, "starting_method", "dol").toLowerCase();
+    const methodInfo = STARTING_METHODS[methodKey] ?? STARTING_METHODS.dol;
+
+    let cable = readString(body, "cable_type", "XLPE_CU");
+    [, cable] = normaliseAustralia(region, "C", cable);
+    const size = readFloat(body, "conductor_size_mm2", { gt: 0 });
+    const lengthM = readFloat(body, "cable_length_m", { gt: 0 });
+    const maxStartVd = readFloat(body, "max_starting_vd_pct", { gt: 0, le: 30 }, 10.0);
+    const maxRunVd = readFloat(body, "max_running_vd_pct", { gt: 0, le: 10 }, 5.0);
+
+    const adapter = adapterFor(region, sub);
+    const iRated = phases === 3
+      ? (motorKw * 1000.0) / (Math.sqrt(3) * voltageV * powerFactor * efficiency)
+      : (motorKw * 1000.0) / (voltageV * powerFactor * efficiency);
+
+    const iStart = iRated * methodInfo.factor;
+    const mvAm = adapter.voltageDropMv(cable, size, phases);
+
+    const vdRunV = (iRated * lengthM * mvAm) / 1000.0;
+    const vdRunPct = (vdRunV / voltageV) * 100.0;
+    const vdStartV = (iStart * lengthM * mvAm) / 1000.0;
+    const vdStartPct = (vdStartV / voltageV) * 100.0;
+
+    const startCompliant = vdStartPct <= maxStartVd;
+    const runCompliant = vdRunPct <= maxRunVd;
+
+    const res: MotorStartingResult = {
+      status: "success",
+      motor_kw: motorKw,
+      rated_current_a: pythonRound(iRated, 2),
+      starting_current_a: pythonRound(iStart, 2),
+      starting_method_name: methodInfo.name,
+      starting_power_factor: methodInfo.pf,
+      cable_size_mm2: size,
+      cable_length_m: lengthM,
+      running_vd_v: pythonRound(vdRunV, 2),
+      running_vd_pct: pythonRound(vdRunPct, 2),
+      starting_vd_v: pythonRound(vdStartV, 2),
+      starting_vd_pct: pythonRound(vdStartPct, 2),
+      starting_compliant: startCompliant,
+      running_compliant: runCompliant,
+      recommended_size_mm2: null,
+      recommended_starting_vd_pct: null,
+      standard_reference: "TCVN 7447 / IEC 60364 & TCVN 6627 (Động cơ điện quay)",
+    };
+
+    if (!startCompliant || !runCompliant) {
+      for (const candidate of adapter.sizes) {
+        if (!(candidate > size)) continue;
+        const mvCandidate = adapter.voltageDropMv(cable, candidate, phases);
+        const nextRunPct = ((iRated * lengthM * mvCandidate) / 1000.0 / voltageV) * 100.0;
+        const nextStartPct = ((iStart * lengthM * mvCandidate) / 1000.0 / voltageV) * 100.0;
+        if (nextRunPct <= maxRunVd && nextStartPct <= maxStartVd) {
+          res.recommended_size_mm2 = candidate;
+          res.recommended_starting_vd_pct = pythonRound(nextStartPct, 2);
+          break;
+        }
+      }
+    }
+
+    return res;
+  } catch (error) {
+    rethrow(error);
+  }
+}
+
 const TRANSFORMER_SIZES = [50, 100, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150];
 
 export interface MaximumDemandResult {
@@ -1268,7 +1370,7 @@ export function shortCircuit(body: Body): ShortCircuitResult {
   const transformerKva = readFloat(body, "transformer_kva", { gt: 0 });
   const impedance = readFloat(body, "transformer_impedance_pct", { ge: 1, le: 20 }, 5.5);
   const lv = readFloat(body, "lv_voltage", { gt: 0 }, 400);
-  readString(body, "cable_type", "XLPE_CU");
+  const cableType = readString(body, "cable_type", "XLPE_CU");
   const cableSize = readFloat(body, "cable_size_mm2", { gt: 0 });
   const lengthM = readFloat(body, "cable_length_m", { gt: 0 });
   const upstream = readOptionalFloat(body, "upstream_fault_level_ka", {});
@@ -1293,7 +1395,7 @@ export function shortCircuit(body: Body): ShortCircuitResult {
   const ief = (lv / Math.sqrt(3)) / zFault;
   const adapter = adapterFor(region);
   const earth = adapter.earth(cableSize);
-  const k = 143;
+  const k = cableType.toUpperCase().startsWith("PVC") ? 115 : 143;
   const tMax = isc3End > 0 ? ((k * earth) / isc3End) ** 2 : 999;
   const sMin = Math.sqrt(isc3End ** 2 * 0.4) / k;
   const result: ShortCircuitResult = {

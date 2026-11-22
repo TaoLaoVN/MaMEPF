@@ -15,6 +15,10 @@ from backend.engines.electrical.generator_sizing import (
     calculate_generator_sizing,
 )
 from backend.engines.electrical.lighting import LightingInput, calculate_lighting
+from backend.engines.electrical.motor_starting import (
+    MotorStartingInput,
+    calculate_motor_starting,
+)
 from backend.engines.electrical.panel_schedule import (
     CircuitItem,
     PanelScheduleInput,
@@ -28,6 +32,7 @@ from backend.models.electrical import (
     CableSizingRequest,
     LightingRequest,
     MaxDemandRequest,
+    MotorStartingRequest,
     ShortCircuitRequest,
     VoltageDropRequest,
 )
@@ -286,6 +291,52 @@ async def voltage_drop(req: VoltageDropRequest) -> Any:
             "recommended_size_mm2": result.recommended_size_mm2,
             "recommended_vd_pct": result.recommended_vd_pct,
             "standard": result.standard,
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/motor-starting", summary="Motor Starting Voltage Drop Analysis")
+async def motor_starting(req: MotorStartingRequest) -> Any:
+    """Analyze motor starting current and voltage drop (DOL, Star-Delta, Soft Starter, VFD)."""
+    _, eff_cable = _normalise_australia(req.region.value, "C", req.cable_type)
+    try:
+        inp = MotorStartingInput(
+            region=req.region.value,
+            sub_region=req.sub_region,
+            motor_kw=req.motor_kw,
+            voltage_v=req.voltage_v,
+            phases=req.phases.value,
+            power_factor=req.power_factor,
+            efficiency=req.efficiency,
+            starting_method=req.starting_method,
+            cable_type=eff_cable,
+            conductor_size_mm2=req.conductor_size_mm2,
+            cable_length_m=req.cable_length_m,
+            max_starting_vd_pct=req.max_starting_vd_pct,
+            max_running_vd_pct=req.max_running_vd_pct,
+        )
+        res = calculate_motor_starting(inp)
+        return {
+            "status": "success",
+            "motor_kw": res.motor_kw,
+            "rated_current_a": res.rated_current_a,
+            "starting_current_a": res.starting_current_a,
+            "starting_method_name": res.starting_method_name,
+            "starting_power_factor": res.starting_power_factor,
+            "cable_size_mm2": res.cable_size_mm2,
+            "cable_length_m": res.cable_length_m,
+            "running_vd_v": res.running_vd_v,
+            "running_vd_pct": res.running_vd_pct,
+            "starting_vd_v": res.starting_vd_v,
+            "starting_vd_pct": res.starting_vd_pct,
+            "starting_compliant": res.starting_compliant,
+            "running_compliant": res.running_compliant,
+            "recommended_size_mm2": res.recommended_size_mm2,
+            "recommended_starting_vd_pct": res.recommended_starting_vd_pct,
+            "standard_reference": res.standard_reference,
         }
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))

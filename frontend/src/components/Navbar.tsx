@@ -1,16 +1,19 @@
-import { Droplets, Flame, House, Menu, Wind, X, Zap } from "lucide-react";
+import { Droplets, Flame, HardDrive, House, Menu, Search, Wind, X, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
 import { MODULES } from "../data/modules.ts";
 import { OFFLINE } from "../lib/offline.ts";
 import { pushRecent } from "../lib/recent.ts";
+import BackupModal from "./BackupModal.tsx";
+import CommandPalette from "./CommandPalette.tsx";
 import ThemeToggle from "./ThemeToggle.tsx";
 
 const LINKS = [
   { to: "/calc/vietnam-electrical", label: "Điện Việt Nam" },
   { to: "/", label: "Trang chủ" },
   { to: "/modules", label: "Công cụ" },
+  { to: "/about", label: "Giới thiệu & Gói Pro" },
   { to: "/tools/cable-schedule", label: "Tính theo lô", onlineOnly: true },
   { to: "/tools/projects", label: "Dự án", onlineOnly: true },
 ];
@@ -25,7 +28,21 @@ const ANDROID_TABS = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [showBackup, setShowBackup] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
   const loc = useLocation();
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+        e.preventDefault();
+        setShowSearch((s) => !s);
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   useEffect(() => {
     if (loc.pathname.startsWith("/calc/")) pushRecent(loc.pathname);
   }, [loc.pathname]);
@@ -64,6 +81,25 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className="flex h-10 items-center gap-2 rounded-xl border border-border bg-surface px-3 text-xs font-medium text-muted hover:border-brand/50 hover:text-foreground"
+            onClick={() => setShowSearch(true)}
+            title="Tìm kiếm nhanh công cụ (Ctrl + K)"
+          >
+            <Search size={15} />
+            <span className="hidden md:inline">Tìm công cụ...</span>
+            <kbd className="hidden rounded bg-surface-2 px-1.5 py-0.5 text-[10px] text-muted md:inline">Ctrl K</kbd>
+          </button>
+          <button
+            type="button"
+            className="flex h-10 items-center gap-1.5 rounded-xl border border-border bg-surface px-2.5 text-xs font-medium text-muted hover:text-foreground"
+            onClick={() => setShowBackup(true)}
+            title="Sao lưu & Khôi phục dữ liệu (.mame)"
+          >
+            <HardDrive size={15} />
+            <span className="hidden sm:inline">Sao lưu</span>
+          </button>
           <ThemeToggle />
           {!OFFLINE && (
             <button
@@ -110,6 +146,8 @@ export default function Navbar() {
         })}
       </nav>
     )}
+    <BackupModal isOpen={showBackup} onClose={() => setShowBackup(false)} />
+    <CommandPalette isOpen={showSearch} onClose={() => setShowSearch(false)} />
     </>
   );
 }

@@ -32,7 +32,7 @@ const DN_TO_ID_MM: Readonly<Record<number, number>> = {
 
 const PLUMBING_STANDARDS: Readonly<Record<string, string>> = {
   gcc: "BS EN 806 / DEWA Plumbing Regulations",
-  vietnam: "Việt Nam — TCVN 4513:1988 (Cấp nước bên trong - Giới hạn vận tốc dòng chảy 0.8–2.0 m/s)",
+  vietnam: "Việt Nam — giới hạn vận tốc 0.8–2.0 m/s là giả thiết của công cụ (tham khảo BS EN 806)",
   europe: "BS EN 806 / BS 6700",
   india: "IS 1172:2011 / NBC 2016 Part 9",
   australia: "AS/NZS 3500.1:2021",
@@ -44,7 +44,7 @@ const DRAIN_DN = [50, 75, 100, 150, 200, 250, 300] as const;
 
 const DRAIN_STANDARDS: Readonly<Record<string, string>> = {
   gcc: "BS EN 12056 / UAE Civil Defence Regs",
-  vietnam: "Việt Nam — TCVN 4474:1987 (Thoát nước bên trong - Độ dốc tối thiểu và độ đầy giới hạn)",
+  vietnam: "Việt Nam — độ dốc tối thiểu và độ đầy giới hạn tham khảo BS EN 12056",
   europe: "BS EN 12056-2:2000 / EN 12056-3",
   india: "IS 1742:1983 / NBC 2016 Part 9",
   australia: "AS/NZS 3500.2:2021 / NCC",
@@ -52,7 +52,7 @@ const DRAIN_STANDARDS: Readonly<Record<string, string>> = {
 
 const PUMP_STANDARDS: Readonly<Record<string, string>> = {
   gcc: "CIBSE Guide C / ASHRAE Applications / BS EN 806",
-  vietnam: "Việt Nam — TCVN 4513:1988 (Mục 6: Trạm bơm và áp lực tự do cấp nước)",
+  vietnam: "Việt Nam — Darcy-Weisbach và giả thiết sơ bộ của công cụ",
   europe: "CIBSE Guide C / BS EN 806-3 / BREEAM",
   india: "IS 1011 / NBC 2016 / BIS Standards",
   australia: "AS 2941:2013 / AS/NZS 3500 / AIRAH DA",
@@ -87,7 +87,7 @@ const STD_MOTORS: readonly { kw: number; integer: boolean }[] = [
 
 const HW_STANDARDS: Readonly<Record<string, string>> = {
   gcc: "CIBSE TM13 / Dubai Municipality / BS 6700",
-  vietnam: "Việt Nam — TCVN 4513:1988 (Chương 7: Cấp nước nóng sinh hoạt 50–60 °C)",
+  vietnam: "Việt Nam — giả thiết sơ bộ của công cụ (tham khảo BS EN 806-3)",
   europe: "CIBSE Guide W / BS EN 806-2 / L8 Legionella",
   india: "IS 2065:1983 / NBC 2016 Part 9 / BEE Star Rating",
   australia: "AS/NZS 3500.4:2021 / NCC Volume One / WELS",
@@ -97,7 +97,7 @@ const HW_TANKS = [100, 150, 200, 300, 400, 500, 750, 1000, 1500, 2000, 3000] as 
 
 const RAIN_STANDARDS: Readonly<Record<string, string>> = {
   gcc: "BS 8515:2009+A1:2013 / Dubai Green Building Regulations / Estidama Pearl",
-  vietnam: "Việt Nam — TCVN 4474:1987 / QCVN 02:2022/BXD (Cường độ mưa và thu gom nước mưa)",
+  vietnam: "Việt Nam — cường độ mưa và thu gom theo giả thiết của công cụ (tham khảo BS 8515)",
   europe: "BS 8515:2009+A1:2013 / BS EN 16941-1:2018 / CIRIA C626",
   india: "NBC 2016 Part 9 / IS 15797 / CGWB Rainwater Harvesting Manual",
   australia: "AS/NZS 3500.1 / NCC Volume One / BASIX / AS 4020",
@@ -129,7 +129,7 @@ const RAIN_TANKS: readonly { m3: number; integer: boolean }[] = [
 
 const TANK_STANDARDS: Readonly<Record<string, string>> = {
   gcc: "BS EN 806-2 / Dubai Municipality Guidelines / NFPA 22 / CIBSE Guide G",
-  vietnam: "Việt Nam — TCVN 4513:1988 (Mục 5: Bể chứa nước ngầm và két nước mái sinh hoạt)",
+  vietnam: "Việt Nam — giả thiết sơ bộ của công cụ (tham khảo BS EN 806)",
   europe: "BS EN 806-2:2005 / BS 6700 / WRAS / BS EN 12845",
   india: "IS 1172:1993 / NBC 2016 Part 9 / IS 9668 / CPWD Plumbing Manual",
   australia: "AS/NZS 3500.1:2018 / NCC Volume One / AS 2118.1",

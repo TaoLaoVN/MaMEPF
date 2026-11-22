@@ -4,6 +4,7 @@ import {
   generatorSizing,
   lighting,
   maximumDemand,
+  motorStarting,
   panelSchedule,
   pfCorrection,
   shortCircuit,
@@ -702,5 +703,35 @@ describe("Vietnam TCVN cable sizing", () => {
     expect(() => vietnamCableSizing({ load_kw: 15, cable_type: "PVC_CU", ambient_temp_c: 50 })).toThrow(/45/);
     expect(() => vietnamCableSizing({ load_kw: 15, installation_method: "D" })).toThrow(CalcError);
     expect(() => vietnamCableSizing({ load_kw: 15, unrecognised: 1 })).toThrow(/Không chấp nhận trường nhập thừa/);
+  });
+});
+
+describe("motor starting analysis", () => {
+  it("calculates DOL motor starting current and voltage drop", () => {
+    const res = motorStarting({
+      region: "vietnam",
+      motor_kw: 30,
+      voltage_v: 380,
+      phases: 3,
+      starting_method: "dol",
+      conductor_size_mm2: 25,
+      cable_length_m: 50,
+    });
+    expect(res.status).toBe("success");
+    expect(res.rated_current_a).toBeGreaterThan(0);
+    expect(res.starting_current_a).toBeCloseTo(res.rated_current_a * 6.0, 1);
+    expect(res.starting_vd_pct).toBeGreaterThan(res.running_vd_pct);
+    expect(res.standard_reference).toContain("TCVN");
+  });
+
+  it("calculates Star-Delta starting with reduced starting current", () => {
+    const dol = motorStarting({
+      region: "vietnam", motor_kw: 45, starting_method: "dol", conductor_size_mm2: 35, cable_length_m: 60,
+    });
+    const starDelta = motorStarting({
+      region: "vietnam", motor_kw: 45, starting_method: "star_delta", conductor_size_mm2: 35, cable_length_m: 60,
+    });
+    expect(starDelta.starting_current_a).toBeLessThan(dol.starting_current_a);
+    expect(starDelta.starting_vd_pct).toBeLessThan(dol.starting_vd_pct);
   });
 });

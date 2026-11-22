@@ -4,6 +4,7 @@ import {
   generatorSizing,
   lighting,
   maximumDemand,
+  motorStarting,
   panelSchedule,
   pfCorrection,
   shortCircuit,
@@ -28,6 +29,7 @@ type Handler = (body: Body) => unknown;
 const POST: Record<string, Handler> = {
   "/api/electrical/cable-sizing": cableSizing,
   "/api/electrical/voltage-drop": voltageDrop,
+  "/api/electrical/motor-starting": motorStarting,
   "/api/electrical/maximum-demand": maximumDemand,
   "/api/electrical/short-circuit": shortCircuit,
   "/api/electrical/lighting": lighting,

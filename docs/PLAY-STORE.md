@@ -14,7 +14,7 @@ $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot"   #
 Kết quả: `android-native/app/build/outputs/bundle/release/app-release.aab`.
 
 Mỗi lần tải bản mới lên Play phải tăng `versionCode` trong `android-native/app/build.gradle.kts`
-(hiện là 2 / 2.0.0; bản Capacitor cũ là 1).
+(hiện là 4 / 2.2.0; bản Capacitor cũ là 1).
 
 Bảng tra tiêu chuẩn lấy từ `backend/standards_data` (dùng chung với bản web). Muốn kiểm tra bộ tính
 khi sửa công thức TypeScript, sinh lại dữ liệu đối chiếu: `cd frontend && npx vite-node ../android-native/tools/gen-electrical-fixtures.ts`
@@ -43,7 +43,7 @@ và `gen-other-fixtures.ts`, rồi chạy lại test.
 
 **Tên (≤30 ký tự):** MaMEPF – Tính toán MEP
 
-**Mô tả ngắn (≤80 ký tự):** Tính điện, HVAC, cấp thoát nước, PCCC theo TCVN. Chạy offline.
+**Mô tả ngắn (≤80 ký tự):** Điện, HVAC, nước, PCCC. Điện Việt Nam theo TCVN 7447. Chạy offline.
 
 **Mô tả đầy đủ:**
 

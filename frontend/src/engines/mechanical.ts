@@ -3,6 +3,7 @@
  * backend/api/routes/mechanical.py (FastAPI / Pydantic v2).
  */
 import { CalcError } from "./errors.ts";
+import { VIETNAM_CLIMATE_LOCATIONS } from "../data/vietnamClimate.ts";
 
 type Body = Record<string, unknown>;
 
@@ -30,7 +31,7 @@ const DESIGN_CONDITIONS: Record<
   { db: number; wb: number; indoor_db: number; indoor_rh: number; standard: string }
 > = {
   gcc: { db: 46, wb: 28, indoor_db: 24, indoor_rh: 50, standard: "ASHRAE 55 / CIBSE A / DEWA" },
-  vietnam: { db: 35, wb: 28, indoor_db: 24, indoor_rh: 50, standard: "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD; giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới" },
+  vietnam: { db: 35, wb: 28, indoor_db: 24, indoor_rh: 50, standard: "Việt Nam — giả thiết sơ bộ 35 °C DB / 28 °C WB, bức xạ mẫu nhiệt đới (tham khảo ASHRAE)" },
   europe: { db: 32, wb: 23, indoor_db: 24, indoor_rh: 50, standard: "EN 15251 / CIBSE Guide A" },
   india: { db: 42, wb: 28, indoor_db: 24, indoor_rh: 55, standard: "NBC 2016 Part 8 / ASHRAE 55" },
   australia: { db: 38, wb: 27, indoor_db: 24, indoor_rh: 50, standard: "AS 1668.2 / ASHRAE 55 / NCC" },
@@ -38,7 +39,7 @@ const DESIGN_CONDITIONS: Record<
 
 const HEATING_STANDARDS: Record<string, string> = {
   gcc: "ASHRAE 90.1 / ADM Guidelines",
-  vietnam: "Việt Nam — TCVN 5687:2024 / QCVN 02:2022/BXD (Tổn thất nhiệt mùa đông)",
+  vietnam: "Việt Nam — tổn thất nhiệt mùa đông tham khảo EN 12831",
   europe: "EN 12831:2017 / CIBSE Guide A",
   india: "NBC 2016 Part 8 / IS SP7",
   australia: "NCC 2022 Section J / AS/NZS 4600",
@@ -46,7 +47,7 @@ const HEATING_STANDARDS: Record<string, string> = {
 
 const VENTILATION_STANDARDS: Record<string, string> = {
   gcc: "ASHRAE 62.1 / DEWA / ADDC Guidelines",
-  vietnam: "Việt Nam — TCVN 5687:2024 (Bảng 1: Định mức cấp gió tươi ngoài trời)",
+  vietnam: "Việt Nam — định mức gió tươi tham khảo ASHRAE 62.1",
   europe: "CIBSE Guide B2 / BS EN 15251 / BS EN 16798",
   india: "NBC 2016 / IS 3103 / ECBC 2017",
   australia: "AS 1668.2 / NCC 2022 / AIRAH DA19",
@@ -324,7 +325,23 @@ function parseCooling(body: Body): CoolingInputs {
 
 export function coolingLoad(body: Body) {
   const zone = parseCooling(body);
-  const cond = DESIGN_CONDITIONS[zone.region];
+  const baseCond = DESIGN_CONDITIONS[zone.region];
+  const cond = { ...baseCond };
+
+  const locKey = typeof body.location === "string" ? body.location : undefined;
+  if (zone.region === "vietnam" && locKey && VIETNAM_CLIMATE_LOCATIONS[locKey]) {
+    const loc = VIETNAM_CLIMATE_LOCATIONS[locKey];
+    cond.db = loc.summerDbC;
+    cond.wb = loc.summerWbC;
+    cond.standard = `QCVN 02:2022/BXD & TCVN 5687:2024 (${loc.name}: ${loc.summerDbC} °C DB / ${loc.summerWbC} °C WB)`;
+  }
+  if (typeof body.outdoor_db_c === "number" && Number.isFinite(body.outdoor_db_c)) {
+    cond.db = body.outdoor_db_c;
+  }
+  if (typeof body.outdoor_wb_c === "number" && Number.isFinite(body.outdoor_wb_c)) {
+    cond.wb = body.outdoor_wb_c;
+  }
+
   const dt = cond.db - cond.indoor_db;
   const isol = SOLAR_GAIN_W_M2[zone.region][zone.glass_orientation.toUpperCase()] ?? 400;
   const solarW = zone.glass_area_m2 * isol * zone.glass_shgc;
@@ -507,7 +524,7 @@ export function ductSizing(body: Body) {
   return {
     status: "success" as const,
     region: body.region ?? "vietnam",
-    standard: (body.region ?? "vietnam") === "vietnam" ? "Việt Nam — TCVN 5687:2024 (Mục 6: Vận tốc giới hạn đường ống theo tiêu chuẩn độ ồn)" : "ASHRAE / CIBSE",
+    standard: (body.region ?? "vietnam") === "vietnam" ? "Việt Nam — vận tốc giới hạn đường ống tham khảo ASHRAE / CIBSE" : "ASHRAE / CIBSE",
     segment_id: seg.segment_id,
     airflow_l_s: seg.airflow_l_s,
     duct_type: seg.duct_type,

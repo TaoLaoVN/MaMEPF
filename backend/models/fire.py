@@ -9,7 +9,7 @@ from .electrical import RegionEnum
 
 class SprinklerRequest(BaseModel):
     region: RegionEnum = RegionEnum.vietnam
-    occupancy_hazard: str = Field(default="OH1", description="LH/OH1/OH2/EH1/EH2")
+    occupancy_hazard: str = Field(default="OH1", description="LH/OH1/OH2/OH3/OH4/EH1/EH2")
     area_protected_m2: float = Field(gt=0)
     ceiling_height_m: float = Field(default=4.0, gt=0)
     sprinkler_coverage_m2: float = Field(default=9.0, gt=0)

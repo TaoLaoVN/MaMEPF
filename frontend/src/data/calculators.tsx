@@ -71,7 +71,7 @@ const voltageDrop: CalculatorConfig = {
   name: "Sụt áp",
   discipline: "Electrical",
   icon: "⚡",
-  standard: "TCVN 7447-5-52 / IEC 60364-5-52",
+  standard: "IEC 60364-5-52",
   blurb: "Sụt áp cho tiết diện cáp đã biết, kèm khuyến nghị nâng cỡ nếu vượt giới hạn theo khu vực.",
   endpoint: "/api/electrical/voltage-drop",
   fields: [
@@ -101,7 +101,7 @@ const maximumDemand: CalculatorConfig = {
   name: "Nhu cầu điện tối đa",
   discipline: "Electrical",
   icon: "⚡",
-  standard: "TCVN / IEE / DEWA / IS 18-1",
+  standard: "IEE / DEWA / IS 18-1",
   blurb: "Nhu cầu điện tối đa và công suất máy phát/máy biến áp khuyến nghị từ bảng tải có tính hệ số đồng thời.",
   endpoint: "/api/electrical/maximum-demand",
   fields: [
@@ -145,7 +145,7 @@ const shortCircuit: CalculatorConfig = {
   name: "Ngắn mạch",
   discipline: "Electrical",
   icon: "⚡",
-  standard: "TCVN 7447-4-43 / IEC 60909",
+  standard: "IEC 60909",
   blurb: "Dòng ngắn mạch dự kiến theo phương pháp tổng trở, kèm kiểm tra nhiệt CPC (adiabatic).",
   endpoint: "/api/electrical/short-circuit",
   fields: [
@@ -174,7 +174,7 @@ const lighting: CalculatorConfig = {
   name: "Thiết kế chiếu sáng",
   discipline: "Electrical",
   icon: "⚡",
-  standard: "TCVN 7114 / QCVN 09 / EN 12464-1",
+  standard: "EN 12464-1",
   blurb: "Số lượng đèn theo phương pháp thông lượng và mật độ công suất chiếu sáng đối chiếu giới hạn LPD theo khu vực.",
   endpoint: "/api/electrical/lighting",
   fields: [
@@ -206,7 +206,7 @@ const pfCorrection: CalculatorConfig = {
   name: "Bù công suất phản kháng",
   discipline: "Electrical",
   icon: "⚡",
-  standard: "TT 39/2015/TT-BCT / IEC 60831",
+  standard: "IEC 60831",
   blurb: "Công suất tụ bù kVAr để đạt hệ số công suất mục tiêu, kèm mức giảm dòng và tiết kiệm.",
   endpoint: "/api/electrical/pf-correction",
   fields: [
@@ -235,7 +235,7 @@ const generator: CalculatorConfig = {
   name: "Chọn công suất máy phát",
   discipline: "Electrical",
   icon: "⚡",
-  standard: "TCVN 9729 / ISO 8528",
+  standard: "ISO 8528",
   blurb: "Công suất máy phát dự phòng/liên tục từ bảng tải, có tính hệ số giảm định mức theo độ cao và nhiệt độ.",
   endpoint: "/api/electrical/generator-sizing",
   fields: [
@@ -280,7 +280,7 @@ const ups: CalculatorConfig = {
   name: "Chọn công suất UPS",
   discipline: "Electrical",
   icon: "⚡",
-  standard: "TCVN 11324 / IEC 62040",
+  standard: "IEC 62040",
   blurb: "Công suất UPS, phương án dự phòng và thời gian tự vận hành của pin từ bảng tải quan trọng.",
   endpoint: "/api/electrical/ups-sizing",
   fields: [
@@ -323,7 +323,7 @@ const panelSchedule: CalculatorConfig = {
   name: "Bảng tủ phân phối",
   discipline: "Electrical",
   icon: "⚡",
-  standard: "TCVN 7447 / BS 7671 / AS 3000",
+  standard: "BS 7671 / AS 3000",
   blurb: "Bảng tinh tổng với tính chọn tiết diện cáp từng mạch và cân bằng pha.",
   endpoint: "/api/electrical/panel-schedule",
   fields: [
@@ -370,7 +370,7 @@ const ductSizing: CalculatorConfig = {
   name: "Chọn tiết diện ống gió",
   discipline: "Mechanical",
   icon: "❄️",
-  standard: "TCVN 5687:2024 / ASHRAE",
+  standard: "ASHRAE",
   blurb: "Chọn tiết diện ống gió theo phương pháp ma sát đơn vị, có giới hạn vận tốc và gradient áp suất tương ứng.",
   endpoint: "/api/mechanical/duct-sizing",
   fields: [
@@ -397,7 +397,7 @@ const heatingLoad: CalculatorConfig = {
   name: "Tải sưởi",
   discipline: "Mechanical",
   icon: "❄️",
-  standard: "TCVN 5687:2024 / EN 12831",
+  standard: "EN 12831",
   blurb: "Tải sưởi không gian từ tổn thất nhiệt vỏ công trình và thông gió tự nhiên chênh lệch nhiệt độ thiết kế.",
   endpoint: "/api/mechanical/heating-load",
   fields: [
@@ -431,7 +431,7 @@ const ventilation: CalculatorConfig = {
   name: "Thông gió",
   discipline: "Mechanical",
   icon: "❄️",
-  standard: "TCVN 5687:2024 / ASHRAE 62.1",
+  standard: "ASHRAE 62.1",
   blurb: "Nhu cầu gió tươi và gió cấp theo số người, số lần trao đổi gió hoặc diện tích sàn.",
   endpoint: "/api/mechanical/ventilation",
   fields: [
@@ -462,7 +462,7 @@ const pipeSizing: CalculatorConfig = {
   name: "Chọn tiết diện ống nước",
   discipline: "Plumbing",
   icon: "🚰",
-  standard: "TCVN 4513:1988 / BS EN 806",
+  standard: "BS EN 806",
   blurb: "Chọn cỡ ống nước theo đơn vị phụ tải (fixture units), có giới hạn vận tốc.",
   endpoint: "/api/plumbing/pipe-sizing",
   fields: [
@@ -488,7 +488,7 @@ const drainageSizing: CalculatorConfig = {
   name: "Chọn tiết diện ống thoát nước",
   discipline: "Plumbing",
   icon: "🚰",
-  standard: "TCVN 4474:1987 / BS EN 12056",
+  standard: "BS EN 12056",
   blurb: "Cỡ ống thoát nước thải hoặc nước mưa theo đơn vị xả hoặc diện tích mái, đảm bảo vận tốc tự rửa.",
   endpoint: "/api/plumbing/drainage-sizing",
   fields: [
@@ -516,7 +516,7 @@ const pumpSizing: CalculatorConfig = {
   name: "Chọn công suất bơm",
   discipline: "Plumbing",
   icon: "🚰",
-  standard: "TCVN 4513:1988 / Darcy-Weisbach",
+  standard: "Darcy-Weisbach",
   blurb: "Cột áp làm việc và công suất động cơ bơm từ lưu lượng, cột áp tĩnh và tổn thất ma sát.",
   endpoint: "/api/plumbing/pump-sizing",
   fields: [
@@ -544,7 +544,7 @@ const hotWater: CalculatorConfig = {
   name: "Hệ thống nước nóng",
   discipline: "Plumbing",
   icon: "🚰",
-  standard: "TCVN 4513:1988 / BS EN 806-3",
+  standard: "BS EN 806-3",
   blurb: "Thể tích bể chứa và công suất máy gia nhiệt cho nước nóng sinh hoạt, có kiểm tra vi khuẩn Legionella.",
   endpoint: "/api/plumbing/hot-water-system",
   fields: [
@@ -573,7 +573,7 @@ const rainwater: CalculatorConfig = {
   name: "Thu gom nước mưa",
   discipline: "Plumbing",
   icon: "🚰",
-  standard: "TCVN 4474:1987 / BS 8515",
+  standard: "BS 8515",
   blurb: "Khối lượng thu được, mức bù nhu cầu và bể chứa từ diện tích mái và lượng mưa.",
   endpoint: "/api/plumbing/rainwater-harvesting",
   fields: [
@@ -603,7 +603,7 @@ const tankSizing: CalculatorConfig = {
   name: "Chọn dung tích bể",
   discipline: "Plumbing",
   icon: "🚰",
-  standard: "TCVN 4513:1988 / BS EN 806",
+  standard: "BS EN 806",
   blurb: "Dung tích chứa nước lạnh và thể tích bể tổng, kèm tính cỡ ống tràn và lưu lượng đỉnh.",
   endpoint: "/api/plumbing/plumbing-tank-sizing",
   fields: [
@@ -646,12 +646,12 @@ const sprinkler: CalculatorConfig = {
   name: "Thiết kế hệ thống Sprinkler",
   discipline: "Fire",
   icon: "🔥",
-  standard: "TCVN 7336:2021 / QCVN 06:2022 / NFPA 13",
+  standard: "NFPA 13",
   blurb: "Lưu lượng thiết kế, lưu lượng hệ thống và cột áp bơm/bể từ cấp nguy hiểm và diện tích bảo vệ.",
   endpoint: "/api/fire/sprinkler",
   fields: [
     regionField,
-    { name: "occupancy_hazard", label: "Cấp nguy hiểm", type: "select", default: "OH1", options: ["LH", "OH1", "OH2", "EH1", "EH2"].map((v) => ({ value: v, label: v })) },
+    { name: "occupancy_hazard", label: "Cấp nguy hiểm", type: "select", default: "OH1", options: ["LH", "OH1", "OH2", "OH3", "OH4", "EH1", "EH2"].map((v) => ({ value: v, label: v })) },
     { name: "area_protected_m2", label: "Diện tích bảo vệ (m²)", type: "number", default: 2500 },
     { name: "ceiling_height_m", label: "Chiều cao trần (m)", type: "number", default: 4, step: 0.5 },
     { name: "hose_allowance_l_min", label: "Phân bổ vòi (L/phút)", type: "number", default: 500 },
@@ -674,7 +674,7 @@ const firePump: CalculatorConfig = {
   name: "Chọn công suất máy bơm PCCC",
   discipline: "Fire",
   icon: "🔥",
-  standard: "TCVN 7336:2021 / TCVN 3890:2023 / NFPA 20",
+  standard: "NFPA 20",
   blurb: "Cột áp làm việc, động cơ và bơm tăng áp từ nhu cầu sprinkler, vòi chữa cháy và họng nước.",
   endpoint: "/api/fire/fire-pump",
   fields: [
@@ -702,7 +702,7 @@ const fireTank: CalculatorConfig = {
   name: "Bể chứa nước PCCC",
   discipline: "Fire",
   icon: "🔥",
-  standard: "QCVN 06:2022 / TCVN 7336:2021 / BS 9251",
+  standard: "BS 9251",
   blurb: "Dung tích nước PCCC, phân khoang và lưu lượng cấp cho thời gian cấp nước yêu cầu.",
   endpoint: "/api/fire/fire-tank",
   fields: [
@@ -729,7 +729,7 @@ const standpipe: CalculatorConfig = {
   name: "Hệ thống ống đứng PCCC",
   discipline: "Fire",
   icon: "🔥",
-  standard: "TCVN 3890:2023 / QCVN 06:2022 / NFPA 14",
+  standard: "NFPA 14",
   blurb: "Lưu lượng, áp suất và đường kính ống đứng ướt/khô theo hạng hệ thống và chiều cao công trình.",
   endpoint: "/api/fire/standpipe",
   fields: [
@@ -751,8 +751,55 @@ const standpipe: CalculatorConfig = {
   }),
 };
 
+const motorStarting: CalculatorConfig = {
+  slug: "motor-starting",
+  name: "Sụt áp khởi động động cơ",
+  discipline: "Electrical",
+  icon: "⚡",
+  standard: "TCVN 7447 / IEC 60364 & TCVN 6627",
+  blurb: "Tính dòng khởi động và sụt áp trên cáp khi khởi động động cơ (DOL, Sao-Tam giác, Khởi động mềm, Biến tần) kèm kiểm tra giới hạn.",
+  endpoint: "/api/electrical/motor-starting",
+  fields: [
+    regionField,
+    { name: "motor_kw", label: "Công suất động cơ (kW)", type: "number", default: 30 },
+    { name: "voltage_v", label: "Điện áp (V)", type: "number", default: 380 },
+    {
+      name: "starting_method",
+      label: "Phương pháp khởi động",
+      type: "select",
+      default: "dol",
+      options: [
+        { value: "dol", label: "Khởi động trực tiếp (DOL, ~6.0 In)" },
+        { value: "star_delta", label: "Sao - Tam giác (Y-Δ, ~2.2 In)" },
+        { value: "soft_starter", label: "Khởi động mềm (Soft Starter, ~3.0 In)" },
+        { value: "vfd", label: "Biến tần (VFD, ~1.1 In)" },
+      ],
+    },
+    { name: "conductor_size_mm2", label: "Tiết diện cáp (mm²)", type: "number", default: 25 },
+    { name: "cable_length_m", label: "Chiều dài cáp (m)", type: "number", default: 50 },
+    { name: "cable_type", label: "Loại cáp", type: "select", default: "XLPE_CU", options: [{ value: "XLPE_CU", label: "Cáp đồng XLPE" }, { value: "PVC_CU", label: "Cáp đồng PVC" }] },
+    { name: "max_starting_vd_pct", label: "Giới hạn sụt áp khởi động (%)", type: "number", default: 10 },
+  ],
+  result: (d) => ({
+    headline: {
+      label: "Sụt áp lúc khởi động",
+      value: <span className={d.starting_compliant ? "text-success" : "text-danger"}>{n(d.starting_vd_pct)}%</span>,
+      unit: `/ ${n(d.starting_vd_v)} V`,
+    },
+    badge: { ok: Boolean(d.starting_compliant && d.running_compliant), text: d.starting_compliant ? "Đạt điều kiện khởi động" : "Sụt áp khởi động quá lớn" },
+    stats: [
+      { label: "Dòng khởi động (Istart)", value: n(d.starting_current_a), unit: "A" },
+      { label: "Dòng định mức (In)", value: n(d.rated_current_a), unit: "A" },
+      { label: "Sụt áp khi chạy (Vd run)", value: `${n(d.running_vd_pct)}%`, unit: `(${n(d.running_vd_v)} V)` },
+      { label: "Phương pháp", value: String(d.starting_method_name ?? "") },
+      ...(d.recommended_size_mm2 ? [{ label: "Đề xuất nâng cáp lên", value: n(d.recommended_size_mm2), unit: "mm²" }] : []),
+    ],
+    note: String(d.standard_reference ?? ""),
+  }),
+};
+
 export const ELECTRICAL_CALCS: CalculatorConfig[] = [
-  voltageDrop, maximumDemand, shortCircuit, lighting, pfCorrection, generator, ups, panelSchedule,
+  voltageDrop, motorStarting, maximumDemand, shortCircuit, lighting, pfCorrection, generator, ups, panelSchedule,
 ];
 const FIRE_CALCS: CalculatorConfig[] = [sprinkler, firePump, fireTank, standpipe];
 const MECHANICAL_CALCS: CalculatorConfig[] = [ductSizing, heatingLoad, ventilation];
