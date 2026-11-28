@@ -5,7 +5,6 @@ Supports all 4 MaMEPF regions with appropriate design conditions.
 """
 
 import json
-import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional

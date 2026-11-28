@@ -5,12 +5,11 @@ and verifies against limits (typically <= 10-15% during starting).
 Supports DOL, Star-Delta, Soft Starter, and VFD methods.
 """
 
+import math
 from dataclasses import dataclass
 from typing import Optional
-import math
 
 from ..adapters_factory import get_electrical_adapter
-
 
 STARTING_METHODS = {
     "dol": {
@@ -120,7 +119,7 @@ def calculate_motor_starting(inp: MotorStartingInput) -> MotorStartingResult:
         starting_vd_pct=round(vd_start_pct, 2),
         starting_compliant=starting_compliant,
         running_compliant=running_compliant,
-        standard_reference=f"TCVN 7447 / IEC 60364 & TCVN 6627 (Động cơ điện quay)",
+        standard_reference="TCVN 7447 / IEC 60364 & TCVN 6627 (Động cơ điện quay)",
     )
 
     # Upsize recommendation if non-compliant
