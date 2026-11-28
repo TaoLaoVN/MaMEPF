@@ -88,6 +88,12 @@ pip-audit sạch, CI (`.github/workflows/ci.yml`: ruff + pytest + lint/build fro
 - v2.2.0 (code 4), release notes `RELEASE-NOTES-v2.2.0.md`, icon mới (M, khung tròn, lưới blueprint).
 - Chưa thấy test tự động riêng cho các tính năng UX này (chỉ có parity/specs test); xem backlog.
 
+### Phase 8 — Hệ Solar và Công cụ ưa thích (28/11/2026) — mã xong, chưa phát hành
+- Hệ **Solar** (web, Android, backend `/api/solar/*`): công suất hệ pin, ghép chuỗi pin–inverter, cáp DC (chỉ sụt áp), pin lưu trữ, hoàn vốn giản đơn. Ba bộ máy TS/Python/Kotlin đối chiếu chung `backend/tests/solar_fixtures.json` (sinh bằng `android-native/tools/gen-solar-fixtures.ts`).
+- **Giới hạn:** đây là công cụ tính sơ bộ. Giá trị mặc định (PSH, PR, DC/AC, giá điện, thông số tấm pin/inverter), điều kiện cầu chì chuỗi (1,5–2,4 × Isc, từ 3 chuỗi) và ρ = 0,0225 **chưa đối chiếu với văn bản tiêu chuẩn**; chưa kiểm tra khả năng tải dòng cáp PV; chưa có công cụ chống sét/tiếp địa phía PV.
+- **Công cụ ưa thích:** ngôi sao ở danh sách và đầu trang công cụ; mục ghim ở đầu trang chủ. Lưu trên thiết bị (web: khóa `mame:favorites`, nằm trong tệp sao lưu `.mame`).
+- Chưa tăng `versionCode`/`versionName`; mô tả Play Store chưa nhắc Solar.
+
 ## 5. Việc còn lại (ưu tiên giảm dần)
 
 ### A. Dọn nợ kỹ thuật — đã làm 14/11/2026 (trừ mục 4)

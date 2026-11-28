@@ -133,7 +133,7 @@ private fun friendlyMessage(spec: CalcSpec, message: String): String {
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
-fun CalculatorScreen(spec: CalcSpec, onBack: () -> Unit) {
+fun CalculatorScreen(spec: CalcSpec, favoriteAction: @Composable () -> Unit = {}, onBack: () -> Unit) {
     val context = LocalContext.current
     val store = remember { CalcStore(context) }
     val saved = remember(spec.id) { store.loadInputs(spec.id) }
@@ -265,6 +265,7 @@ fun CalculatorScreen(spec: CalcSpec, onBack: () -> Unit) {
                 title = { Text(spec.title, fontWeight = FontWeight.Bold, fontSize = 18.sp) },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Quay lại") } },
                 actions = {
+                    favoriteAction()
                     IconButton(onClick = {
                         val before = currentInputs()
                         applyInputs(SavedInputs(emptyMap(), emptyList()))

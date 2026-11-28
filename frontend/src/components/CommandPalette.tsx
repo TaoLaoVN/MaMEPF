@@ -61,6 +61,7 @@ export default function CommandPalette({ isOpen, onClose }: Props) {
     Mechanical: "bg-cyan-500/10 text-cyan-600 border-cyan-500/30",
     Plumbing: "bg-blue-500/10 text-blue-600 border-blue-500/30",
     Fire: "bg-rose-500/10 text-rose-600 border-rose-500/30",
+    Solar: "bg-orange-500/10 text-orange-600 border-orange-500/30",
     Reports: "bg-purple-500/10 text-purple-600 border-purple-500/30",
   };
 

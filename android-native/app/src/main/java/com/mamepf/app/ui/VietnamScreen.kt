@@ -125,7 +125,7 @@ private val ALL_NUMBERS = MAIN_NUMBERS + GEOMETRY + BREAKER + EARTHING + ASSUMPT
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun VietnamScreen(engine: VietnamEngine, onBack: () -> Unit) {
+fun VietnamScreen(engine: VietnamEngine, favoriteAction: @Composable () -> Unit = {}, onBack: () -> Unit) {
     val catalog = remember { VietnamCatalog(engine.d) }
     val values = remember { mutableStateMapOf<String, String>().apply { ALL_NUMBERS.forEach { put(it.key, it.default) } } }
     val choices = remember {
@@ -201,6 +201,7 @@ fun VietnamScreen(engine: VietnamEngine, onBack: () -> Unit) {
                 title = { Text("Chọn dây dẫn & CB", fontWeight = FontWeight.Bold, fontSize = 18.sp) },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Quay lại") } },
                 actions = {
+                    favoriteAction()
                     IconButton(onClick = {
                         values.clear()
                         ALL_NUMBERS.forEach { values[it.key] = it.default }

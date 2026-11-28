@@ -1,7 +1,9 @@
-import { ArrowUpRight, ChevronRight, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
+import FavoriteButton from "../components/FavoriteButton.tsx";
+import ToolList from "../components/ToolList.tsx";
 import { Badge, Card } from "../components/ui.tsx";
 import { DISCIPLINE_ICONS } from "../data/disciplineIcons.ts";
 import { DISCIPLINE_LABELS, DISCIPLINE_META, DISCIPLINES, MODULES } from "../data/modules.ts";
@@ -35,7 +37,7 @@ function WebModules() {
       <header className={OFFLINE ? "mb-6 max-w-2xl md:mb-8" : "mb-8 max-w-2xl"}>
         <h1 className={OFFLINE ? "text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl" : "text-3xl font-bold tracking-tight sm:text-4xl"}>Các công cụ tính toán</h1>
         <p className={OFFLINE ? "mt-2 text-sm text-muted md:mt-3 md:text-base" : "mt-3 text-muted"}>
-          Máy tính có dẫn chiếu tiêu chuẩn cho điện, HVAC, nước và PCCC, bao gồm cả tính chọn tiết diện cáp theo điện Việt Nam.
+          Máy tính có dẫn chiếu tiêu chuẩn cho điện, HVAC, nước, PCCC và điện mặt trời, bao gồm cả tính chọn tiết diện cáp theo điện Việt Nam.
         </p>
       </header>
 
@@ -75,13 +77,17 @@ function WebModules() {
               </div>
               <h3 className="mt-3 font-bold">{m.nameVi}</h3>
               <p className="mt-1 text-sm text-muted">{m.standard}</p>
-              <div className="mt-auto pt-3 text-xs text-muted">{DISCIPLINE_LABELS[m.discipline]}</div>
+              <div className="mt-auto pr-12 pt-3 text-xs text-muted">{DISCIPLINE_LABELS[m.discipline]}</div>
             </Card>
           );
+          // Ngôi sao nằm ngoài Link để không lồng nút trong liên kết.
           return live ? (
-            <Link key={m.id} to={m.path!}>
-              {inner}
-            </Link>
+            <div key={m.id} className="relative">
+              <Link to={m.path!} className="block h-full">
+                {inner}
+              </Link>
+              <FavoriteButton path={m.path!} className="absolute bottom-2 right-2" />
+            </div>
           ) : (
             <div key={m.id}>{inner}</div>
           );
@@ -139,28 +145,7 @@ function AndroidModules() {
             {!discipline && (
               <h2 className="mb-1 mt-2 text-xs font-semibold uppercase tracking-wide text-muted">{DISCIPLINE_LABELS[g.discipline]}</h2>
             )}
-            <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
-              {g.items.map((m) => {
-                const Icon = DISCIPLINE_ICONS[m.discipline];
-                return (
-                  <li key={m.id}>
-                    <Link to={m.path!} className="flex min-h-[4.25rem] items-center gap-3 px-3 py-2 active:bg-surface-2">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand">
-                        <Icon size={20} />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-2">
-                          <span className="truncate text-sm font-semibold">{m.nameVi}</span>
-                          {m.tcvn && <Badge tone="brand">TCVN</Badge>}
-                        </span>
-                        <span className="mt-0.5 block truncate text-xs text-muted">{m.standard}</span>
-                      </span>
-                      <ChevronRight size={18} className="shrink-0 text-muted" />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <ToolList items={g.items} />
           </section>
         ),
       )}

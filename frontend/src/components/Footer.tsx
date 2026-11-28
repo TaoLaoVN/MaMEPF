@@ -14,7 +14,7 @@ export default function Footer() {
             </span>
           </div>
           <p className="mt-2 max-w-sm text-sm text-muted">
-            Tính toán MEP có dẫn chiếu tiêu chuẩn cho điện, HVAC, nước và PCCC.
+            Tính toán MEP có dẫn chiếu tiêu chuẩn cho điện, HVAC, nước, PCCC và điện mặt trời.
           </p>
         </div>
         <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm">

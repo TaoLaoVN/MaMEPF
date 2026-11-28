@@ -1,0 +1,927 @@
+[
+ {
+  "tool": "pv_sizing",
+  "payload": {
+   "monthly_consumption_kwh": 600,
+   "offset_pct": 80,
+   "peak_sun_hours": 4.2,
+   "performance_ratio": 0.78,
+   "panel_wp": 580,
+   "panel_area_m2": 2.58,
+   "spacing_factor": 1.3,
+   "available_area_m2": 60,
+   "dc_ac_ratio": 1.2
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Ước tính theo giờ nắng đỉnh (PSH) và hiệu suất hệ thống",
+   "required_kwp": 4.82,
+   "num_panels": 9,
+   "installed_kwp": 5.22,
+   "inverter_kw_ac": 4.35,
+   "roof_area_needed_m2": 30.2,
+   "area_checked": true,
+   "area_ok": true,
+   "max_panels_on_roof": 17,
+   "daily_yield_kwh": 17.1,
+   "monthly_yield_kwh": 520,
+   "annual_yield_kwh": 6242,
+   "coverage_pct": 86.7,
+   "warnings": [
+    "Giờ nắng đỉnh và hiệu suất hệ thống phải lấy theo vị trí, hướng và độ nghiêng thực tế."
+   ]
+  }
+ },
+ {
+  "tool": "pv_sizing",
+  "payload": {
+   "monthly_consumption_kwh": 600,
+   "offset_pct": 80,
+   "peak_sun_hours": 4.2,
+   "performance_ratio": 0.78,
+   "panel_wp": 580,
+   "panel_area_m2": 2.58,
+   "spacing_factor": 1.3,
+   "available_area_m2": 0,
+   "dc_ac_ratio": 1.2
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Ước tính theo giờ nắng đỉnh (PSH) và hiệu suất hệ thống",
+   "required_kwp": 4.82,
+   "num_panels": 9,
+   "installed_kwp": 5.22,
+   "inverter_kw_ac": 4.35,
+   "roof_area_needed_m2": 30.2,
+   "area_checked": false,
+   "area_ok": true,
+   "max_panels_on_roof": null,
+   "daily_yield_kwh": 17.1,
+   "monthly_yield_kwh": 520,
+   "annual_yield_kwh": 6242,
+   "coverage_pct": 86.7,
+   "warnings": [
+    "Chưa kiểm tra diện tích mái (đang để 0).",
+    "Giờ nắng đỉnh và hiệu suất hệ thống phải lấy theo vị trí, hướng và độ nghiêng thực tế."
+   ]
+  }
+ },
+ {
+  "tool": "pv_sizing",
+  "payload": {
+   "monthly_consumption_kwh": 600,
+   "offset_pct": 80,
+   "peak_sun_hours": 4.2,
+   "performance_ratio": 0.78,
+   "panel_wp": 580,
+   "panel_area_m2": 2.58,
+   "spacing_factor": 1.3,
+   "available_area_m2": 10,
+   "dc_ac_ratio": 1.2
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Ước tính theo giờ nắng đỉnh (PSH) và hiệu suất hệ thống",
+   "required_kwp": 4.82,
+   "num_panels": 9,
+   "installed_kwp": 5.22,
+   "inverter_kw_ac": 4.35,
+   "roof_area_needed_m2": 30.2,
+   "area_checked": true,
+   "area_ok": false,
+   "max_panels_on_roof": 2,
+   "daily_yield_kwh": 17.1,
+   "monthly_yield_kwh": 520,
+   "annual_yield_kwh": 6242,
+   "coverage_pct": 86.7,
+   "warnings": [
+    "Diện tích mái không đủ: chỉ lắp được khoảng 2 tấm.",
+    "Giờ nắng đỉnh và hiệu suất hệ thống phải lấy theo vị trí, hướng và độ nghiêng thực tế."
+   ]
+  }
+ },
+ {
+  "tool": "pv_sizing",
+  "payload": {
+   "monthly_consumption_kwh": 12500,
+   "offset_pct": 150,
+   "peak_sun_hours": 3.2,
+   "performance_ratio": 0.78,
+   "panel_wp": 450,
+   "panel_area_m2": 2.58,
+   "spacing_factor": 1.3,
+   "available_area_m2": 60,
+   "dc_ac_ratio": 1.2
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Ước tính theo giờ nắng đỉnh (PSH) và hiệu suất hệ thống",
+   "required_kwp": 246.97,
+   "num_panels": 549,
+   "installed_kwp": 247.05,
+   "inverter_kw_ac": 205.88,
+   "roof_area_needed_m2": 1841.3,
+   "area_checked": true,
+   "area_ok": false,
+   "max_panels_on_roof": 17,
+   "daily_yield_kwh": 616.6,
+   "monthly_yield_kwh": 18756,
+   "annual_yield_kwh": 225072,
+   "coverage_pct": 150,
+   "warnings": [
+    "Diện tích mái không đủ: chỉ lắp được khoảng 17 tấm.",
+    "Giờ nắng đỉnh và hiệu suất hệ thống phải lấy theo vị trí, hướng và độ nghiêng thực tế."
+   ]
+  }
+ },
+ {
+  "tool": "pv_sizing",
+  "payload": {
+   "monthly_consumption_kwh": 1,
+   "offset_pct": 80,
+   "peak_sun_hours": 4.2,
+   "performance_ratio": 0.78,
+   "panel_wp": 580,
+   "panel_area_m2": 2.58,
+   "spacing_factor": 1,
+   "available_area_m2": 60,
+   "dc_ac_ratio": 1.2
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Ước tính theo giờ nắng đỉnh (PSH) và hiệu suất hệ thống",
+   "required_kwp": 0.01,
+   "num_panels": 1,
+   "installed_kwp": 0.58,
+   "inverter_kw_ac": 0.48,
+   "roof_area_needed_m2": 2.6,
+   "area_checked": true,
+   "area_ok": true,
+   "max_panels_on_roof": 23,
+   "daily_yield_kwh": 1.9,
+   "monthly_yield_kwh": 58,
+   "annual_yield_kwh": 694,
+   "coverage_pct": 5779.4,
+   "warnings": [
+    "Giờ nắng đỉnh và hiệu suất hệ thống phải lấy theo vị trí, hướng và độ nghiêng thực tế."
+   ]
+  }
+ },
+ {
+  "tool": "string_sizing",
+  "payload": {
+   "module_voc_v": 51.6,
+   "module_vmp_v": 43.2,
+   "module_isc_a": 14.3,
+   "module_imp_a": 13.45,
+   "voc_temp_coeff_pct": -0.25,
+   "vmp_temp_coeff_pct": -0.3,
+   "isc_temp_coeff_pct": 0.045,
+   "module_max_fuse_a": 30,
+   "cell_temp_min_c": 10,
+   "cell_temp_max_c": 70,
+   "inverter_max_dc_v": 1100,
+   "mppt_min_v": 200,
+   "mppt_max_v": 1000,
+   "mppt_max_current_a": 32,
+   "mppt_max_isc_a": 40,
+   "modules_per_string": 16,
+   "strings_per_mppt": 2
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Tham khảo IEC 62548",
+   "voc_cold_v": 856.6,
+   "vmp_hot_v": 597.9,
+   "vmp_cold_v": 722.3,
+   "operating_current_a": 26.9,
+   "short_circuit_current_a": 29.18,
+   "voc_ok": true,
+   "mppt_low_ok": true,
+   "mppt_high_ok": true,
+   "current_ok": true,
+   "isc_ok": true,
+   "compliant": true,
+   "min_modules_per_string": 6,
+   "max_modules_per_string": 20,
+   "max_strings_per_mppt": 2,
+   "fuse_required": false,
+   "fuse_min_a": 21.5,
+   "fuse_max_a": 30,
+   "warnings": [
+    "Đối chiếu thông số với datasheet tấm pin và inverter; chưa xét tấm hai mặt (bifacial)."
+   ]
+  }
+ },
+ {
+  "tool": "string_sizing",
+  "payload": {
+   "module_voc_v": 51.6,
+   "module_vmp_v": 43.2,
+   "module_isc_a": 14.3,
+   "module_imp_a": 13.45,
+   "voc_temp_coeff_pct": -0.25,
+   "vmp_temp_coeff_pct": -0.3,
+   "isc_temp_coeff_pct": 0.045,
+   "module_max_fuse_a": 30,
+   "cell_temp_min_c": 10,
+   "cell_temp_max_c": 70,
+   "inverter_max_dc_v": 1100,
+   "mppt_min_v": 200,
+   "mppt_max_v": 1000,
+   "mppt_max_current_a": 32,
+   "mppt_max_isc_a": 40,
+   "modules_per_string": 22,
+   "strings_per_mppt": 2
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Tham khảo IEC 62548",
+   "voc_cold_v": 1177.8,
+   "vmp_hot_v": 822.1,
+   "vmp_cold_v": 993.2,
+   "operating_current_a": 26.9,
+   "short_circuit_current_a": 29.18,
+   "voc_ok": false,
+   "mppt_low_ok": true,
+   "mppt_high_ok": true,
+   "current_ok": true,
+   "isc_ok": true,
+   "compliant": false,
+   "min_modules_per_string": 6,
+   "max_modules_per_string": 20,
+   "max_strings_per_mppt": 2,
+   "fuse_required": false,
+   "fuse_min_a": 21.5,
+   "fuse_max_a": 30,
+   "warnings": [
+    "Voc ở nhiệt độ thấp nhất vượt điện áp DC tối đa: có thể làm hỏng inverter. Giảm số tấm trong chuỗi.",
+    "Đối chiếu thông số với datasheet tấm pin và inverter; chưa xét tấm hai mặt (bifacial)."
+   ]
+  }
+ },
+ {
+  "tool": "string_sizing",
+  "payload": {
+   "module_voc_v": 51.6,
+   "module_vmp_v": 43.2,
+   "module_isc_a": 14.3,
+   "module_imp_a": 13.45,
+   "voc_temp_coeff_pct": -0.25,
+   "vmp_temp_coeff_pct": -0.3,
+   "isc_temp_coeff_pct": 0.045,
+   "module_max_fuse_a": 30,
+   "cell_temp_min_c": 10,
+   "cell_temp_max_c": 70,
+   "inverter_max_dc_v": 1100,
+   "mppt_min_v": 200,
+   "mppt_max_v": 1000,
+   "mppt_max_current_a": 32,
+   "mppt_max_isc_a": 40,
+   "modules_per_string": 4,
+   "strings_per_mppt": 2
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Tham khảo IEC 62548",
+   "voc_cold_v": 214.1,
+   "vmp_hot_v": 149.5,
+   "vmp_cold_v": 180.6,
+   "operating_current_a": 26.9,
+   "short_circuit_current_a": 29.18,
+   "voc_ok": true,
+   "mppt_low_ok": false,
+   "mppt_high_ok": true,
+   "current_ok": true,
+   "isc_ok": true,
+   "compliant": false,
+   "min_modules_per_string": 6,
+   "max_modules_per_string": 20,
+   "max_strings_per_mppt": 2,
+   "fuse_required": false,
+   "fuse_min_a": 21.5,
+   "fuse_max_a": 30,
+   "warnings": [
+    "Vmp lúc pin nóng thấp hơn dải MPPT. Tăng số tấm trong chuỗi.",
+    "Đối chiếu thông số với datasheet tấm pin và inverter; chưa xét tấm hai mặt (bifacial)."
+   ]
+  }
+ },
+ {
+  "tool": "string_sizing",
+  "payload": {
+   "module_voc_v": 51.6,
+   "module_vmp_v": 43.2,
+   "module_isc_a": 14.3,
+   "module_imp_a": 13.45,
+   "voc_temp_coeff_pct": -0.25,
+   "vmp_temp_coeff_pct": -0.3,
+   "isc_temp_coeff_pct": 0.045,
+   "module_max_fuse_a": 30,
+   "cell_temp_min_c": 10,
+   "cell_temp_max_c": 70,
+   "inverter_max_dc_v": 1100,
+   "mppt_min_v": 200,
+   "mppt_max_v": 1000,
+   "mppt_max_current_a": 32,
+   "mppt_max_isc_a": 40,
+   "modules_per_string": 16,
+   "strings_per_mppt": 4
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Tham khảo IEC 62548",
+   "voc_cold_v": 856.6,
+   "vmp_hot_v": 597.9,
+   "vmp_cold_v": 722.3,
+   "operating_current_a": 53.8,
+   "short_circuit_current_a": 58.36,
+   "voc_ok": true,
+   "mppt_low_ok": true,
+   "mppt_high_ok": true,
+   "current_ok": false,
+   "isc_ok": false,
+   "compliant": false,
+   "min_modules_per_string": 6,
+   "max_modules_per_string": 20,
+   "max_strings_per_mppt": 2,
+   "fuse_required": true,
+   "fuse_min_a": 21.5,
+   "fuse_max_a": 30,
+   "warnings": [
+    "Dòng làm việc vượt dòng tối đa của MPPT: inverter sẽ cắt giảm công suất. Giảm số chuỗi.",
+    "Dòng ngắn mạch vượt giới hạn của MPPT. Giảm số chuỗi.",
+    "Đối chiếu thông số với datasheet tấm pin và inverter; chưa xét tấm hai mặt (bifacial)."
+   ]
+  }
+ },
+ {
+  "tool": "string_sizing",
+  "payload": {
+   "module_voc_v": 51.6,
+   "module_vmp_v": 43.2,
+   "module_isc_a": 14.3,
+   "module_imp_a": 13.45,
+   "voc_temp_coeff_pct": -0.25,
+   "vmp_temp_coeff_pct": -0.3,
+   "isc_temp_coeff_pct": 0.045,
+   "module_max_fuse_a": 20,
+   "cell_temp_min_c": 10,
+   "cell_temp_max_c": 70,
+   "inverter_max_dc_v": 1100,
+   "mppt_min_v": 200,
+   "mppt_max_v": 1000,
+   "mppt_max_current_a": 32,
+   "mppt_max_isc_a": 40,
+   "modules_per_string": 16,
+   "strings_per_mppt": 3
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Tham khảo IEC 62548",
+   "voc_cold_v": 856.6,
+   "vmp_hot_v": 597.9,
+   "vmp_cold_v": 722.3,
+   "operating_current_a": 40.35,
+   "short_circuit_current_a": 43.77,
+   "voc_ok": true,
+   "mppt_low_ok": true,
+   "mppt_high_ok": true,
+   "current_ok": false,
+   "isc_ok": false,
+   "compliant": false,
+   "min_modules_per_string": 6,
+   "max_modules_per_string": 20,
+   "max_strings_per_mppt": 2,
+   "fuse_required": true,
+   "fuse_min_a": 21.5,
+   "fuse_max_a": 20,
+   "warnings": [
+    "Dòng làm việc vượt dòng tối đa của MPPT: inverter sẽ cắt giảm công suất. Giảm số chuỗi.",
+    "Dòng ngắn mạch vượt giới hạn của MPPT. Giảm số chuỗi.",
+    "Không có cỡ cầu chì chuỗi thỏa đồng thời 1,5·Isc và giới hạn cầu chì của tấm pin.",
+    "Đối chiếu thông số với datasheet tấm pin và inverter; chưa xét tấm hai mặt (bifacial)."
+   ]
+  }
+ },
+ {
+  "tool": "string_sizing",
+  "payload": {
+   "module_voc_v": 51.6,
+   "module_vmp_v": 43.2,
+   "module_isc_a": 14.3,
+   "module_imp_a": 13.45,
+   "voc_temp_coeff_pct": -0.25,
+   "vmp_temp_coeff_pct": -0.3,
+   "isc_temp_coeff_pct": 0.045,
+   "module_max_fuse_a": 30,
+   "cell_temp_min_c": 10,
+   "cell_temp_max_c": 70,
+   "inverter_max_dc_v": 250,
+   "mppt_min_v": 240,
+   "mppt_max_v": 245,
+   "mppt_max_current_a": 32,
+   "mppt_max_isc_a": 40,
+   "modules_per_string": 16,
+   "strings_per_mppt": 2
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Tham khảo IEC 62548",
+   "voc_cold_v": 856.6,
+   "vmp_hot_v": 597.9,
+   "vmp_cold_v": 722.3,
+   "operating_current_a": 26.9,
+   "short_circuit_current_a": 29.18,
+   "voc_ok": false,
+   "mppt_low_ok": true,
+   "mppt_high_ok": false,
+   "current_ok": true,
+   "isc_ok": true,
+   "compliant": false,
+   "min_modules_per_string": 7,
+   "max_modules_per_string": 4,
+   "max_strings_per_mppt": 2,
+   "fuse_required": false,
+   "fuse_min_a": 21.5,
+   "fuse_max_a": 30,
+   "warnings": [
+    "Voc ở nhiệt độ thấp nhất vượt điện áp DC tối đa: có thể làm hỏng inverter. Giảm số tấm trong chuỗi.",
+    "Vmp lúc pin lạnh cao hơn dải MPPT. Giảm số tấm trong chuỗi.",
+    "Không có số tấm mỗi chuỗi nào phù hợp với inverter này.",
+    "Đối chiếu thông số với datasheet tấm pin và inverter; chưa xét tấm hai mặt (bifacial)."
+   ]
+  }
+ },
+ {
+  "tool": "dc_cable",
+  "payload": {
+   "current_a": 13.45,
+   "voltage_v": 691,
+   "length_m": 30,
+   "cable_size_mm2": 4,
+   "max_drop_pct": 1
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Sụt áp DC, ρ đồng = 0,0225 Ω·mm²/m",
+   "voltage_drop_v": 4.54,
+   "voltage_drop_pct": 0.66,
+   "voltage_drop_limit_pct": 1,
+   "compliant": true,
+   "power_loss_w": 61.1,
+   "min_size_calc_mm2": 2.63,
+   "recommended_size_mm2": 4,
+   "warnings": [
+    "Chỉ kiểm tra sụt áp. Chưa kiểm tra khả năng tải dòng của cáp PV theo nhiệt độ và cách lắp đặt."
+   ]
+  }
+ },
+ {
+  "tool": "dc_cable",
+  "payload": {
+   "current_a": 13.45,
+   "voltage_v": 691,
+   "length_m": 250,
+   "cable_size_mm2": 2.5,
+   "max_drop_pct": 1
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Sụt áp DC, ρ đồng = 0,0225 Ω·mm²/m",
+   "voltage_drop_v": 60.53,
+   "voltage_drop_pct": 8.76,
+   "voltage_drop_limit_pct": 1,
+   "compliant": false,
+   "power_loss_w": 814.1,
+   "min_size_calc_mm2": 21.9,
+   "recommended_size_mm2": 25,
+   "warnings": [
+    "Chỉ kiểm tra sụt áp. Chưa kiểm tra khả năng tải dòng của cáp PV theo nhiệt độ và cách lắp đặt."
+   ]
+  }
+ },
+ {
+  "tool": "dc_cable",
+  "payload": {
+   "current_a": 300,
+   "voltage_v": 48,
+   "length_m": 50,
+   "cable_size_mm2": 4,
+   "max_drop_pct": 1
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Sụt áp DC, ρ đồng = 0,0225 Ω·mm²/m",
+   "voltage_drop_v": 168.75,
+   "voltage_drop_pct": 351.56,
+   "voltage_drop_limit_pct": 1,
+   "compliant": false,
+   "power_loss_w": 50625,
+   "min_size_calc_mm2": 1406.25,
+   "recommended_size_mm2": null,
+   "warnings": [
+    "Vượt dải tiết diện của công cụ: chia nhỏ mạch hoặc nâng điện áp chuỗi.",
+    "Chỉ kiểm tra sụt áp. Chưa kiểm tra khả năng tải dòng của cáp PV theo nhiệt độ và cách lắp đặt."
+   ]
+  }
+ },
+ {
+  "tool": "battery",
+  "payload": {
+   "daily_backup_kwh": 10,
+   "autonomy_days": 1,
+   "depth_of_discharge": 0.9,
+   "efficiency": 0.92,
+   "battery_voltage_v": 51.2,
+   "module_kwh": 5.12,
+   "module_max_kw": 2.5,
+   "peak_load_kw": 5
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Cân bằng năng lượng và công suất",
+   "required_capacity_kwh": 12.08,
+   "modules_by_energy": 3,
+   "modules_by_power": 2,
+   "num_modules": 3,
+   "installed_capacity_kwh": 15.36,
+   "usable_energy_kwh": 12.72,
+   "capacity_ah": 300,
+   "peak_discharge_current_a": 106.1,
+   "warnings": [
+    "Kiểm tra dòng sạc/xả, số bộ ghép song song tối đa và khả năng tương thích inverter theo nhà sản xuất."
+   ]
+  }
+ },
+ {
+  "tool": "battery",
+  "payload": {
+   "daily_backup_kwh": 10,
+   "autonomy_days": 1,
+   "depth_of_discharge": 0.9,
+   "efficiency": 0.92,
+   "battery_voltage_v": 51.2,
+   "module_kwh": 5.12,
+   "module_max_kw": 2.5,
+   "peak_load_kw": 20
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Cân bằng năng lượng và công suất",
+   "required_capacity_kwh": 12.08,
+   "modules_by_energy": 3,
+   "modules_by_power": 8,
+   "num_modules": 8,
+   "installed_capacity_kwh": 40.96,
+   "usable_energy_kwh": 33.91,
+   "capacity_ah": 800,
+   "peak_discharge_current_a": 424.6,
+   "warnings": [
+    "Số bộ pin do công suất đỉnh quyết định, không phải do dung lượng.",
+    "Kiểm tra dòng sạc/xả, số bộ ghép song song tối đa và khả năng tương thích inverter theo nhà sản xuất."
+   ]
+  }
+ },
+ {
+  "tool": "battery",
+  "payload": {
+   "daily_backup_kwh": 85,
+   "autonomy_days": 2.5,
+   "depth_of_discharge": 0.9,
+   "efficiency": 0.92,
+   "battery_voltage_v": 400,
+   "module_kwh": 5.12,
+   "module_max_kw": 2.5,
+   "peak_load_kw": 5
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Cân bằng năng lượng và công suất",
+   "required_capacity_kwh": 256.64,
+   "modules_by_energy": 51,
+   "modules_by_power": 2,
+   "num_modules": 51,
+   "installed_capacity_kwh": 261.12,
+   "usable_energy_kwh": 216.21,
+   "capacity_ah": 653,
+   "peak_discharge_current_a": 13.6,
+   "warnings": [
+    "Kiểm tra dòng sạc/xả, số bộ ghép song song tối đa và khả năng tương thích inverter theo nhà sản xuất."
+   ]
+  }
+ },
+ {
+  "tool": "payback",
+  "payload": {
+   "system_kwp": 10,
+   "specific_yield_kwh_kwp": 1300,
+   "investment_million_vnd": 110,
+   "self_consumption_pct": 80,
+   "tariff_vnd_kwh": 2500,
+   "export_price_vnd_kwh": 0,
+   "om_pct_per_year": 1,
+   "degradation_pct_per_year": 0.5,
+   "tariff_escalation_pct": 3,
+   "analysis_years": 25
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Hoàn vốn giản đơn, không chiết khấu",
+   "first_year_yield_kwh": 13000,
+   "total_yield_kwh": 306227,
+   "first_year_net_million_vnd": 24.9,
+   "total_net_profit_million_vnd": 748.88,
+   "payback_reached": true,
+   "payback_years": 4.2,
+   "analysis_years": 25,
+   "warnings": [
+    "Giá điện, giá bán điện dư và suất đầu tư do bạn nhập; kiểm tra quy định hiện hành.",
+    "Chưa tính chiết khấu dòng tiền, lãi vay, thuế và chi phí thay inverter hoặc pin."
+   ]
+  }
+ },
+ {
+  "tool": "payback",
+  "payload": {
+   "system_kwp": 10,
+   "specific_yield_kwh_kwp": 1300,
+   "investment_million_vnd": 110,
+   "self_consumption_pct": 30,
+   "tariff_vnd_kwh": 2500,
+   "export_price_vnd_kwh": 671,
+   "om_pct_per_year": 1,
+   "degradation_pct_per_year": 0.5,
+   "tariff_escalation_pct": 3,
+   "analysis_years": 25
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Hoàn vốn giản đơn, không chiết khấu",
+   "first_year_yield_kwh": 13000,
+   "total_yield_kwh": 306227,
+   "first_year_net_million_vnd": 14.76,
+   "total_net_profit_million_vnd": 338.73,
+   "payback_reached": true,
+   "payback_years": 7.1,
+   "analysis_years": 25,
+   "warnings": [
+    "Giá điện, giá bán điện dư và suất đầu tư do bạn nhập; kiểm tra quy định hiện hành.",
+    "Chưa tính chiết khấu dòng tiền, lãi vay, thuế và chi phí thay inverter hoặc pin."
+   ]
+  }
+ },
+ {
+  "tool": "payback",
+  "payload": {
+   "system_kwp": 10,
+   "specific_yield_kwh_kwp": 1300,
+   "investment_million_vnd": 110,
+   "self_consumption_pct": 80,
+   "tariff_vnd_kwh": 100,
+   "export_price_vnd_kwh": 0,
+   "om_pct_per_year": 1,
+   "degradation_pct_per_year": 0.5,
+   "tariff_escalation_pct": 3,
+   "analysis_years": 25
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Hoàn vốn giản đơn, không chiết khấu",
+   "first_year_yield_kwh": 13000,
+   "total_yield_kwh": 306227,
+   "first_year_net_million_vnd": -0.06,
+   "total_net_profit_million_vnd": -102.04,
+   "payback_reached": false,
+   "payback_years": null,
+   "analysis_years": 25,
+   "warnings": [
+    "Chưa hoàn vốn trong thời gian phân tích.",
+    "Giá điện, giá bán điện dư và suất đầu tư do bạn nhập; kiểm tra quy định hiện hành.",
+    "Chưa tính chiết khấu dòng tiền, lãi vay, thuế và chi phí thay inverter hoặc pin."
+   ]
+  }
+ },
+ {
+  "tool": "payback",
+  "payload": {
+   "system_kwp": 10,
+   "specific_yield_kwh_kwp": 1300,
+   "investment_million_vnd": 110,
+   "self_consumption_pct": 80,
+   "tariff_vnd_kwh": 2500,
+   "export_price_vnd_kwh": 0,
+   "om_pct_per_year": 1,
+   "degradation_pct_per_year": 0.5,
+   "tariff_escalation_pct": 3,
+   "analysis_years": 1
+  },
+  "expected": {
+   "status": "success",
+   "standard": "Hoàn vốn giản đơn, không chiết khấu",
+   "first_year_yield_kwh": 13000,
+   "total_yield_kwh": 13000,
+   "first_year_net_million_vnd": 24.9,
+   "total_net_profit_million_vnd": -85.1,
+   "payback_reached": false,
+   "payback_years": null,
+   "analysis_years": 1,
+   "warnings": [
+    "Chưa hoàn vốn trong thời gian phân tích.",
+    "Giá điện, giá bán điện dư và suất đầu tư do bạn nhập; kiểm tra quy định hiện hành.",
+    "Chưa tính chiết khấu dòng tiền, lãi vay, thuế và chi phí thay inverter hoặc pin."
+   ]
+  }
+ },
+ {
+  "tool": "pv_sizing",
+  "payload": {
+   "monthly_consumption_kwh": 0,
+   "offset_pct": 80,
+   "peak_sun_hours": 4.2,
+   "performance_ratio": 0.78,
+   "panel_wp": 580,
+   "panel_area_m2": 2.58,
+   "spacing_factor": 1.3,
+   "available_area_m2": 60,
+   "dc_ac_ratio": 1.2
+  },
+  "error": true
+ },
+ {
+  "tool": "pv_sizing",
+  "payload": {
+   "monthly_consumption_kwh": 600,
+   "offset_pct": 80,
+   "peak_sun_hours": 4.2,
+   "performance_ratio": 1.2,
+   "panel_wp": 580,
+   "panel_area_m2": 2.58,
+   "spacing_factor": 1.3,
+   "available_area_m2": 60,
+   "dc_ac_ratio": 1.2
+  },
+  "error": true
+ },
+ {
+  "tool": "string_sizing",
+  "payload": {
+   "module_voc_v": 51.6,
+   "module_vmp_v": 43.2,
+   "module_isc_a": 14.3,
+   "module_imp_a": 13.45,
+   "voc_temp_coeff_pct": -0.25,
+   "vmp_temp_coeff_pct": -0.3,
+   "isc_temp_coeff_pct": 0.045,
+   "module_max_fuse_a": 30,
+   "cell_temp_min_c": 10,
+   "cell_temp_max_c": 70,
+   "inverter_max_dc_v": 1100,
+   "mppt_min_v": 200,
+   "mppt_max_v": 1000,
+   "mppt_max_current_a": 32,
+   "mppt_max_isc_a": 40,
+   "modules_per_string": 16.5,
+   "strings_per_mppt": 2
+  },
+  "error": true
+ },
+ {
+  "tool": "string_sizing",
+  "payload": {
+   "module_voc_v": 51.6,
+   "module_vmp_v": 43.2,
+   "module_isc_a": 14.3,
+   "module_imp_a": 13.45,
+   "voc_temp_coeff_pct": -0.25,
+   "vmp_temp_coeff_pct": -0.3,
+   "isc_temp_coeff_pct": 0.045,
+   "module_max_fuse_a": 30,
+   "cell_temp_min_c": 50,
+   "cell_temp_max_c": 40,
+   "inverter_max_dc_v": 1100,
+   "mppt_min_v": 200,
+   "mppt_max_v": 1000,
+   "mppt_max_current_a": 32,
+   "mppt_max_isc_a": 40,
+   "modules_per_string": 16,
+   "strings_per_mppt": 2
+  },
+  "error": true
+ },
+ {
+  "tool": "string_sizing",
+  "payload": {
+   "module_voc_v": 51.6,
+   "module_vmp_v": 43.2,
+   "module_isc_a": 14.3,
+   "module_imp_a": 13.45,
+   "voc_temp_coeff_pct": -0.25,
+   "vmp_temp_coeff_pct": -0.3,
+   "isc_temp_coeff_pct": 0.045,
+   "module_max_fuse_a": 30,
+   "cell_temp_min_c": 10,
+   "cell_temp_max_c": 70,
+   "inverter_max_dc_v": 1100,
+   "mppt_min_v": 1000,
+   "mppt_max_v": 200,
+   "mppt_max_current_a": 32,
+   "mppt_max_isc_a": 40,
+   "modules_per_string": 16,
+   "strings_per_mppt": 2
+  },
+  "error": true
+ },
+ {
+  "tool": "string_sizing",
+  "payload": {
+   "module_voc_v": 51.6,
+   "module_vmp_v": 60,
+   "module_isc_a": 14.3,
+   "module_imp_a": 13.45,
+   "voc_temp_coeff_pct": -0.25,
+   "vmp_temp_coeff_pct": -0.3,
+   "isc_temp_coeff_pct": 0.045,
+   "module_max_fuse_a": 30,
+   "cell_temp_min_c": 10,
+   "cell_temp_max_c": 70,
+   "inverter_max_dc_v": 1100,
+   "mppt_min_v": 200,
+   "mppt_max_v": 1000,
+   "mppt_max_current_a": 32,
+   "mppt_max_isc_a": 40,
+   "modules_per_string": 16,
+   "strings_per_mppt": 2
+  },
+  "error": true
+ },
+ {
+  "tool": "string_sizing",
+  "payload": {
+   "module_voc_v": 51.6,
+   "module_vmp_v": 43.2,
+   "module_isc_a": 14.3,
+   "module_imp_a": 20,
+   "voc_temp_coeff_pct": -0.25,
+   "vmp_temp_coeff_pct": -0.3,
+   "isc_temp_coeff_pct": 0.045,
+   "module_max_fuse_a": 30,
+   "cell_temp_min_c": 10,
+   "cell_temp_max_c": 70,
+   "inverter_max_dc_v": 1100,
+   "mppt_min_v": 200,
+   "mppt_max_v": 1000,
+   "mppt_max_current_a": 32,
+   "mppt_max_isc_a": 40,
+   "modules_per_string": 16,
+   "strings_per_mppt": 2
+  },
+  "error": true
+ },
+ {
+  "tool": "dc_cable",
+  "payload": {
+   "current_a": 13.45,
+   "voltage_v": -1,
+   "length_m": 30,
+   "cable_size_mm2": 4,
+   "max_drop_pct": 1
+  },
+  "error": true
+ },
+ {
+  "tool": "battery",
+  "payload": {
+   "daily_backup_kwh": 10,
+   "autonomy_days": 1,
+   "depth_of_discharge": 0,
+   "efficiency": 0.92,
+   "battery_voltage_v": 51.2,
+   "module_kwh": 5.12,
+   "module_max_kw": 2.5,
+   "peak_load_kw": 5
+  },
+  "error": true
+ },
+ {
+  "tool": "payback",
+  "payload": {
+   "system_kwp": 10,
+   "specific_yield_kwh_kwp": 1300,
+   "investment_million_vnd": 110,
+   "self_consumption_pct": 80,
+   "tariff_vnd_kwh": 2500,
+   "export_price_vnd_kwh": 0,
+   "om_pct_per_year": 1,
+   "degradation_pct_per_year": 0.5,
+   "tariff_escalation_pct": 3,
+   "analysis_years": 0
+  },
+  "error": true
+ },
+ {
+  "tool": "payback",
+  "payload": {},
+  "error": true
+ }
+]

@@ -27,6 +27,7 @@ from backend.api.routes import (
     plumbing,
     projects,
     reports,
+    solar,
     vietnam,
 )
 
@@ -113,6 +114,7 @@ app.include_router(vietnam.router, prefix="/api")
 app.include_router(mechanical.router, prefix="/api")
 app.include_router(plumbing.router, prefix="/api")
 app.include_router(fire.router, prefix="/api")
+app.include_router(solar.router, prefix="/api")
 app.include_router(boq.router, prefix="/api")
 app.include_router(compliance.router, prefix="/api")
 app.include_router(reports.router, prefix="/api")

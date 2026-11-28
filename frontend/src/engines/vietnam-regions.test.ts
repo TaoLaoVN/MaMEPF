@@ -12,7 +12,8 @@ export const cases = CALCULATORS.map((cfg) => {
 
 describe("Vietnam across tools", () => {
   it.each(cases)("$cfg.slug opens in Vietnam and calculates offline", ({ cfg, values, payload }) => {
-    expect(values.region).toBe("vietnam");
+    // Các công cụ Solar không phụ thuộc khu vực nên không có ô chọn khu vực.
+    expect(values.region).toBe(cfg.discipline === "Solar" ? undefined : "vietnam");
     const result = dispatchLocal("POST", cfg.endpoint, payload);
     expect(result).toBeTruthy();
     expect(JSON.stringify(result)).not.toMatch(/NaN|Infinity/);

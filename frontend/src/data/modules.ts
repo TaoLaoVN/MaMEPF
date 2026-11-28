@@ -3,7 +3,7 @@ export interface ModuleDef {
   name: string;
   /** Hiển thị tiếng Việt của tên công cụ. */
   nameVi: string;
-  discipline: "Electrical" | "Mechanical" | "Plumbing" | "Fire" | "Reports";
+  discipline: "Electrical" | "Mechanical" | "Plumbing" | "Fire" | "Solar" | "Reports";
   standard: string;
   /** Route path if the calculator is live in this web app, else undefined. */
   path?: string;
@@ -37,10 +37,15 @@ export const MODULES: ModuleDef[] = [
   { id: 21, name: "Fire Pump Sizing", nameVi: "Chọn công suất máy bơm PCCC", discipline: "Fire", standard: "TCVN 7336:2021 / TCVN 3890:2023", path: "/calc/fire-pump" },
   { id: 22, name: "Fire Storage Tank", nameVi: "Bể chứa nước PCCC", discipline: "Fire", standard: "QCVN 06:2022 / TCVN 7336:2021", path: "/calc/fire-tank" },
   { id: 23, name: "Standpipe System", nameVi: "Hệ thống ống đứng PCCC", discipline: "Fire", standard: "TCVN 3890:2023 / QCVN 06:2022", path: "/calc/standpipe" },
+  { id: 26, name: "Solar PV Sizing", nameVi: "Công suất hệ pin mặt trời", discipline: "Solar", standard: "Ước tính theo giờ nắng đỉnh", path: "/calc/solar-pv-sizing" },
+  { id: 27, name: "Solar String Sizing", nameVi: "Ghép chuỗi pin – inverter", discipline: "Solar", standard: "Tham khảo IEC 62548", path: "/calc/solar-string" },
+  { id: 28, name: "Solar DC Cable", nameVi: "Cáp DC hệ pin mặt trời", discipline: "Solar", standard: "Sụt áp DC", path: "/calc/solar-dc-cable" },
+  { id: 29, name: "Battery Storage", nameVi: "Pin lưu trữ", discipline: "Solar", standard: "Cân bằng năng lượng", path: "/calc/solar-battery" },
+  { id: 30, name: "Solar Payback", nameVi: "Hoàn vốn điện mặt trời", discipline: "Solar", standard: "Hoàn vốn giản đơn", path: "/calc/solar-payback" },
   { id: 25, name: "Compliance Checker", nameVi: "Kiểm tra tuân thủ", discipline: "Reports", standard: "Tiêu chuẩn khu vực", path: "/tools/compliance" },
 ];
 
-export const DISCIPLINES = ["Electrical", "Mechanical", "Plumbing", "Fire", "Reports"] as const;
+export const DISCIPLINES = ["Electrical", "Mechanical", "Plumbing", "Fire", "Solar", "Reports"] as const;
 
 /** Ánh xạ phân ngành sang tên hiển thị tiếng Việt. */
 export const DISCIPLINE_LABELS: Record<string, string> = {
@@ -48,6 +53,7 @@ export const DISCIPLINE_LABELS: Record<string, string> = {
   Mechanical: "Cơ khí (HVAC)",
   Plumbing: "Nước",
   Fire: "PCCC",
+  Solar: "Solar",
   Reports: "Báo cáo",
 };
 
@@ -56,5 +62,6 @@ export const DISCIPLINE_META: Record<string, { icon: string; count: number }> = 
   Mechanical: { icon: "❄️", count: 4 },
   Plumbing: { icon: "🚰", count: 6 },
   Fire: { icon: "🔥", count: 4 },
+  Solar: { icon: "☀️", count: 5 },
   Reports: { icon: "📄", count: 1 },
 };

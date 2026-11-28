@@ -1,4 +1,5 @@
 import VietnamBasisNote from "./VietnamBasisNote.tsx";
+import FavoriteButton from "./FavoriteButton.tsx";
 import { AlertTriangle, Check, CheckCircle2, Copy, Download, Plus, Printer, RotateCcw, Trash2, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
@@ -240,7 +241,10 @@ function CalculatorForm() {
   return (
     <div className="container-page py-12">
       <header className="mb-8">
-        <Badge tone="brand" className="mb-3">{cfg.icon} {DISCIPLINE_LABELS[cfg.discipline]}</Badge>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <Badge tone="brand">{cfg.icon} {DISCIPLINE_LABELS[cfg.discipline]}</Badge>
+          <FavoriteButton path={`/calc/${cfg.slug}`} />
+        </div>
         <h1 className="text-3xl font-bold tracking-tight">{cfg.name}</h1>
         <p className="mt-2 max-w-2xl text-muted">{cfg.blurb}</p>
         <p className="mt-1 text-xs text-muted">{cfg.standard}</p>

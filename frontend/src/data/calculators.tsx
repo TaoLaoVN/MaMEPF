@@ -8,6 +8,7 @@
 // gửi API giữ nguyên so với máy chủ.
 
 import { REGIONS } from "../lib/regions.ts";
+import { SOLAR_CALCS } from "./solarCalculators.ts";
 
 export type FieldType = "number" | "text" | "select";
 
@@ -38,7 +39,7 @@ export interface ResultView {
   note?: string;
 }
 
-export type Discipline = "Electrical" | "Mechanical" | "Plumbing" | "Fire" | "Reports";
+export type Discipline = "Electrical" | "Mechanical" | "Plumbing" | "Fire" | "Solar" | "Reports";
 
 export interface CalculatorConfig {
   slug: string;
@@ -810,6 +811,7 @@ export const CALCULATORS: CalculatorConfig[] = [
   ...MECHANICAL_CALCS,
   ...PLUMBING_CALCS,
   ...FIRE_CALCS,
+  ...SOLAR_CALCS,
 ];
 
 export function getCalculator(slug: string): CalculatorConfig | undefined {

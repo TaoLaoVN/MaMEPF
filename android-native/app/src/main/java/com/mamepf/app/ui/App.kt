@@ -19,17 +19,20 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -61,6 +64,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.mamepf.app.data.Discipline
+import com.mamepf.app.data.FavoriteTools
 import com.mamepf.app.data.RecentTools
 import com.mamepf.app.data.Tool
 import com.mamepf.app.data.Tools
@@ -69,6 +73,7 @@ import com.mamepf.app.engine.ElectricalEngine
 import com.mamepf.app.engine.FireEngine
 import com.mamepf.app.engine.MechanicalEngine
 import com.mamepf.app.engine.PlumbingEngine
+import com.mamepf.app.engine.SolarEngine
 import com.mamepf.app.engine.StandardsData
 import com.mamepf.app.engine.VietnamEngine
 
@@ -82,9 +87,10 @@ fun MaMEPFApp() {
     val context = LocalContext.current
     val nav = rememberNavController()
     val recent = remember { RecentTools(context) }
+    val favorites = remember { FavoriteTools(context) }
     val standards = remember { StandardsData { path -> context.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() } } }
     val engine = remember { VietnamEngine(standards) }
-    val registry = remember { CalculatorRegistry(ElectricalEngine(standards), MechanicalEngine(), PlumbingEngine(), FireEngine()) }
+    val registry = remember { CalculatorRegistry(ElectricalEngine(standards), MechanicalEngine(), PlumbingEngine(), FireEngine(), SolarEngine()) }
     val tools = remember { Tools.withRoutes(Tools.all.map { it.id }.filter(registry::has).toSet()) }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
@@ -100,6 +106,7 @@ fun MaMEPFApp() {
                 HomeScreen(
                     tools = tools,
                     recent = recent,
+                    favorites = favorites,
                     onOpen = { openTool(nav, recent, it) },
                     onSelectDiscipline = { switchTab(nav, listRoute(it)) },
                     onOpenAbout = { nav.navigate(ABOUT) },
@@ -107,13 +114,21 @@ fun MaMEPFApp() {
             }
             // One destination per discipline: tabs sharing a route pattern would be treated as the same screen.
             Discipline.entries.forEach { discipline ->
-                composable(listRoute(discipline)) { ToolListScreen(tools, discipline) { openTool(nav, recent, it) } }
+                composable(listRoute(discipline)) { ToolListScreen(tools, discipline, favorites) { openTool(nav, recent, it) } }
             }
             composable(ABOUT) { AboutScreen { if (!nav.popBackStack()) nav.navigate(HOME) } }
-            composable(Tools.VIETNAM_ROUTE) { VietnamScreen(engine) { if (!nav.popBackStack()) nav.navigate(HOME) } }
+            composable(Tools.VIETNAM_ROUTE) {
+                VietnamScreen(engine, favoriteAction = { FavoriteButton(favorites, "vietnam-electrical") }) {
+                    if (!nav.popBackStack()) nav.navigate(HOME)
+                }
+            }
             composable(CALC) { back ->
                 val spec = registry.find(back.arguments!!.getString("id")!!)
-                if (spec != null) CalculatorScreen(spec) { if (!nav.popBackStack()) nav.navigate(HOME) }
+                if (spec != null) {
+                    CalculatorScreen(spec, favoriteAction = { FavoriteButton(favorites, spec.id) }) {
+                        if (!nav.popBackStack()) nav.navigate(HOME)
+                    }
+                }
             }
         }
     }
@@ -215,6 +230,7 @@ private fun Header(onOpenAbout: (() -> Unit)? = null) {
 private fun HomeScreen(
     tools: List<Tool>,
     recent: RecentTools,
+    favorites: FavoriteTools,
     onOpen: (Tool) -> Unit,
     onSelectDiscipline: (Discipline) -> Unit,
     onOpenAbout: () -> Unit = {},
@@ -223,6 +239,7 @@ private fun HomeScreen(
     val featured = Tools.featuredIds.mapNotNull { id -> tools.firstOrNull { it.id == id } }.filter { it.route != null }
     val shown = recentTools.ifEmpty { featured }
     val vietnam = tools.first { it.id == "vietnam-electrical" }
+    val pinned = favorites.ids.mapNotNull { id -> tools.firstOrNull { it.id == id } }.filter { it.route != null }
 
     Column(Modifier.fillMaxSize()) {
         Header(onOpenAbout = onOpenAbout)
@@ -230,6 +247,28 @@ private fun HomeScreen(
             modifier = Modifier.fillMaxWidth().weight(1f),
             contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
         ) {
+            // Pinned tools come first so they are one tap away.
+            item {
+                Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
+                    Text("Công cụ ưa thích", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 4.dp, bottom = 8.dp))
+                    ToolCard {
+                        if (pinned.isEmpty()) {
+                            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Outlined.StarOutline, null, tint = WarningColor)
+                                Spacer(Modifier.size(12.dp))
+                                Text(
+                                    "Chạm ngôi sao cạnh một công cụ để ghim lên đây.",
+                                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                        pinned.forEachIndexed { i, tool ->
+                            if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            ToolRow(tool, showDiscipline = true, favorites, onOpen)
+                        }
+                    }
+                }
+            }
             item {
                 Box(
                     Modifier
@@ -267,39 +306,23 @@ private fun HomeScreen(
             }
         }
 
-        // Lưới 4 phân ngành MEP
+        // Lưới các phân ngành
         item {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 16.dp)) {
                 Text("Phân ngành kỹ thuật MEP", fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(10.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    DisciplineCard(
-                        discipline = Discipline.ELECTRICAL,
-                        count = tools.count { it.discipline == Discipline.ELECTRICAL },
-                        modifier = Modifier.weight(1f),
-                        onClick = { onSelectDiscipline(Discipline.ELECTRICAL) },
-                    )
-                    DisciplineCard(
-                        discipline = Discipline.PLUMBING,
-                        count = tools.count { it.discipline == Discipline.PLUMBING },
-                        modifier = Modifier.weight(1f),
-                        onClick = { onSelectDiscipline(Discipline.PLUMBING) },
-                    )
-                }
-                Spacer(Modifier.height(10.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    DisciplineCard(
-                        discipline = Discipline.MECHANICAL,
-                        count = tools.count { it.discipline == Discipline.MECHANICAL },
-                        modifier = Modifier.weight(1f),
-                        onClick = { onSelectDiscipline(Discipline.MECHANICAL) },
-                    )
-                    DisciplineCard(
-                        discipline = Discipline.FIRE,
-                        count = tools.count { it.discipline == Discipline.FIRE },
-                        modifier = Modifier.weight(1f),
-                        onClick = { onSelectDiscipline(Discipline.FIRE) },
-                    )
+                Discipline.entries.chunked(2).forEachIndexed { rowIndex, pair ->
+                    if (rowIndex > 0) Spacer(Modifier.height(10.dp))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        pair.forEach { d ->
+                            DisciplineCard(
+                                discipline = d,
+                                count = tools.count { it.discipline == d },
+                                modifier = Modifier.weight(1f),
+                                onClick = { onSelectDiscipline(d) },
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -320,7 +343,7 @@ private fun HomeScreen(
                 }
                 shown.forEachIndexed { i, tool ->
                     if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    ToolRow(tool, showDiscipline = true, onOpen)
+                    ToolRow(tool, showDiscipline = true, favorites, onOpen)
                 }
             }
         }
@@ -406,7 +429,7 @@ private fun DisciplineCard(
 }
 
 @Composable
-private fun ToolListScreen(tools: List<Tool>, discipline: Discipline, onOpen: (Tool) -> Unit) {
+private fun ToolListScreen(tools: List<Tool>, discipline: Discipline, favorites: FavoriteTools, onOpen: (Tool) -> Unit) {
     var query by rememberSaveable(discipline) { mutableStateOf("") }
     val q = query.trim().lowercase()
     val items = tools.filter { it.discipline == discipline && (q.isEmpty() || "${it.nameVi} ${it.standard}".lowercase().contains(q)) }
@@ -439,7 +462,7 @@ private fun ToolListScreen(tools: List<Tool>, discipline: Discipline, onOpen: (T
                     ToolCard(Modifier.padding(horizontal = 16.dp)) {
                         items.forEachIndexed { i, tool ->
                             if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                            ToolRow(tool, showDiscipline = false, onOpen)
+                            ToolRow(tool, showDiscipline = false, favorites, onOpen)
                         }
                     }
                 }
@@ -458,11 +481,11 @@ private fun ToolCard(modifier: Modifier = Modifier, content: @Composable () -> U
 }
 
 @Composable
-private fun ToolRow(tool: Tool, showDiscipline: Boolean, onOpen: (Tool) -> Unit) {
+private fun ToolRow(tool: Tool, showDiscipline: Boolean, favorites: FavoriteTools, onOpen: (Tool) -> Unit) {
     val ready = tool.route != null
     val discColor = tool.discipline.themeColor()
     Row(
-        Modifier.fillMaxWidth().clickable(enabled = ready) { onOpen(tool) }.padding(horizontal = 12.dp, vertical = 10.dp).height(44.dp + 8.dp),
+        Modifier.fillMaxWidth().clickable(enabled = ready) { onOpen(tool) }.padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp).height(44.dp + 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -485,7 +508,20 @@ private fun ToolRow(tool: Tool, showDiscipline: Boolean, onOpen: (Tool) -> Unit)
                 fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
-        if (ready) Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (ready) FavoriteButton(favorites, tool.id)
+    }
+}
+
+/** Star that pins a tool to Home or unpins it. */
+@Composable
+fun FavoriteButton(favorites: FavoriteTools, toolId: String) {
+    val on = favorites.contains(toolId)
+    IconButton(onClick = { favorites.toggle(toolId) }) {
+        Icon(
+            if (on) Icons.Filled.Star else Icons.Outlined.StarOutline,
+            contentDescription = if (on) "Bỏ khỏi công cụ ưa thích" else "Thêm vào công cụ ưa thích",
+            tint = if (on) WarningColor else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

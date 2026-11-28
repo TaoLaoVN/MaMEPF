@@ -2,6 +2,7 @@ import VietnamBasisNote from "../../components/VietnamBasisNote.tsx";
 import { XCircle } from "lucide-react";
 import { useState } from "react";
 
+import FavoriteButton from "../../components/FavoriteButton.tsx";
 import { Badge, Button, Card, Field, Input, Select, Spinner, Stat } from "../../components/ui.tsx";
 import { VIETNAM_CLIMATE_LOCATIONS } from "../../data/vietnamClimate.ts";
 import { api, ApiError, type CoolingLoadResult } from "../../lib/api.ts";
@@ -62,7 +63,10 @@ export default function CoolingLoad() {
   return (
     <div className="container-page py-12">
       <header className="mb-8">
-        <Badge tone="brand" className="mb-3">❄️ Cơ khí (HVAC)</Badge>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <Badge tone="brand">❄️ Cơ khí (HVAC)</Badge>
+          <FavoriteButton path="/calc/cooling-load" />
+        </div>
         <h1 className="text-3xl font-bold tracking-tight">Tải lạnh</h1>
         <p className="mt-2 max-w-2xl text-muted">
           Tải lạnh theo phương pháp cân bằng nhiệt rút gọn, gồm bức xạ mặt trời, vỏ công trình, nguồn nhiệt trong nhà và thông gió (ASHRAE / CIBSE).

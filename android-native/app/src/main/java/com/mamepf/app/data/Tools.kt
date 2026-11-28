@@ -1,11 +1,15 @@
 package com.mamepf.app.data
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Air
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.WaterDrop
+import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 
@@ -13,13 +17,15 @@ enum class Discipline(val label: String, val icon: ImageVector) {
     ELECTRICAL("Điện", Icons.Outlined.Bolt),
     PLUMBING("Nước", Icons.Outlined.WaterDrop),
     MECHANICAL("HVAC", Icons.Outlined.Air),
-    FIRE("PCCC", Icons.Outlined.LocalFireDepartment);
+    FIRE("PCCC", Icons.Outlined.LocalFireDepartment),
+    SOLAR("Solar", Icons.Outlined.WbSunny);
 
     fun themeColor(): Color = when (this) {
         ELECTRICAL -> Color(0xFFD97706)
         PLUMBING -> Color(0xFF0284C7)
         MECHANICAL -> Color(0xFF0D9488)
         FIRE -> Color(0xFFDC2626)
+        SOLAR -> Color(0xFFEA580C)
     }
 }
 
@@ -61,6 +67,11 @@ object Tools {
         Tool("fire-pump", "Chọn công suất máy bơm PCCC", Discipline.FIRE, "TCVN 7336:2021 / TCVN 3890:2023"),
         Tool("fire-tank", "Bể chứa nước PCCC", Discipline.FIRE, "QCVN 06:2022 / TCVN 7336:2021"),
         Tool("standpipe", "Hệ thống ống đứng PCCC", Discipline.FIRE, "TCVN 3890:2023 / QCVN 06:2022"),
+        Tool("solar-pv-sizing", "Công suất hệ pin mặt trời", Discipline.SOLAR, "Ước tính theo giờ nắng đỉnh"),
+        Tool("solar-string", "Ghép chuỗi pin – inverter", Discipline.SOLAR, "Tham khảo IEC 62548"),
+        Tool("solar-dc-cable", "Cáp DC hệ pin mặt trời", Discipline.SOLAR, "Sụt áp DC"),
+        Tool("solar-battery", "Pin lưu trữ", Discipline.SOLAR, "Cân bằng năng lượng"),
+        Tool("solar-payback", "Hoàn vốn điện mặt trời", Discipline.SOLAR, "Hoàn vốn giản đơn"),
     )
 
     /** Opens calculators that exist in [readyIds] through the generic calculator route. */
@@ -69,6 +80,25 @@ object Tools {
 
     /** Shown on Home until the user has opened something. */
     val featuredIds = listOf("voltage-drop", "pipe-sizing", "cooling-load", "sprinkler")
+}
+
+/** Adds [id] to the end of the list, or removes it if already there. */
+fun toggleFavorite(ids: List<String>, id: String): List<String> = if (id in ids) ids - id else ids + id
+
+/** Tools the user pinned to Home, in the order they were added. Kept on the device only. */
+class FavoriteTools(context: Context) {
+    private val prefs = context.getSharedPreferences("favorites", Context.MODE_PRIVATE)
+
+    /** Compose state, so every star and the Home list update together. */
+    var ids: List<String> by mutableStateOf(prefs.getString("ids", "")!!.split(",").filter { it.isNotBlank() })
+        private set
+
+    fun contains(id: String) = id in ids
+
+    fun toggle(id: String) {
+        ids = toggleFavorite(ids, id)
+        prefs.edit().putString("ids", ids.joinToString(",")).apply()
+    }
 }
 
 /** Last opened tools, kept on the device only. */

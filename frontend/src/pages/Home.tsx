@@ -1,8 +1,9 @@
-import { ArrowRight, CheckCircle2, ChevronRight, FileText, Globe2, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileText, Globe2, ShieldCheck, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import FavoriteTools from "../components/FavoriteTools.tsx";
+import ToolList from "../components/ToolList.tsx";
 import { Badge, Button, Card } from "../components/ui.tsx";
-import { DISCIPLINE_ICONS } from "../data/disciplineIcons.ts";
 import { DISCIPLINE_LABELS, DISCIPLINE_META, DISCIPLINES, MODULES } from "../data/modules.ts";
 import { OFFLINE } from "../lib/offline.ts";
 import { getRecent } from "../lib/recent.ts";
@@ -63,7 +64,7 @@ export default function Home() {
               </Link>
             </div>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
-              {["5 khu vực", OFFLINE ? "23 máy tính" : "26 công cụ", "Dẫn chiếu tiêu chuẩn", "Điện Việt Nam"].map((t) => (
+              {["5 khu vực", `${MODULES.filter((m) => m.path && !(OFFLINE && m.discipline === "Reports")).length} công cụ`, "Dẫn chiếu tiêu chuẩn", "Điện Việt Nam"].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5">
                   <CheckCircle2 size={15} className="text-success" /> {t}
                 </span>
@@ -72,6 +73,13 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── Favorites ────────────────────────────────────────────────────── */}
+      <div className="container-page pb-10">
+        <div className="mx-auto max-w-3xl">
+          <FavoriteTools />
+        </div>
+      </div>
 
       {/* ── Features ─────────────────────────────────────────────────────── */}
       <section className="container-page pb-8">
@@ -92,7 +100,7 @@ export default function Home() {
       <section className="container-page py-16">
         <div className="mb-8 text-center">
           <h2 className="text-2xl font-bold sm:text-3xl">Đầy đủ các ngành, một bộ máy tính toán</h2>
-          <p className="mt-2 text-muted">Điện, HVAC, nước và PCCC trong cùng một ứng dụng.</p>
+          <p className="mt-2 text-muted">Điện, HVAC, nước, PCCC và điện mặt trời trong cùng một ứng dụng.</p>
         </div>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {DISCIPLINES.filter((d) => !(OFFLINE && d === "Reports")).map((d) => (
@@ -157,6 +165,10 @@ function AndroidHome() {
 
   return (
     <div className="container-page android-home py-5">
+      <div className="mb-5">
+        <FavoriteTools />
+      </div>
+
       <Link to="/calc/vietnam-electrical" className="block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
         <Card className="relative overflow-hidden border-transparent bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-5 text-white shadow-lg">
           <div className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
@@ -182,27 +194,7 @@ function AndroidHome() {
         <h2 id="home-list-title" className="mb-2 text-lg font-bold">
           {recent.length > 0 ? "Dùng gần đây" : "Công cụ nổi bật"}
         </h2>
-        <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
-          {list.map((m) => {
-            const Icon = DISCIPLINE_ICONS[m.discipline];
-            return (
-              <li key={m.id}>
-                <Link to={m.path!} className="flex min-h-[4.25rem] items-center gap-3 px-3 py-2 active:bg-surface-2">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand">
-                    <Icon size={20} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold">{m.nameVi}</span>
-                    <span className="mt-0.5 block truncate text-xs text-muted">
-                      {DISCIPLINE_LABELS[m.discipline]} · {m.standard}
-                    </span>
-                  </span>
-                  <ChevronRight size={18} className="shrink-0 text-muted" />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <ToolList items={list} showDiscipline />
       </section>
     </div>
   );

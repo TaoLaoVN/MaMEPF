@@ -5,6 +5,7 @@ import { CADIVI_XLPE_CU_SPECS, getRecommendedCommercialBreaker } from "../../dat
 import { AlertTriangle, ArrowRight, CheckCircle2, CircleHelp, FileText, Info, Layers, XCircle } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
+import FavoriteButton from "../../components/FavoriteButton.tsx";
 import { Badge, Button, Card, Field, Input, Select, Spinner, Stat } from "../../components/ui.tsx";
 import { api, ApiError } from "../../lib/api.ts";
 import type { VietnamCatalog, VietnamResult } from "../../lib/vietnam.ts";
@@ -152,7 +153,10 @@ export default function VietnamElectrical() {
   return (
     <div className="container-page py-12" lang="vi">
       <header className="mb-8">
-        <Badge tone="brand" className="mb-3">MaMEPF · Điện Việt Nam</Badge>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <Badge tone="brand">MaMEPF · Điện Việt Nam</Badge>
+          <FavoriteButton path="/calc/vietnam-electrical" />
+        </div>
         <h1 className="text-3xl font-bold tracking-tight">Chọn dây dẫn & CB</h1>
         <p className="mt-2 max-w-3xl text-muted">Tính dòng tải, khả năng mang dòng và sụt áp. Đối chiếu các điều kiện theo TCVN 7447, với nguồn và giả thiết rõ ràng.</p>
         <p className="mt-2 text-sm text-muted">Đồng hoặc nhôm PVC/XLPE · A1–G · 1,5–240 mm² · Nguồn hạ áp công cộng</p>

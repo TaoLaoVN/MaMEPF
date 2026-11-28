@@ -4,6 +4,7 @@ import com.mamepf.app.engine.ElectricalEngine
 import com.mamepf.app.engine.FireEngine
 import com.mamepf.app.engine.MechanicalEngine
 import com.mamepf.app.engine.PlumbingEngine
+import com.mamepf.app.engine.SolarEngine
 import com.mamepf.app.engine.formatG
 
 enum class FieldType { NUMBER, TEXT, SELECT }
@@ -319,9 +320,9 @@ fun electricalSpecs(engine: ElectricalEngine): List<CalcSpec> = listOf(
 )
 
 /** Resolves a calculator by tool id once all engines are available. */
-class CalculatorRegistry(electrical: ElectricalEngine, mechanical: MechanicalEngine, plumbing: PlumbingEngine, fire: FireEngine) {
+class CalculatorRegistry(electrical: ElectricalEngine, mechanical: MechanicalEngine, plumbing: PlumbingEngine, fire: FireEngine, solar: SolarEngine) {
     private val specs: Map<String, CalcSpec> =
-        (electricalSpecs(electrical) + cableSizingSpec(electrical) + mechanicalSpecs(mechanical) + plumbingSpecs(plumbing) + fireSpecs(fire)).associateBy { it.id }
+        (electricalSpecs(electrical) + cableSizingSpec(electrical) + mechanicalSpecs(mechanical) + plumbingSpecs(plumbing) + fireSpecs(fire) + solarSpecs(solar)).associateBy { it.id }
     fun find(id: String): CalcSpec? = specs[id]
     fun has(id: String) = specs.containsKey(id)
 }

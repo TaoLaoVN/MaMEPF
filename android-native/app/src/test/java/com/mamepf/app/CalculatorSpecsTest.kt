@@ -2,6 +2,7 @@ package com.mamepf.app
 
 import com.mamepf.app.data.CalcSpec
 import com.mamepf.app.data.CalculatorRegistry
+import com.mamepf.app.data.Discipline
 import com.mamepf.app.data.FieldSpec
 import com.mamepf.app.data.FieldType
 import com.mamepf.app.data.Tools
@@ -9,6 +10,7 @@ import com.mamepf.app.engine.ElectricalEngine
 import com.mamepf.app.engine.FireEngine
 import com.mamepf.app.engine.MechanicalEngine
 import com.mamepf.app.engine.PlumbingEngine
+import com.mamepf.app.engine.SolarEngine
 import com.mamepf.app.engine.StandardsData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -20,7 +22,7 @@ import java.io.File
 class CalculatorSpecsTest {
     private val standards = StandardsData { File("../../backend/standards_data/$it").readText() }
     private val electrical = ElectricalEngine(standards)
-    private val registry = CalculatorRegistry(electrical, MechanicalEngine(), PlumbingEngine(), FireEngine())
+    private val registry = CalculatorRegistry(electrical, MechanicalEngine(), PlumbingEngine(), FireEngine(), SolarEngine())
 
     private fun value(f: FieldSpec, raw: String): Any = if (f.type == FieldType.NUMBER) raw.toDouble() else raw
 
@@ -43,10 +45,13 @@ class CalculatorSpecsTest {
     fun defaultsRunForEveryCalculatorAndRegion() {
         for (tool in Tools.all.filter { it.id != "vietnam-electrical" }) {
             val spec = registry.find(tool.id)!!
-            val regions = spec.fields.first { it.name == "region" }.options.map { it.value }
-            assertEquals(5, regions.size)
+            // Solar calculators do not depend on a region, so they run once with their defaults.
+            val regionField = spec.fields.firstOrNull { it.name == "region" }
+            assertEquals("${tool.id} region field", tool.discipline != Discipline.SOLAR, regionField != null)
+            val regions = regionField?.options?.map { it.value } ?: listOf(null)
+            if (regionField != null) assertEquals(5, regions.size)
             for (region in regions) {
-                val body = defaultBody(spec).toMutableMap().also { it["region"] = region }
+                val body = defaultBody(spec).toMutableMap().also { if (region != null) it["region"] = region }
                 // Methods differ per region, so take a valid one for the cable calculator.
                 spec.fields.firstOrNull { it.optionsFor != null }?.let { f ->
                     val values = spec.fields.associate { it.name to (body[it.name]?.toString() ?: "") }

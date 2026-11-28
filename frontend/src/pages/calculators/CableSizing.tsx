@@ -4,6 +4,7 @@ import VietnamBasisNote from "../../components/VietnamBasisNote.tsx";
 import { AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
 import { useState } from "react";
 
+import FavoriteButton from "../../components/FavoriteButton.tsx";
 import { Badge, Button, Card, Field, Input, Select, Spinner, Stat } from "../../components/ui.tsx";
 import { api, ApiError, type CableSizingResult } from "../../lib/api.ts";
 import { CABLE_TYPES, REGIONS } from "../../lib/regions.ts";
@@ -58,7 +59,10 @@ export default function CableSizing() {
   return (
     <div className="container-page py-12">
       <header className="mb-8">
-        <Badge tone="brand" className="mb-3">⚡ Điện</Badge>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <Badge tone="brand">⚡ Điện</Badge>
+          <FavoriteButton path="/calc/cable-sizing" />
+        </div>
         <h1 className="text-3xl font-bold tracking-tight">Tính chọn tiết diện cáp</h1>
         <p className="mt-2 max-w-2xl text-muted">
           Dòng tải lâu dài, hệ số giảm định mức, sụt áp và thiết bị bảo vệ theo BS 7671 / IEC 60364 / IS 3961 / AS 3008.

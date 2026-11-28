@@ -21,6 +21,7 @@ import {
   pumpSizing,
   rainwaterHarvesting,
 } from "./plumbing.ts";
+import { battery, dcCable, payback, pvSizing, stringSizing } from "./solar.ts";
 import { vietnamCableSizing, vietnamStandards } from "./vietnam.ts";
 
 type Body = Record<string, unknown>;
@@ -52,6 +53,11 @@ const POST: Record<string, Handler> = {
   "/api/fire/fire-pump": firePump,
   "/api/fire/fire-tank": fireTank,
   "/api/fire/standpipe": standpipe,
+  "/api/solar/pv-sizing": pvSizing,
+  "/api/solar/string-sizing": stringSizing,
+  "/api/solar/dc-cable": dcCable,
+  "/api/solar/battery": battery,
+  "/api/solar/payback": payback,
 };
 
 export function dispatchLocal(method: "GET" | "POST", path: string, body?: unknown): unknown {
