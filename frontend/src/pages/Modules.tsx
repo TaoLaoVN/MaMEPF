@@ -125,6 +125,24 @@ function AndroidModules() {
         <span className="text-sm text-muted">· {items.length} công cụ</span>
       </div>
 
+      {(discipline === "Electrical" || discipline === "Solar") && (
+        <div className="mb-3 flex gap-2">
+          {(["Electrical", "Solar"] as const).map((d) => (
+            <Link
+              key={d}
+              to={`/modules?discipline=${d}`}
+              replace
+              aria-current={d === discipline ? "page" : undefined}
+              className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium ${
+                d === discipline ? "bg-brand text-brand-fg" : "border border-border bg-surface text-muted"
+              }`}
+            >
+              {DISCIPLINE_LABELS[d]}
+            </Link>
+          ))}
+        </div>
+      )}
+
       <label className="relative mb-3 block">
         <span className="sr-only">Tìm công cụ</span>
         <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />

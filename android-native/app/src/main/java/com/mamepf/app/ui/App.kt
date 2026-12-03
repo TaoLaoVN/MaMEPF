@@ -30,6 +30,7 @@ import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -114,7 +115,9 @@ fun MaMEPFApp() {
             }
             // One destination per discipline: tabs sharing a route pattern would be treated as the same screen.
             Discipline.entries.forEach { discipline ->
-                composable(listRoute(discipline)) { ToolListScreen(tools, discipline, favorites) { openTool(nav, recent, it) } }
+                composable(listRoute(discipline)) {
+                    ToolListScreen(tools, discipline, favorites, onSelectDiscipline = { switchTab(nav, listRoute(it)) }) { openTool(nav, recent, it) }
+                }
             }
             composable(ABOUT) { AboutScreen { if (!nav.popBackStack()) nav.navigate(HOME) } }
             composable(Tools.VIETNAM_ROUTE) {
@@ -155,10 +158,11 @@ private fun BottomTabs(nav: NavHostController, route: String?) {
             icon = { Icon(Icons.Outlined.Home, null) },
             label = { Text("Trang chủ", fontSize = 11.sp, maxLines = 1) },
         )
-        Discipline.entries.forEach { d ->
+        // Solar has no tab of its own: it sits under Điện, so five labels fit without being cut off.
+        Discipline.entries.filter { it != Discipline.SOLAR }.forEach { d ->
             val dColor = d.themeColor()
             NavigationBarItem(
-                selected = route == listRoute(d),
+                selected = route == listRoute(d) || (d == Discipline.ELECTRICAL && route == listRoute(Discipline.SOLAR)),
                 onClick = { switchTab(nav, listRoute(d)) },
                 colors = NavigationBarItemDefaults.colors(
                     indicatorColor = dColor.copy(alpha = 0.18f),
@@ -429,7 +433,13 @@ private fun DisciplineCard(
 }
 
 @Composable
-private fun ToolListScreen(tools: List<Tool>, discipline: Discipline, favorites: FavoriteTools, onOpen: (Tool) -> Unit) {
+private fun ToolListScreen(
+    tools: List<Tool>,
+    discipline: Discipline,
+    favorites: FavoriteTools,
+    onSelectDiscipline: (Discipline) -> Unit,
+    onOpen: (Tool) -> Unit,
+) {
     var query by rememberSaveable(discipline) { mutableStateOf("") }
     val q = query.trim().lowercase()
     val items = tools.filter { it.discipline == discipline && (q.isEmpty() || "${it.nameVi} ${it.standard}".lowercase().contains(q)) }
@@ -441,6 +451,18 @@ private fun ToolListScreen(tools: List<Tool>, discipline: Discipline, favorites:
             Spacer(Modifier.size(8.dp))
             Text(discipline.label, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             Text("  · ${items.size} công cụ", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (discipline == Discipline.ELECTRICAL || discipline == Discipline.SOLAR) {
+            Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(Discipline.ELECTRICAL, Discipline.SOLAR).forEach { d ->
+                    FilterChip(
+                        selected = d == discipline,
+                        onClick = { if (d != discipline) onSelectDiscipline(d) },
+                        label = { Text(d.label) },
+                        leadingIcon = { Icon(d.icon, null, Modifier.size(18.dp)) },
+                    )
+                }
+            }
         }
         OutlinedTextField(
             value = query,

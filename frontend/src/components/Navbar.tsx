@@ -1,4 +1,4 @@
-import { Droplets, Flame, HardDrive, House, Menu, Search, Sun, Wind, X, Zap } from "lucide-react";
+import { Droplets, Flame, HardDrive, House, Menu, Search, Wind, X, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
@@ -24,7 +24,6 @@ const ANDROID_TABS = [
   { id: "Plumbing", to: "/modules?discipline=Plumbing", label: "Nước", icon: Droplets },
   { id: "Mechanical", to: "/modules?discipline=Mechanical", label: "HVAC", icon: Wind },
   { id: "Fire", to: "/modules?discipline=Fire", label: "PCCC", icon: Flame },
-  { id: "Solar", to: "/modules?discipline=Solar", label: "Solar", icon: Sun },
 ] as const;
 
 export default function Navbar() {
@@ -48,11 +47,13 @@ export default function Navbar() {
     if (loc.pathname.startsWith("/calc/")) pushRecent(loc.pathname);
   }, [loc.pathname]);
   const links = LINKS.filter((l) => !(OFFLINE && l.onlineOnly));
-  const activeTab = loc.pathname === "/"
+  const currentTab = loc.pathname === "/"
     ? "home"
     : loc.pathname === "/modules"
       ? new URLSearchParams(loc.search).get("discipline")
       : MODULES.find((module) => module.path === loc.pathname)?.discipline ?? "Electrical";
+  // Solar không có tab riêng mà nằm trong tab Điện.
+  const activeTab = currentTab === "Solar" ? "Electrical" : currentTab;
 
   return (
     <>
