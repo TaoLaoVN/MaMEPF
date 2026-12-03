@@ -27,7 +27,6 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.StarOutline
-import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -220,7 +219,7 @@ private fun Header(onOpenAbout: (() -> Unit)? = null) {
                 ) {
                     Icon(
                         Icons.Outlined.Info,
-                        contentDescription = "Giới thiệu & Gói Pro",
+                        contentDescription = "Giới thiệu",
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp),
                     )
@@ -352,7 +351,7 @@ private fun HomeScreen(
             }
         }
 
-        // Banner Giới thiệu app, Gói Pro, Pháp lý & Bảo mật
+        // Banner Giới thiệu app, Pháp lý & Bảo mật
         item {
             Spacer(Modifier.height(10.dp))
             Card(
@@ -371,19 +370,16 @@ private fun HomeScreen(
                         Modifier
                             .size(44.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(Brush.linearGradient(listOf(Color(0xFFD97706), Color(0xFFF59E0B)))),
+                            .background(Brush.linearGradient(listOf(Color(0xFF1E3A8A), Color(0xFF2563EB)))),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(Icons.Outlined.WorkspacePremium, null, tint = Color.White, modifier = Modifier.size(24.dp))
+                        Icon(Icons.Outlined.Info, null, tint = Color.White, modifier = Modifier.size(24.dp))
                     }
                     Spacer(Modifier.size(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("MaMEPF Pro & Bản quyền", fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                            Pill("Mới", WarningColor)
-                        }
+                        Text("Giới thiệu & Bản quyền", fontWeight = FontWeight.Bold, fontSize = 14.sp)
                         Text(
-                            "Gói dịch vụ, quyền hạn, chính sách bảo mật & hỗ trợ",
+                            "Thông tin ứng dụng, chính sách bảo mật & hỗ trợ",
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 2.dp),

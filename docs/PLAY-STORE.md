@@ -14,7 +14,7 @@ $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot"   #
 Kết quả: `android-native/app/build/outputs/bundle/release/app-release.aab`.
 
 Mỗi lần tải bản mới lên Play phải tăng `versionCode` trong `android-native/app/build.gradle.kts`
-(hiện là 4 / 2.2.0; bản Capacitor cũ là 1).
+(hiện là 6 / 2.3.1; bản Capacitor cũ là 1).
 
 Bảng tra tiêu chuẩn lấy từ `backend/standards_data` (dùng chung với bản web). Muốn kiểm tra bộ tính
 khi sửa công thức TypeScript, sinh lại dữ liệu đối chiếu: `cd frontend && npx vite-node ../android-native/tools/gen-electrical-fixtures.ts`
@@ -59,7 +59,7 @@ MaMEPF là công cụ tính toán cơ điện (MEP) cho kỹ sư và sinh viên,
 Lưu ý: MaMEPF là công cụ hỗ trợ, không thay thế nhận định và trách nhiệm của kỹ sư chuyên môn.
 Kết quả phải được kiểm tra lại với tiêu chuẩn hiện hành trước khi đưa vào thiết kế hoặc thi công.
 
-**Danh mục:** Công cụ (Tools) hoặc Năng suất. **Email liên hệ:** (điền email hỗ trợ).
+**Danh mục:** Công cụ (Tools) hoặc Năng suất. **Email liên hệ:** support.mamepf@mahung.space. **Website:** https://mamepf.mahung.space
 
 **Hình ảnh cần chuẩn bị:** icon 512×512 PNG, feature graphic 1024×500, tối thiểu 2 ảnh chụp
 màn hình điện thoại. Biểu tượng hiện trong `res/mipmap-*` vẫn là biểu tượng mặc định của
@@ -74,11 +74,12 @@ Capacitor; nên thay bằng logo MaMEPF trước khi phát hành.
 > và lưu ngay trên thiết bị của bạn.
 >
 > - Ứng dụng không yêu cầu tài khoản, không dùng quảng cáo, không dùng công cụ phân tích hay theo dõi của bên thứ ba.
-> - Ứng dụng khai báo quyền INTERNET nhưng không gửi dữ liệu của bạn đi; một số đường dẫn tài liệu tham chiếu tiêu chuẩn có thể mở trong trình duyệt khi bạn bấm vào.
+> - Ứng dụng Android không yêu cầu quyền Internet hay quyền bộ nhớ; đường dẫn tài liệu tham chiếu và website mở bằng trình duyệt khi bạn bấm vào.
+> - Thuyết minh và kết quả chỉ được đưa ra ngoài ứng dụng khi bạn chủ động sao chép hoặc chia sẻ.
 > - Gỡ cài đặt ứng dụng sẽ xóa toàn bộ dữ liệu đã lưu trên thiết bị.
 > - Ứng dụng không dành cho trẻ em dưới 13 tuổi.
 >
-> Liên hệ: (điền email).
+> Liên hệ: support.mamepf@mahung.space · https://mamepf.mahung.space
 
 ## 6. Khai báo Data safety (gợi ý)
 

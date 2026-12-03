@@ -21,7 +21,7 @@ export default function Footer() {
           <Link to="/calc/vietnam-electrical" className="text-muted hover:text-fg">Điện Việt Nam</Link>
           <Link to="/modules" className="text-muted hover:text-fg">Công cụ</Link>
           <Link to="/calc/cable-sizing" className="text-muted hover:text-fg">Tiết diện cáp</Link>
-          <Link to="/about" className="font-semibold text-brand hover:underline">Giới thiệu & Gói Pro</Link>
+          <Link to="/about" className="font-semibold text-brand hover:underline">Giới thiệu</Link>
           {!OFFLINE && <Link to="/tools/compliance" className="text-muted hover:text-fg">Tuân thủ</Link>}
         </div>
       </div>

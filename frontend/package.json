@@ -1,6 +1,6 @@
 {
   "name": "mamepf",
-  "version": "2.2.0",
+  "version": "2.3.1",
   "private": true,
   "type": "module",
   "description": "MaMEPF — MEP calculations for electrical, HVAC, plumbing and fire protection",
@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build:android": "tsc --noEmit && vite build",
+    "build:site": "tsc --noEmit && vite build --base=/mamepf-app/ --outDir ../../MaSpace/public/mamepf-app --emptyOutDir",
     "android:sync": "npm run build:android && cap sync android",
     "android:debug": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/build-android.ps1"
   },

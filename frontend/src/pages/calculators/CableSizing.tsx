@@ -82,10 +82,10 @@ export default function CableSizing() {
               </Select>
             </Field>
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Tải (kW)">
+              <Field label="Tải P (kW)">
                 <Input type="number" value={form.load_kw} onChange={(e) => num("load_kw", e.target.value)} />
               </Field>
-              <Field label="Hệ số công suất">
+              <Field label="Hệ số công suất cosφ">
                 <Input type="number" step="0.01" value={form.power_factor} onChange={(e) => num("power_factor", e.target.value)} />
               </Field>
             </div>
@@ -96,7 +96,7 @@ export default function CableSizing() {
                   <option value={1}>1 pha</option>
                 </Select>
               </Field>
-              <Field label="Chiều dài (m)">
+              <Field label="Chiều dài L (m)">
                 <Input type="number" value={form.cable_length_m} onChange={(e) => num("cable_length_m", e.target.value)} />
               </Field>
             </div>
@@ -107,7 +107,7 @@ export default function CableSizing() {
             </Field>
             <InstallationMethod value={form.installation_method} onChange={value => set("installation_method", value)} options={electricalInstallationMethods(form.region, form.cable_type)} />
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Môi trường (°C)">
+              <Field label="Nhiệt độ môi trường θa (°C)">
                 <Input type="number" value={form.ambient_temp_c} onChange={(e) => num("ambient_temp_c", e.target.value)} />
               </Field>
               <Field label="Số mạch xếp chung">
@@ -165,14 +165,14 @@ export default function CableSizing() {
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <Stat label="Dòng thiết kế Ib" value={result.design_current_ib_a} unit="A" />
                 <Stat label="Dòng định mức đã giảm Iz" value={result.derated_rating_iz_a} unit="A" />
-                <Stat label="Điện áp nguồn" value={result.supply_voltage_v} unit="V" />
+                <Stat label="Điện áp nguồn U" value={result.supply_voltage_v} unit="V" />
                 <Stat label="Ca × Cg" value={`${result.ca_factor} × ${result.cg_factor}`} />
                 <Stat
-                  label="Sụt áp"
+                  label="Sụt áp ΔU"
                   value={<span className={result.voltage_drop_pass ? "text-success" : "text-danger"}>{result.voltage_drop_pct}%</span>}
                   unit={`/ ${result.voltage_drop_limit_pct}%`}
                 />
-                <Stat label="Thiết bị bảo vệ" value={result.protection_device_a} unit="A" />
+                <Stat label="Thiết bị bảo vệ In" value={result.protection_device_a} unit="A" />
               </div>
 
               {result.warnings.length > 0 && (

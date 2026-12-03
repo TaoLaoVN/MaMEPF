@@ -12,9 +12,9 @@ import { CABLE_TYPES, REGIONS } from "../../lib/regions.ts";
 const COLS: Column[] = [
   { name: "circuit_ref", label: "Mã", type: "text" },
   { name: "description", label: "Mô tả", type: "text" },
-  { name: "load_kw", label: "Tải (kW)", type: "number" },
+  { name: "load_kw", label: "Tải P (kW)", type: "number" },
   { name: "phases", label: "Pha", type: "select", options: [{ value: 3, label: "3" }, { value: 1, label: "1" }] },
-  { name: "cable_length_m", label: "Chiều dài (m)", type: "number" },
+  { name: "cable_length_m", label: "Chiều dài L (m)", type: "number" },
   { name: "circuit_type", label: "Loại", type: "select", options: [{ value: "power", label: "Động lực" }, { value: "lighting", label: "Chiếu sáng" }] },
 ];
 const BLANK = { circuit_ref: "", description: "", load_kw: 20, phases: 3, cable_length_m: 50, circuit_type: "power" };
@@ -77,8 +77,8 @@ export default function BatchSchedule() {
         <div className="mb-2 text-sm font-medium">Cơ sở thiết kế</div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <Field label="Khu vực"><Select value={basis.region} onChange={(e) => setB("region", e.target.value)}>{REGIONS.map((r) => <option key={r.code} value={r.code}>{r.shortVi}</option>)}</Select></Field>
-          <Field label="Nhiệt độ môi trường °C"><Input type="number" value={basis.ambient_temp_c} onChange={(e) => setB("ambient_temp_c", Number(e.target.value))} /></Field>
-          <Field label="Hệ số công suất"><Input type="number" step="0.01" value={basis.power_factor} onChange={(e) => setB("power_factor", Number(e.target.value))} /></Field>
+          <Field label="Nhiệt độ môi trường θa (°C)"><Input type="number" value={basis.ambient_temp_c} onChange={(e) => setB("ambient_temp_c", Number(e.target.value))} /></Field>
+          <Field label="Hệ số công suất cosφ"><Input type="number" step="0.01" value={basis.power_factor} onChange={(e) => setB("power_factor", Number(e.target.value))} /></Field>
           <Field label="Loại cáp"><Select value={basis.default_cable_type} onChange={(e) => setB("default_cable_type", e.target.value)}>{CABLE_TYPES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}</Select></Field>
           <div className="sm:col-span-2 lg:col-span-2"><InstallationMethod value={basis.default_installation_method} onChange={value => setB("default_installation_method", value)} options={electricalInstallationMethods(basis.region, basis.default_cable_type)} /></div>
         </div>
@@ -109,7 +109,7 @@ export default function BatchSchedule() {
           <Card className="overflow-hidden p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-surface-2 text-left text-xs uppercase text-muted">
+                <thead className="bg-surface-2 text-left text-xs text-muted">
                   <tr>{table.columns.map((c) => <th key={c} className="whitespace-nowrap px-3 py-2">{c}</th>)}</tr>
                 </thead>
                 <tbody>

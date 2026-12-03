@@ -89,37 +89,37 @@ private class NumField(val key: String, val label: String, val default: String =
 private class ChoiceField(val key: String, val label: String, val options: List<Pair<String, String>>, val default: String)
 
 private val MAIN_NUMBERS = listOf(
-    NumField("load_kw", "Công suất điện (kW)", "15"),
+    NumField("load_kw", "Công suất điện P (kW)", "15"),
     NumField("power_factor", "Hệ số công suất cosφ", "0.85"),
-    NumField("voltage_v", "Điện áp (V)", "380", "Dây–dây cho 3 pha, pha–trung tính cho 1 pha"),
+    NumField("voltage_v", "Điện áp U (V)", "380", "Dây–dây cho 3 pha, pha–trung tính cho 1 pha"),
 )
 private val GEOMETRY = listOf(
-    NumField("cable_length_m", "Chiều dài (m)", "30", "Một chiều"),
-    NumField("ambient_temp_c", "Nhiệt độ không khí (°C)", "30", "10–80 °C"),
+    NumField("cable_length_m", "Chiều dài L (m)", "30", "Một chiều"),
+    NumField("ambient_temp_c", "Nhiệt độ không khí θa (°C)", "30", "10–80 °C"),
     NumField("num_grouped_circuits", "Số mạch bó sát nhau", "1", "1–9"),
     NumField("parallel_runs", "Số tuyến song song mỗi pha", "1", "1–6"),
-    NumField("third_harmonic_pct", "Hài bậc ba của dòng pha (%)", "", "Để trống nếu không có dữ liệu"),
-    NumField("upstream_voltage_drop_pct", "Sụt áp phía trước (%)", "0"),
+    NumField("third_harmonic_pct", "Hài bậc ba của dòng pha h₃ (%)", "", "Để trống nếu không có dữ liệu"),
+    NumField("upstream_voltage_drop_pct", "Sụt áp phía trước ΔU (%)", "0"),
 )
 private val BREAKER = listOf(
     NumField("breaker_rating_a", "Dòng định mức CB In (A)", "", "Để trống để tự chọn"),
     NumField("breaker_i2_factor", "Hệ số I2/In", "", "Từ dữ liệu thiết bị"),
-    NumField("fault_current_ka", "Dòng ngắn mạch dự kiến (kA)"),
-    NumField("breaking_capacity_ka", "Khả năng cắt của CB (kA)"),
-    NumField("protection_trip_time_s", "Thời gian cắt thực tế (s)"),
+    NumField("fault_current_ka", "Dòng ngắn mạch dự kiến Ik (kA)"),
+    NumField("breaking_capacity_ka", "Khả năng cắt của CB Icn/Icu (kA)"),
+    NumField("protection_trip_time_s", "Thời gian cắt thực tế t (s)"),
 )
 private val EARTHING = listOf(
     NumField("fault_loop_zs_ohm", "Tổng trở vòng sự cố Zs (Ω)"),
     NumField("protection_ia_a", "Dòng tác động Ia (A)"),
     NumField("rcd_idn_ma", "RCD IΔn (mA)"),
     NumField("earth_resistance_ra_ohm", "Điện trở nối đất RA (Ω)"),
-    NumField("pe_size_mm2", "Tiết diện PE (mm²)"),
+    NumField("pe_size_mm2", "Tiết diện PE Spe (mm²)"),
 )
 private val ASSUMPTIONS = listOf(
-    NumField("demand_factor", "Hệ số nhu cầu", "1"),
-    NumField("max_voltage_drop_pct", "Giới hạn sụt áp dự án (%)", "", "Tối đa 3% chiếu sáng / 5% khác"),
-    NumField("resistivity_ohm_mm2_m", "Điện trở suất (Ω·mm²/m)", "", "Để trống dùng mặc định"),
-    NumField("reactance_ohm_km", "Điện kháng (Ω/km)", "0.08"),
+    NumField("demand_factor", "Hệ số nhu cầu Knc", "1"),
+    NumField("max_voltage_drop_pct", "Giới hạn sụt áp dự án ΔUmax (%)", "", "Tối đa 3% chiếu sáng / 5% khác"),
+    NumField("resistivity_ohm_mm2_m", "Điện trở suất ρ (Ω·mm²/m)", "", "Để trống dùng mặc định"),
+    NumField("reactance_ohm_km", "Điện kháng X (Ω/km)", "0.08"),
 )
 private val ALL_NUMBERS = MAIN_NUMBERS + GEOMETRY + BREAKER + EARTHING + ASSUMPTIONS
 
@@ -135,6 +135,8 @@ fun VietnamScreen(engine: VietnamEngine, favoriteAction: @Composable () -> Unit 
         )
     }
     var result by remember { mutableStateOf<VietnamResult?>(null) }
+    var usedValues by remember { mutableStateOf(emptyMap<String, String>()) }
+    var usedChoices by remember { mutableStateOf(emptyMap<String, String>()) }
     var error by remember { mutableStateOf<String?>(null) }
     val resultAnchor = remember { BringIntoViewRequester() }
     var cbSectionOpen by rememberSaveable { mutableStateOf(false) }
@@ -178,6 +180,7 @@ fun VietnamScreen(engine: VietnamEngine, favoriteAction: @Composable () -> Unit 
             }
         }
         body["phases"] = choices["phases"]!!.toInt()
+        body.getOrPut("voltage_v") { defaultVoltage(choices["phases"]!!).toDouble() }
         body["cable_type"] = choices["cable_type"]
         body["installation_method"] = choices["installation_method"]
         body["circuit_type"] = choices["circuit_type"]
@@ -185,6 +188,8 @@ fun VietnamScreen(engine: VietnamEngine, favoriteAction: @Composable () -> Unit 
         choices["earthing_system"]!!.takeIf { it.isNotEmpty() }?.let { body["earthing_system"] = it }
         try {
             result = engine.calculate(body)
+            usedValues = values.toMap()
+            usedChoices = choices.toMap()
             error = null
             calcTick++
         } catch (e: CalcError) {
@@ -232,7 +237,7 @@ fun VietnamScreen(engine: VietnamEngine, favoriteAction: @Composable () -> Unit 
             )
             Section("Thông số mạch điện", initiallyOpen = true) {
                 MAIN_NUMBERS.forEach { NumberInput(it, values) }
-                Choice("Số pha", listOf("1" to "1 pha", "3" to "3 pha cân bằng"), choices, "phases")
+                Choice("Số pha", listOf("1" to "1 pha", "3" to "3 pha cân bằng"), choices, "phases") { values["voltage_v"] = defaultVoltage(it) }
                 Choice("Vật liệu và cách điện", catalog.cableTypes, choices, "cable_type")
                 Choice("Cách lắp đặt", catalog.methods, choices, "installation_method")
                 catalog.methodNotes[choices["installation_method"]]?.let {
@@ -305,8 +310,8 @@ fun VietnamScreen(engine: VietnamEngine, favoriteAction: @Composable () -> Unit 
                 result?.let {
                     ResultView(
                         r = it,
-                        values = values,
-                        choices = choices,
+                        values = usedValues,
+                        choices = usedChoices,
                         onNavigateToCheck = { checkKey ->
                             val target = when (checkKey) {
                                 "overload", "breaking", "thermal_fault" -> "cb"
@@ -379,7 +384,13 @@ private fun NumberInput(field: NumField, values: MutableMap<String, String>, ime
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Choice(label: String, options: List<Pair<String, String>>, state: MutableMap<String, String>, key: String) {
+private fun Choice(
+    label: String,
+    options: List<Pair<String, String>>,
+    state: MutableMap<String, String>,
+    key: String,
+    onSelect: (String) -> Unit = {},
+) {
     var expanded by remember { mutableStateOf(false) }
     ExposedDropdownMenuBox(expanded, { expanded = it }) {
         OutlinedTextField(
@@ -393,7 +404,7 @@ private fun Choice(label: String, options: List<Pair<String, String>>, state: Mu
         )
         ExposedDropdownMenu(expanded, { expanded = false }) {
             options.forEach { (value, text) ->
-                DropdownMenuItem(text = { Text(text) }, onClick = { state[key] = value; expanded = false })
+                DropdownMenuItem(text = { Text(text) }, onClick = { if (state[key] != value) { state[key] = value; onSelect(value) }; expanded = false })
             }
         }
     }
@@ -488,7 +499,7 @@ private fun ResultView(
         Metric("Dòng tải Ib", "${toFixed(r.designCurrentA, 3)} A")
         shown?.let { Metric("Dòng cho phép Iz", "${formatG(it.izA)} A") }
         Metric("Hệ số CA × CG", "${formatG(r.caFactor)} × ${formatG(r.cgFactor)}")
-        shown?.let { Metric("Sụt áp toàn tuyến", "${toFixed(it.totalVoltageDropPct, 3)} % / ${formatG(r.voltageDropLimitPct)}%") }
+        shown?.let { Metric("Sụt áp toàn tuyến ΔU", "${toFixed(it.totalVoltageDropPct, 3)} % / ${formatG(r.voltageDropLimitPct)}%") }
 
         Text("Kiểm tra phương án", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
         r.checks.forEach { check ->
@@ -528,10 +539,50 @@ private fun ResultView(
     }
 }
 
+/** Kết luận của thuyết minh, viết theo đúng kết quả kiểm tra; không bao giờ khẳng định đạt toàn bộ TCVN. */
+internal fun reportConclusion(cableSizeMm2: Double?, breakerRatingA: Double?, checks: List<Check>): String {
+    fun titles(status: CheckStatus) = checks.filter { it.status == status }.map { "   - ${it.title}" }
+    val failed = titles(CheckStatus.FAIL)
+    val unchecked = titles(CheckStatus.NOT_CHECKED)
+    val option = "Phương án cáp ${cableSizeMm2?.let { "${formatG(it)} mm²" }}" +
+        (breakerRatingA?.let { " và Aptomat ${formatG(it)} A" } ?: "")
+    val lines = mutableListOf<String>()
+    when {
+        cableSizeMm2 == null -> lines += "   KHÔNG ĐẠT: chưa tìm được tiết diện cáp phù hợp trong dải hỗ trợ."
+        failed.isNotEmpty() -> lines += "   $option: KHÔNG ĐẠT."
+        unchecked.isNotEmpty() -> lines += "   $option: phương án SƠ BỘ, chưa phát hiện mục không đạt."
+        else -> lines += "   $option: các phép kiểm tra đã thực hiện đều đạt."
+    }
+    if (failed.isNotEmpty()) {
+        lines += "   Mục không đạt:"
+        lines += failed
+    }
+    if (unchecked.isNotEmpty()) {
+        lines += "   Mục chưa kiểm tra:"
+        lines += unchecked
+    }
+    if (cableSizeMm2 == null || failed.isNotEmpty()) {
+        lines += "   Cần điều chỉnh và tính lại; không dùng làm phương án thiết kế."
+    } else if (unchecked.isNotEmpty()) {
+        lines += "   Cần kiểm tra bổ sung trước khi chốt thiết kế."
+    }
+    lines += "   Phần mềm chưa đánh giá toàn bộ yêu cầu của TCVN 7447."
+    return lines.joinToString("\n")
+}
+
+/** Điện áp lưới hạ thế theo số pha: 220 V cho 1 pha, 380 V cho 3 pha. */
+internal fun defaultVoltage(phases: String): String = if (phases == "1") "220" else "380"
+
+/** Dòng nguồn cấp của thuyết minh; ô điện áp để trống thì theo số pha. */
+internal fun reportSupply(voltageInput: String?, phases: String): String {
+    val voltage = voltageInput?.trim()?.replace(',', '.')?.toDoubleOrNull() ?: defaultVoltage(phases).toDouble()
+    val system = if (phases == "1") "1 pha" else "3 pha cân bằng"
+    return "${formatG(voltage)} V, $system, 50 Hz"
+}
+
 private fun generateTechnicalReport(r: VietnamResult, values: Map<String, String>, choices: Map<String, String>): String {
     val cable = r.selectedCable
     val phases = choices["phases"] ?: "3"
-    val voltage = if (phases == "1") "220 V" else "380 V"
     val loadKw = values["load_kw"] ?: "15"
     val lengthM = values["cable_length_m"] ?: "30"
     val method = choices["installation_method"] ?: "C"
@@ -546,6 +597,8 @@ private fun generateTechnicalReport(r: VietnamResult, values: Map<String, String
         "$statusTag ${c.title}: ${c.detail ?: ""} (${c.reference})"
     }
 
+    val conclusion = reportConclusion(cable?.sizeMm2, r.breakerRatingA, r.checks)
+
     return """
 ================================================================================
                     BẢN THUYẾT MINH TÍNH TOÁN KỸ THUẬT
@@ -559,15 +612,15 @@ private fun generateTechnicalReport(r: VietnamResult, values: Map<String, String
    - TCVN 7447-5-54:2015: Bố trí nối đất và dây bảo vệ PE
 
 2. THÔNG SỐ ĐẦU VÀO CỦA MẠCH:
-   - Nguồn cấp: $voltage, $phases pha cân bằng, 50 Hz
-   - Công suất tính toán: $loadKw kW
+   - Nguồn cấp (U): ${reportSupply(values["voltage_v"], phases)}
+   - Công suất tính toán (P): $loadKw kW
    - Dòng điện tính toán cực đại (Ib): ${toFixed(r.designCurrentA, 2)} A
-   - Chiều dài tuyến cáp: $lengthM m
+   - Chiều dài tuyến cáp (L): $lengthM m
    - Loại cáp: $cableType
    - Phương pháp lắp đặt: Phương pháp $method
 
 3. KẾT QUẢ TÍNH TOÁN VÀ ĐỀ XUẤT THIẾT BỊ:
-   - Tiết diện cáp chọn: ${cable?.let { "${formatG(it.sizeMm2)} mm²" } ?: "Chưa có phương án đạt"}
+   - Tiết diện cáp chọn (S): ${cable?.let { "${formatG(it.sizeMm2)} mm²" } ?: "Chưa có phương án đạt"}
    - Dòng mang tải cho phép đã hiệu chỉnh (Iz): ${cable?.let { "${formatG(it.izA)} A" } ?: "—"}
    - Hệ số hiệu chỉnh môi trường: CA = ${formatG(r.caFactor)}, CG = ${formatG(r.cgFactor)}
    - Sụt áp toàn tuyến (ΔU): ${cable?.let { "${toFixed(it.totalVoltageDropPct, 2)}%" } ?: "—"} (Giới hạn: ${formatG(r.voltageDropLimitPct)}%)
@@ -577,8 +630,7 @@ private fun generateTechnicalReport(r: VietnamResult, values: Map<String, String
 $checksStr
 
 5. KẾT LUẬN:
-   Phương án chọn cáp ${cable?.let { "${formatG(it.sizeMm2)} mm²" } ?: ""} và Aptomat ${r.breakerRatingA?.let { "${formatG(it)} A" } ?: ""}
-   đáp ứng đầy đủ các tiêu chuẩn kỹ thuật an toàn điện hạ áp hiện hành.
+$conclusion
 ================================================================================
     """.trimIndent()
 }
@@ -587,7 +639,7 @@ $checksStr
 internal fun Metric(label: String, value: String) {
     Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
-            Text(label.uppercase(), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
+            Text(label, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
             Text(value, fontSize = 24.sp, fontWeight = FontWeight.Bold)
         }
     }

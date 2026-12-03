@@ -38,25 +38,25 @@ export default function CalculationReportModal({ isOpen, onClose, result, formIn
       ["Ngày lập:", nowStr],
       [],
       ["THÔNG SỐ ĐẦU VÀO"],
-      ["Công suất phụ tải (kW)", formInputs.load_kw],
-      ["Điện áp định mức (V)", formInputs.voltage_v],
-      ["Hệ số công suất (cos phi)", formInputs.power_factor],
+      ["Công suất phụ tải P (kW)", formInputs.load_kw],
+      ["Điện áp định mức U (V)", formInputs.voltage_v],
+      ["Hệ số công suất cosφ", formInputs.power_factor],
       ["Số pha", formInputs.phases],
       ["Loại cáp", formInputs.cable_type],
       ["Phương pháp lắp đặt", formInputs.installation_method],
-      ["Chiều dài tuyến cáp (m)", formInputs.cable_length_m],
-      ["Nhiệt độ môi trường (°C)", formInputs.ambient_temp_c],
+      ["Chiều dài tuyến cáp L (m)", formInputs.cable_length_m],
+      ["Nhiệt độ môi trường θa (°C)", formInputs.ambient_temp_c],
       ["Số mạch đi chung", formInputs.num_grouped_circuits],
       [],
       ["KẾT QUẢ TÍNH TOÁN"],
-      ["Tiết diện cáp chọn (mm²)", cable?.size_mm2 ?? "Chưa tìm được"],
-      ["Dòng định mức CB chọn (A)", result.breaker_rating_a ?? "—"],
+      ["Tiết diện cáp chọn S (mm²)", cable?.size_mm2 ?? "Chưa tìm được"],
+      ["Dòng định mức CB chọn In (A)", result.breaker_rating_a ?? "—"],
       ["Dòng tính toán Ib (A)", result.design_current_a],
       ["Dòng cho phép của cáp Iz (A)", cable?.iz_a ?? "—"],
       ["Hệ số hiệu chỉnh môi trường (Ca)", result.ca_factor],
       ["Hệ số hiệu chỉnh nhóm mạch (Cg)", result.cg_factor],
-      ["Độ sụt áp toàn tuyến (%)", cable?.total_voltage_drop_pct ?? "—"],
-      ["Giới hạn sụt áp cho phép (%)", result.voltage_drop_limit_pct],
+      ["Độ sụt áp toàn tuyến ΔU (%)", cable?.total_voltage_drop_pct ?? "—"],
+      ["Giới hạn sụt áp cho phép ΔUmax (%)", result.voltage_drop_limit_pct],
       [],
       ["KẾT QUẢ KIỂM TRA ĐIỀU KIỆN"],
       ...result.checks.map((c) => [c.title, c.status.toUpperCase(), c.detail, c.reference]),
@@ -179,7 +179,7 @@ export default function CalculationReportModal({ isOpen, onClose, result, formIn
                     <td className="py-1 font-semibold">Phương pháp {formInputs.installation_method}</td>
                   </tr>
                   <tr>
-                    <td className="py-1 text-neutral-600">Nhiệt độ môi trường</td>
+                    <td className="py-1 text-neutral-600">Nhiệt độ môi trường (θa)</td>
                     <td className="py-1 font-semibold">{formInputs.ambient_temp_c} °C</td>
                     <td className="py-1 text-neutral-600">Số mạch đi chung (Nhóm)</td>
                     <td className="py-1 font-semibold">{formInputs.num_grouped_circuits} mạch</td>

@@ -16,8 +16,8 @@ from backend.engines.electrical.cable_sizing import CableSizingInput, calculate_
 from backend.models.project import BatchCircuit, DesignBasis
 
 SCHEDULE_COLUMNS = [
-    "Mã", "Mô tả", "Tải (kW)", "PF", "Số pha", "Chiều dài (m)",
-    "Ib (A)", "Cáp (mm²)", "Loại cáp", "Phương pháp", "Sụt áp (%)", "Tuân thủ", "Cảnh báo",
+    "Mã", "Mô tả", "Tải P (kW)", "cosφ", "Số pha", "Chiều dài L (m)",
+    "Ib (A)", "Tiết diện cáp S (mm²)", "Loại cáp", "Phương pháp", "Sụt áp ΔU (%)", "Tuân thủ", "Cảnh báo",
 ]
 
 

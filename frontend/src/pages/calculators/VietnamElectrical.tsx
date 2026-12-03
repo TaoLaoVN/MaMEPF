@@ -169,30 +169,30 @@ export default function VietnamElectrical() {
             <fieldset disabled={loading || !catalog} className="grid min-w-0 gap-4">
               <legend className="mb-4 text-lg font-semibold">Thông số mạch điện</legend>
               <div className="grid grid-cols-2 gap-4">
-                {number("load_kw", "Công suất điện (kW)", 0.001, 1000)}
+                {number("load_kw", "Công suất điện P (kW)", 0.001, 1000)}
                 {number("power_factor", "Hệ số công suất cosφ", 0.1, 1)}
                 <Field label="Số pha"><Select value={form.phases} onChange={(e) => set("phases", e.target.value)}><option value="1">1 pha</option><option value="3">3 pha cân bằng</option></Select></Field>
-                {number("voltage_v", "Điện áp (V)", 100, 1000, form.phases === "1" ? "Pha–trung tính" : "Điện áp dây–dây")}
+                {number("voltage_v", "Điện áp U (V)", 100, 1000, form.phases === "1" ? "Pha–trung tính" : "Điện áp dây–dây")}
               </div>
               <Field label="Vật liệu và cách điện dây dẫn"><Select value={form.cable_type} onChange={(e) => set("cable_type", e.target.value)}>{Object.entries(catalog?.cable_types ?? {}).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</Select></Field>
               <InstallationMethod value={form.installation_method} onChange={value => set("installation_method", value)} options={Object.entries(catalog?.methods ?? {}).map(([value, label]) => ({ value, label }))} note={catalog?.method_notes?.[form.installation_method]} phases={form.phases} />
               <div className="grid grid-cols-2 gap-4">
-                {number("cable_length_m", "Chiều dài (m)", 0.1, 10000, "Chiều dài một chiều")}
-                {number("ambient_temp_c", ground ? "Nhiệt độ đất (°C)" : "Nhiệt độ không khí (°C)", temperatureRange?.[0] ?? 10, temperatureRange?.[1] ?? 45, `${temperatureRange?.[0] ?? 10}–${temperatureRange?.[1] ?? 45} °C đã đối chiếu; mốc tham chiếu ${ground ? 20 : 30} °C.`)}
+                {number("cable_length_m", "Chiều dài L (m)", 0.1, 10000, "Chiều dài một chiều")}
+                {number("ambient_temp_c", ground ? "Nhiệt độ đất θa (°C)" : "Nhiệt độ không khí θa (°C)", temperatureRange?.[0] ?? 10, temperatureRange?.[1] ?? 45, `${temperatureRange?.[0] ?? 10}–${temperatureRange?.[1] ?? 45} °C đã đối chiếu; mốc tham chiếu ${ground ? 20 : 30} °C.`)}
               </div>
               {number("num_grouped_circuits", ground ? "Số mạch / ống đặt sát nhau" : "Số mạch bó sát nhau", 1, gOnly ? 1 : 9, gOnly ? "G chỉ hỗ trợ một mạch độc lập; B.52.1 không cho G hệ số nhóm." : "Mạch đồng nhất, mang tải đồng đều; E/F dùng hệ số B.52.17 hàng 1; không phải số lõi cáp.", 1)}
               {number("parallel_runs", "Số tuyến song song mỗi pha", 1, 6, "Các tuyến cùng vật liệu, tiết diện, chiều dài xấp xỉ, không có nhánh dọc tuyến (523.7).", 1)}
               <Field label="Loại phụ tải"><Select value={form.circuit_type} onChange={(e) => set("circuit_type", e.target.value)}><option value="power">Động lực / tải khác — 5%</option><option value="lighting">Chiếu sáng — 3%</option></Select></Field>
-              {!singleCoreMethod && number("third_harmonic_pct", "Hài bậc ba của dòng pha (%)", 0, 100, "Để trống khi không có dữ liệu hài. Bảng E.52.1 chỉ áp dụng cho cáp bốn/năm lõi có trung tính cùng tiết diện pha.")}
-              {number("upstream_voltage_drop_pct", "Sụt áp phía trước (%)", 0, 100, "Nhập 0 khi tính từ điểm gốc hệ thống.")}
+              {!singleCoreMethod && number("third_harmonic_pct", "Hài bậc ba của dòng pha h₃ (%)", 0, 100, "Để trống khi không có dữ liệu hài. Bảng E.52.1 chỉ áp dụng cho cáp bốn/năm lõi có trung tính cùng tiết diện pha.")}
+              {number("upstream_voltage_drop_pct", "Sụt áp phía trước ΔU (%)", 0, 100, "Nhập 0 khi tính từ điểm gốc hệ thống.")}
               <details ref={cbDetailsRef} className="border-t border-border pt-4">
                 <summary className="cursor-pointer font-semibold">Thông số CB & kiểm tra bổ sung</summary>
                 <div className="mt-4 grid gap-4">
-                  {number("breaker_rating_a", "Dòng CB / chỉnh định (A)", 1, 630, "Để trống: tự chọn cấp dòng ứng viên.")}
+                  {number("breaker_rating_a", "Dòng CB / chỉnh định In (A)", 1, 630, "Để trống: tự chọn cấp dòng ứng viên.")}
                   {number("breaker_i2_factor", "Hệ số I2 / In", 1, 3, "Nhập từ dữ liệu thiết bị. Để trống: chưa kiểm tra I2.")}
-                  {number("fault_current_ka", "Dòng ngắn mạch tại CB (kA)", 0.001, 100)}
-                  {number("breaking_capacity_ka", "Khả năng cắt CB (kA)", 0.001, 200, "Icn/Icu theo loại thiết bị, tại điện áp đang sử dụng; chưa kiểm tra Ics/chọn lọc.")}
-                  {number("protection_trip_time_s", "Thời gian cắt của thiết bị bảo vệ (s)", 0.001, 5, "Dùng kiểm tra đoạn nhiệt I²t (434.5.2) và PE (543.1.2); giới hạn 5 s.")}
+                  {number("fault_current_ka", "Dòng ngắn mạch Ik tại CB (kA)", 0.001, 100)}
+                  {number("breaking_capacity_ka", "Khả năng cắt CB Icn/Icu (kA)", 0.001, 200, "Icn/Icu theo loại thiết bị, tại điện áp đang sử dụng; chưa kiểm tra Ics/chọn lọc.")}
+                  {number("protection_trip_time_s", "Thời gian cắt t của thiết bị bảo vệ (s)", 0.001, 5, "Dùng kiểm tra đoạn nhiệt I²t (434.5.2) và PE (543.1.2); giới hạn 5 s.")}
                 </div>
               </details>
               <details ref={earthingDetailsRef} className="border-t border-border pt-4">
@@ -226,16 +226,16 @@ export default function VietnamElectrical() {
                   {form.earthing_system === "TN" && number("protection_ia_a", "Dòng gây cắt trong thời gian yêu cầu Ia (A)", 0.01, 100000, "Theo đặc tính thiết bị; nếu dùng RCD, nhập IΔn ở dưới là đủ.")}
                   {form.earthing_system !== "" && number("rcd_idn_ma", "Dòng dư tác động RCD IΔn (mA)", 0.001, 1000, "RCD cũng dùng làm Ia cho hệ TN; ổ cắm ≤ 20 A dùng chung cần ≤ 30 mA theo 415.1.")}
                   {form.earthing_system === "TT" && number("earth_resistance_ra_ohm", "Điện trở nối đất thiết bị RA (Ω)", 0.001, 10000, "RA × IΔn ≤ 50 V theo 411.5.3.")}
-                  {number("pe_size_mm2", "Tiết diện dây PE (mm²)", 0.5, 630, "Đối chiếu Bảng 54.2 và công thức 543.1.2 của TCVN 7447-5-54:2015 khi có dòng sự cố và thời gian cắt.")}
+                  {number("pe_size_mm2", "Tiết diện dây PE Spe (mm²)", 0.5, 630, "Đối chiếu Bảng 54.2 và công thức 543.1.2 của TCVN 7447-5-54:2015 khi có dòng sự cố và thời gian cắt.")}
                 </div>
               </details>
               <details className="border-t border-border pt-4">
                 <summary className="cursor-pointer font-semibold">Giả thiết tính toán</summary>
                 <div className="mt-4 grid gap-4">
-                  {number("demand_factor", "Hệ số nhu cầu", 0.001, 1)}
-                  {number("max_voltage_drop_pct", "Giới hạn sụt áp dự án (%)", 0.01, form.circuit_type === "lighting" ? 3 : 5, "Để trống: 3% chiếu sáng / 5% tải khác; áp dụng toàn tuyến.")}
-                  {number("resistivity_ohm_mm2_m", "Điện trở suất (Ω·mm²/m)", 0.0175, 0.04, "Để trống: PVC 0,0225; XLPE 0,0237. Có thể nhập theo dữ liệu cáp.")}
-                  {number("reactance_ohm_km", "Điện kháng (Ω/km)", 0, 2, "0,08 là giả thiết từ Schneider EIG; thay bằng dữ liệu cáp nếu có.")}
+                  {number("demand_factor", "Hệ số nhu cầu Knc", 0.001, 1)}
+                  {number("max_voltage_drop_pct", "Giới hạn sụt áp dự án ΔUmax (%)", 0.01, form.circuit_type === "lighting" ? 3 : 5, "Để trống: 3% chiếu sáng / 5% tải khác; áp dụng toàn tuyến.")}
+                  {number("resistivity_ohm_mm2_m", "Điện trở suất ρ (Ω·mm²/m)", 0.0175, 0.04, "Để trống: PVC 0,0225; XLPE 0,0237. Có thể nhập theo dữ liệu cáp.")}
+                  {number("reactance_ohm_km", "Điện kháng X (Ω/km)", 0, 2, "0,08 là giả thiết từ Schneider EIG; thay bằng dữ liệu cáp nếu có.")}
                 </div>
               </details>
               <Button type="submit" size="lg" disabled={incompatible}>{loading ? <><Spinner /> Đang tính…</> : !catalog ? "Đang tải bảng tra…" : "Tính dây & CB"}</Button>
@@ -280,7 +280,7 @@ export default function VietnamElectrical() {
               <Stat label="Dòng tải Ib" value={fmt(result.design_current_a)} unit="A" />
               <Stat label="Dòng cho phép Iz" value={fmt(cable?.iz_a)} unit="A" />
               <Stat label="Hệ số Ca × Cg" value={`${fmt(result.ca_factor)} × ${fmt(result.cg_factor)}`} />
-              <Stat label="Sụt áp toàn tuyến" value={fmt(cable?.total_voltage_drop_pct)} unit={`% / ${fmt(result.voltage_drop_limit_pct)}%`} />
+              <Stat label="Sụt áp toàn tuyến ΔU" value={fmt(cable?.total_voltage_drop_pct)} unit={`% / ${fmt(result.voltage_drop_limit_pct)}%`} />
             </div>
             {cable && CADIVI_XLPE_CU_SPECS[cable.size_mm2] && (
               <Card className="border-brand/30 bg-brand/5 p-5">

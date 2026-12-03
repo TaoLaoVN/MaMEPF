@@ -89,8 +89,9 @@ Lưu ý: Ứng dụng là công cụ trợ giúp tính toán sơ bộ. Người 
 - **Loại ứng dụng (App Type):** Ứng dụng (App).
 - **Danh mục (Category):** Năng suất (Productivity) hoặc Công cụ (Tools).
 - **Thẻ (Tags):** Kỹ thuật, Công cụ, Năng suất, Xây dựng.
-- **Email hỗ trợ:** (Nhập email tiếp nhận phản hồi của bạn).
-- **Số điện thoại & Trang web:** (Không bắt buộc).
+- **Email hỗ trợ:** support.mamepf@mahung.space
+- **Trang web:** https://mamepf.mahung.space
+- **Số điện thoại:** (Không bắt buộc).
 
 ---
 
@@ -118,7 +119,7 @@ Cập nhật lần cuối: Tháng 11/2026
 Mọi thông số kỹ thuật, bài tính toán và dữ liệu dự án bạn nhập được xử lý cục bộ và lưu trữ ngay trong bộ nhớ thiết bị của bạn. Khi gỡ cài đặt ứng dụng, toàn bộ dữ liệu này sẽ bị xóa cùng ứng dụng.
 
 3. Quyền hạn ứng dụng:
-Ứng dụng không yêu cầu các quyền nhạy cảm (như Vị trí, Danh bạ, Camera, Micro hay Bộ nhớ ngoài). Quyền mạng (Internet) nếu có chỉ dùng để mở các liên kết tham chiếu tài liệu tiêu chuẩn khi bạn chủ động nhấn vào.
+Ứng dụng không yêu cầu các quyền nhạy cảm (như Vị trí, Danh bạ, Camera, Micro hay Bộ nhớ ngoài). Ứng dụng cũng không yêu cầu quyền Internet; liên kết tài liệu tham chiếu và website mở bằng trình duyệt khi bạn chủ động nhấn vào.
 
 4. Dịch vụ bên thứ ba:
 Ứng dụng không tích hợp dịch vụ quảng cáo, không sử dụng công cụ phân tích theo dõi (Analytics/Tracking).
@@ -127,7 +128,8 @@ Mọi thông số kỹ thuật, bài tính toán và dữ liệu dự án bạn 
 Ứng dụng là công cụ kỹ thuật dành cho người lớn (kỹ sư, sinh viên), không hướng tới đối tượng trẻ em dưới 13 tuổi.
 
 6. Liên hệ:
-Nếu có bất kỳ thắc mắc nào về chính sách quyền riêng tư, vui lòng gửi email về: [email hỗ trợ của bạn]
+Nếu có bất kỳ thắc mắc nào về chính sách quyền riêng tư, vui lòng gửi email về: support.mamepf@mahung.space
+Website: https://mamepf.mahung.space
 ```
 
 ---
@@ -141,7 +143,7 @@ Vào mục **Chính sách và chương trình** $\rightarrow$ **An toàn dữ li
 
 ### 4.2. Phân loại nội dung (Content Rating - Khảo sát IARC)
 Vào mục **Phân loại nội dung** $\rightarrow$ **Bắt đầu làm bảng câu hỏi**:
-- Điền email liên hệ của bạn.
+- Điền email liên hệ: support.mamepf@mahung.space.
 - Chọn danh mục: **Tiện ích, Năng suất, Liên lạc hoặc Khác**.
 - Trả lời: Chọn **Không** cho toàn bộ câu hỏi liên quan đến bạo lực, tình dục, ngôn từ tục tĩu, chất kích thích, cờ bạc, chia sẻ vị trí hoặc tính năng mạng xã hội.
 - Kết quả IARC dự kiến: **PEGI 3 / Everyone** (Mọi lứa tuổi).
@@ -180,8 +182,8 @@ App phát hành là bản native Kotlin/Compose trong thư mục `android-native
 ### Bước 2: Tăng mã phiên bản (Version Code)
 Trước mỗi lần tải bản mới lên Play Store, mở [`android-native/app/build.gradle.kts`](file:///d:/MaMEPF/android-native/app/build.gradle.kts) và tăng:
 ```kotlin
-versionCode = 4       // Tăng thêm 1 đơn vị mỗi lần phát hành (vd: 4 -> 5)
-versionName = "2.2.0" // Phiên bản hiển thị cho người dùng
+versionCode = 6       // Tăng thêm 1 đơn vị mỗi lần phát hành (vd: 5 -> 6)
+versionName = "2.3.1" // Phiên bản hiển thị cho người dùng
 ```
 
 ### Bước 3: Chạy lệnh build file `.aab`

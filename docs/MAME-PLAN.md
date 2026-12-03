@@ -23,7 +23,7 @@ Bộ công cụ tính toán MEP bằng tiếng Việt cho kỹ sư và sinh viê
 | Test Android (`gradlew testDebugUnitTest`) | chạy lại 14/11/2026: 9 test, 0 lỗi (CalculatorSpecs 3, ElectricalParity 1, OtherParity 1, VietnamEngineParity 4) |
 | `app-release.aab` | Có, build 14/11/2026 |
 | `npm audit` | **6 mục moderate** (từ 21): chỉ còn `minimatch` trong `@typescript-eslint` (công cụ lint, chưa có bản vá); không vào bundle |
-| Phiên bản | Android **2.2.0 (code 4)**, `frontend/package.json` 2.2.0 (đã thống nhất) |
+| Phiên bản | Android **2.3.1 (code 6)**, `frontend/package.json` 2.3.1 (đã thống nhất) |
 | Kích thước | 302 file trong Git; app native ~5.500 dòng Kotlin |
 
 Ghi chú xác minh: Gradle đã chạy lại 14/11/2026 (JDK 17). Smoke test trình duyệt chỉ làm cho bản web offline (định tuyến, tính Sụt áp, kiểm tra nhập); chưa thử trên thiết bị Android thật hoặc bản có backend.

@@ -26,7 +26,7 @@ export function createBackup(): MameBackupData {
 
   return {
     app: "MaMEPF",
-    version: "2.2.0",
+    version: "2.3.1",
     exportedAt: new Date().toISOString(),
     data,
   };

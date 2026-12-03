@@ -97,10 +97,10 @@ export default function CoolingLoad() {
               <Input value={form.zone_name} onChange={(e) => set("zone_name", e.target.value)} />
             </Field>
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Diện tích sàn (m²)">
+              <Field label="Diện tích sàn S (m²)">
                 <Input type="number" value={form.floor_area_m2} onChange={(e) => num("floor_area_m2", e.target.value)} />
               </Field>
-              <Field label="Diện tích kính (m²)">
+              <Field label="Diện tích kính S (m²)">
                 <Input type="number" value={form.glass_area_m2} onChange={(e) => num("glass_area_m2", e.target.value)} />
               </Field>
             </div>
@@ -110,7 +110,7 @@ export default function CoolingLoad() {
               </Select>
             </Field>
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Số người">
+              <Field label="Số người N">
                 <Input type="number" value={form.occupancy} onChange={(e) => num("occupancy", e.target.value)} />
               </Field>
               <Field label="COP chiller">
@@ -163,11 +163,11 @@ export default function CoolingLoad() {
 
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <Stat label="Ngoài trời / Trong nhà" value={`${result.outdoor_db_c} / ${result.indoor_db_c}`} unit="°C" />
-                <Stat label="Công suất chiller" value={result.chiller_power_kw} unit="kW" />
-                <Stat label="Gió cấp" value={result.supply_airflow_l_s} unit="L/s" />
-                <Stat label="Số lần trao đổi gió" value={result.room_air_changes_per_hour} unit="ACH" />
-                <Stat label="Tải lạnh (TR)" value={result.total_cooling_tr} unit="TR" />
-                <Stat label="Mật độ tải" value={result.cooling_w_per_m2} unit="W/m²" />
+                <Stat label="Công suất chiller P" value={result.chiller_power_kw} unit="kW" />
+                <Stat label="Gió cấp Q" value={result.supply_airflow_l_s} unit="L/s" />
+                <Stat label="Số lần trao đổi gió n" value={result.room_air_changes_per_hour} unit="ACH" />
+                <Stat label="Tải lạnh Q" value={result.total_cooling_tr} unit="TR" />
+                <Stat label="Mật độ tải q" value={result.cooling_w_per_m2} unit="W/m²" />
               </div>
 
               <Card className="p-6">

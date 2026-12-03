@@ -21,19 +21,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Gavel
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.VerifiedUser
-import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -45,7 +41,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -68,7 +63,6 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
     val context = LocalContext.current
-    var showProDialog by remember { mutableStateOf(false) }
     var showPrivacyDialog by remember { mutableStateOf(false) }
     var showTermsDialog by remember { mutableStateOf(false) }
 
@@ -76,7 +70,7 @@ fun AboutScreen(onBack: () -> Unit) {
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text("Giới thiệu & Gói dịch vụ", fontWeight = FontWeight.Bold, fontSize = 18.sp) },
+                title = { Text("Giới thiệu", fontWeight = FontWeight.Bold, fontSize = 18.sp) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Quay lại")
@@ -128,76 +122,17 @@ fun AboutScreen(onBack: () -> Unit) {
                         )
                         Spacer(Modifier.height(10.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Pill("Phiên bản 2.2.0", MaterialTheme.colorScheme.primary)
+                            Pill("Phiên bản 2.3.1", MaterialTheme.colorScheme.primary)
                             Pill("Build 2026.11", SuccessColor)
                             Pill("Ngoại tuyến 100%", WarningColor)
                         }
                         Spacer(Modifier.height(14.dp))
                         Text(
-                            "MaMEPF là ứng dụng chuyên dụng dành cho Kỹ sư Tư vấn thiết kế, Quản lý dự án, Giám sát và Nhà thầu MEP tại Việt Nam. Tích hợp đầy đủ các tiêu chuẩn TCVN 7447, QCVN 02:2022/BXD, QCVN 06:2022/BXD và chuẩn quốc tế IEC, ASHRAE, NFPA.",
+                            "MaMEPF là ứng dụng chuyên dụng dành cho Kỹ sư Tư vấn thiết kế, Quản lý dự án, Giám sát và Nhà thầu MEP tại Việt Nam. Hỗ trợ tính toán và đối chiếu trong phạm vi công bố theo TCVN 7447, QCVN 02:2022/BXD, QCVN 06:2022/BXD, có tham chiếu IEC, ASHRAE, NFPA.",
                             fontSize = 13.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             lineHeight = 18.sp,
                         )
-                    }
-                }
-            }
-
-            // 2. Thẻ Gói mua & Nâng cấp Pro (In-App Subscriptions & Upgrades)
-            item {
-                Card(
-                    shape = RoundedCornerShape(24.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(Modifier.padding(18.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .size(36.dp)
-                                    .background(Color(0xFFF59E0B).copy(alpha = 0.16f), RoundedCornerShape(10.dp)),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(Icons.Outlined.WorkspacePremium, null, tint = Color(0xFFD97706), modifier = Modifier.size(20.dp))
-                            }
-                            Spacer(Modifier.size(10.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text("Gói dịch vụ & Tính năng Pro", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                                Text("Trang bị chuyên sâu cho kỹ sư & doanh nghiệp", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                            Pill("Gói Miễn phí", SuccessColor)
-                        }
-
-                        Spacer(Modifier.height(16.dp))
-
-                        // Box so sánh gói
-                        Card(
-                            shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                ProFeatureItem("Tính chọn cáp & CB theo TCVN 7447, sụt áp, ngắn mạch", isFree = true)
-                                ProFeatureItem("Sơ đồ nguyên lý đơn tuyến trực quan (SLD)", isFree = true)
-                                ProFeatureItem("Tra cứu quy cách thương phẩm Cadivi & Schneider", isFree = true)
-                                ProFeatureItem("Xuất bản Thuyết minh kỹ thuật A4 không Watermark", isFree = false)
-                                ProFeatureItem("Xuất sơ đồ đơn tuyến sang file AutoCAD (.DXF)", isFree = false)
-                                ProFeatureItem("Tính toán phân phối phụ tải hàng loạt (Cable Schedule)", isFree = false)
-                                ProFeatureItem("Đồng bộ dữ liệu Cloud dự án & Cố vấn tiêu chuẩn 1-1", isFree = false)
-                            }
-                        }
-
-                        Spacer(Modifier.height(14.dp))
-                        Button(
-                            onClick = { showProDialog = true },
-                            shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB)),
-                            modifier = Modifier.fillMaxWidth().height(46.dp),
-                        ) {
-                            Icon(Icons.Outlined.Star, null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.size(8.dp))
-                            Text("Đăng ký nhận ưu đãi gói Pro (Giảm 50%)", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                        }
                     }
                 }
             }
@@ -242,11 +177,11 @@ fun AboutScreen(onBack: () -> Unit) {
                         SettingItemRow(
                             icon = Icons.Outlined.VerifiedUser,
                             title = "Quyền hạn của ứng dụng (Permissions)",
-                            subtitle = "Chỉ yêu cầu quyền lưu file khi xuất PDF / sao lưu .mame",
+                            subtitle = "Không yêu cầu quyền bộ nhớ hay quyền Internet",
                             onClick = {
                                 Toast.makeText(
                                     context,
-                                    "MaMEPF chỉ cần quyền bộ nhớ để lưu file xuất Thuyết minh kỹ thuật.",
+                                    "MaMEPF không yêu cầu quyền bộ nhớ, Internet hay quyền nhạy cảm nào.",
                                     Toast.LENGTH_LONG,
                                 ).show()
                             },
@@ -288,10 +223,10 @@ fun AboutScreen(onBack: () -> Unit) {
                         OutlinedButton(
                             onClick = {
                                 val intent = Intent(Intent.ACTION_SENDTO).apply {
-                                    data = Uri.parse("mailto:support@mamepf.com?subject=[MaMEPF%20Support]%20Yeu%20cau%20ho%20tro%20ky%20thuat")
+                                    data = Uri.parse("mailto:support.mamepf@mahung.space?subject=[MaMEPF%20Support]%20Yeu%20cau%20ho%20tro%20ky%20thuat")
                                 }
                                 runCatching { context.startActivity(intent) }.onFailure {
-                                    Toast.makeText(context, "Email: support@mamepf.com", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "Email: support.mamepf@mahung.space", Toast.LENGTH_SHORT).show()
                                 }
                             },
                             shape = RoundedCornerShape(12.dp),
@@ -299,7 +234,21 @@ fun AboutScreen(onBack: () -> Unit) {
                         ) {
                             Icon(Icons.Outlined.Email, null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.size(8.dp))
-                            Text("Email hỗ trợ: support@mamepf.com", fontSize = 12.sp)
+                            Text("Email hỗ trợ: support.mamepf@mahung.space", fontSize = 12.sp)
+                        }
+
+                        Spacer(Modifier.height(8.dp))
+                        OutlinedButton(
+                            onClick = {
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://mamepf.mahung.space"))
+                                runCatching { context.startActivity(intent) }.onFailure {
+                                    Toast.makeText(context, "Website: https://mamepf.mahung.space", Toast.LENGTH_SHORT).show()
+                                }
+                            },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text("Website: mamepf.mahung.space", fontSize = 12.sp)
                         }
                     }
                 }
@@ -315,40 +264,6 @@ fun AboutScreen(onBack: () -> Unit) {
                 )
             }
         }
-    }
-
-    // Dialog thông báo Gói Pro
-    if (showProDialog) {
-        AlertDialog(
-            onDismissRequest = { showProDialog = false },
-            icon = { Icon(Icons.Outlined.WorkspacePremium, null, tint = Color(0xFFD97706), modifier = Modifier.size(32.dp)) },
-            title = { Text("Chương trình MaMEPF Pro", fontWeight = FontWeight.Bold, fontSize = 18.sp) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        "Gói Pro đang được hoàn thiện các tính năng xuất bản vẽ CAD (.DXF) và bảng tính khối lượng phụ tải tự động.",
-                        fontSize = 13.sp,
-                    )
-                    Text(
-                        "Hệ thống đã ghi nhận quan tâm của bạn. Bạn sẽ nhận được mã kích hoạt trải nghiệm miễn phí 3 tháng và ưu đãi giảm 50% trọn đời ngay khi ra mắt!",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-            },
-            confirmButton = {
-                Button(onClick = {
-                    showProDialog = false
-                    Toast.makeText(context, "Đã ghi nhận đăng ký ưu đãi Pro thành công!", Toast.LENGTH_SHORT).show()
-                }) {
-                    Text("Đồng ý")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showProDialog = false }) { Text("Đóng") }
-            },
-        )
     }
 
     // Dialog Chính sách bảo mật
@@ -368,7 +283,7 @@ fun AboutScreen(onBack: () -> Unit) {
                         fontSize = 12.sp, lineHeight = 16.sp,
                     )
                     Text(
-                        "3. Sao lưu & Đồng bộ: Khi bạn xuất file Thuyết minh A4 hoặc tệp .mame, tệp được lưu trực tiếp vào thư mục Tải về (Downloads) trên máy của bạn.",
+                        "3. Lưu và chia sẻ: Dữ liệu app ghi nhớ được lưu trong vùng nhớ riêng của ứng dụng và bị xóa khi gỡ cài đặt. Thuyết minh và kết quả chỉ được đưa ra ngoài app khi bạn chủ động Sao chép hoặc Chia sẻ.",
                         fontSize = 12.sp, lineHeight = 16.sp,
                     )
                 }
@@ -404,32 +319,6 @@ fun AboutScreen(onBack: () -> Unit) {
             confirmButton = {
                 Button(onClick = { showTermsDialog = false }) { Text("Đồng ý") }
             },
-        )
-    }
-}
-
-@Composable
-private fun ProFeatureItem(text: String, isFree: Boolean) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(
-            imageVector = if (isFree) Icons.Outlined.Check else Icons.Outlined.Star,
-            contentDescription = null,
-            tint = if (isFree) SuccessColor else Color(0xFFD97706),
-            modifier = Modifier.size(16.dp),
-        )
-        Spacer(Modifier.size(8.dp))
-        Text(
-            text = text,
-            fontSize = 12.sp,
-            color = if (isFree) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
-            fontWeight = if (isFree) FontWeight.Normal else FontWeight.SemiBold,
-            modifier = Modifier.weight(1f),
-        )
-        Text(
-            text = if (isFree) "Bản Free" else "Gói Pro",
-            fontSize = 11.sp,
-            color = if (isFree) MaterialTheme.colorScheme.onSurfaceVariant else Color(0xFFD97706),
-            fontWeight = FontWeight.Bold,
         )
     }
 }

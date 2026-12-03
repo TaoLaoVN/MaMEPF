@@ -33,7 +33,7 @@ describe("Offline Backup (.mame)", () => {
   it("restores valid backup data into localStorage", () => {
     const backupJson = JSON.stringify({
       app: "MaMEPF",
-      version: "2.2.0",
+      version: "2.3.1",
       exportedAt: new Date().toISOString(),
       data: {
         "mame:calc:motor-starting": JSON.stringify({ motor_kw: 45 }),

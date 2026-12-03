@@ -13,7 +13,7 @@ const LINKS = [
   { to: "/calc/vietnam-electrical", label: "Điện Việt Nam" },
   { to: "/", label: "Trang chủ" },
   { to: "/modules", label: "Công cụ" },
-  { to: "/about", label: "Giới thiệu & Gói Pro" },
+  { to: "/about", label: "Giới thiệu" },
   { to: "/tools/cable-schedule", label: "Tính theo lô", onlineOnly: true },
   { to: "/tools/projects", label: "Dự án", onlineOnly: true },
 ];
@@ -60,7 +60,7 @@ export default function Navbar() {
     <header className={`app-header sticky top-0 z-40 border-b border-border/70 bg-bg/80 backdrop-blur-xl ${OFFLINE ? "android-app-header" : ""}`}>
       <nav className={OFFLINE ? "container-page flex h-14 items-center justify-between gap-4 md:h-16" : "container-page flex h-16 items-center justify-between gap-4"}>
         <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <img src="/logo.svg" alt="MaMEPF Logo" className={`rounded-xl shadow-sm ${OFFLINE ? "h-8 w-8 md:h-9 md:w-9" : "h-9 w-9"}`} />
+          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="MaMEPF Logo" className={`rounded-xl shadow-sm ${OFFLINE ? "h-8 w-8 md:h-9 md:w-9" : "h-9 w-9"}`} />
           <span className="text-lg font-extrabold tracking-tight">
             Ma<span className="text-brand">MEPF</span>
           </span>

@@ -2,7 +2,7 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 
-const offline = process.env.VITE_OFFLINE === "1" || process.env.npm_lifecycle_event === "build:android";
+const offline = process.env.VITE_OFFLINE === "1" || ["build:android", "build:site"].includes(process.env.npm_lifecycle_event ?? "");
 
 export default defineConfig({
   plugins: [react()],

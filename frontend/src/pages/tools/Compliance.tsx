@@ -11,9 +11,9 @@ const COLS: Column[] = [
   { name: "circuit_reference", label: "Mã", type: "text" },
   { name: "design_current_a", label: "Ib (A)", type: "number" },
   { name: "derated_rating_iz_a", label: "Iz (A)", type: "number" },
-  { name: "voltage_drop_pct", label: "Sụt áp (%)", type: "number", step: 0.1 },
-  { name: "cable_size_mm2", label: "Tiết diện (mm²)", type: "number" },
-  { name: "earth_size_mm2", label: "Dây tiếp đất (mm²)", type: "number" },
+  { name: "voltage_drop_pct", label: "Sụt áp ΔU (%)", type: "number", step: 0.1 },
+  { name: "cable_size_mm2", label: "Tiết diện S (mm²)", type: "number" },
+  { name: "earth_size_mm2", label: "Tiết diện dây tiếp đất Spe (mm²)", type: "number" },
 ];
 const BLANK = { circuit_reference: "", design_current_a: 80, derated_rating_iz_a: 95, voltage_drop_pct: 2.5, cable_size_mm2: 25, earth_size_mm2: 16 };
 

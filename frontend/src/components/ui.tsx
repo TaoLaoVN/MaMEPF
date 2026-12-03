@@ -117,7 +117,7 @@ export const Select = forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<H
 export function Stat({ label, value, unit }: { label: string; value: React.ReactNode; unit?: string }) {
   return (
     <div className="rounded-xl border border-border bg-surface-2 p-4">
-      <div className="text-xs uppercase tracking-wide text-muted">{label}</div>
+      <div className="text-xs tracking-wide text-muted">{label}</div>
       <div className="mt-1 text-2xl font-bold text-fg">
         {value}
         {unit && <span className="ml-1 text-base font-medium text-muted">{unit}</span>}
